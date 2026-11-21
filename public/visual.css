@@ -1,0 +1,383 @@
+.lab-concept {
+  --vc-bg: #123e30;
+  --vc-surface: #194b3a;
+  --vc-active-fill: #365337;
+  --vc-ink: #f4faee;
+  --vc-note: #bed7c7;
+  --vc-line: #9fbea9;
+  --vc-lime: #e1fb69;
+  --vc-grid: rgb(213 245 224 / .055);
+
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(180px, 27vw, 224px);
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  overflow: hidden;
+  container: lab-concept / inline-size;
+  border: 1px solid #628c72;
+  border-radius: 12px;
+  background-color: var(--vc-bg);
+  background-image:
+    linear-gradient(to right, var(--vc-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vc-grid) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 19px 19px;
+  color: var(--vc-ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.lab-concept .vc-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lab-concept .vc-compact {
+  display: none;
+}
+
+.lab-concept .vc-label {
+  fill: var(--vc-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.lab-concept .vc-note {
+  fill: var(--vc-note);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.lab-concept .vc-file-label,
+.lab-concept .vc-time,
+.lab-concept .vc-drawer-file {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.lab-concept .vc-time {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.07em;
+}
+
+.lab-concept .vc-shape,
+.lab-concept .vc-cabinet,
+.lab-concept .vc-drawer-front {
+  fill: var(--vc-surface);
+  stroke: var(--vc-line);
+  stroke-width: 1.35;
+}
+
+.lab-concept .vc-node.vc-active .vc-shape {
+  fill: var(--vc-active-fill);
+  stroke: var(--vc-lime);
+  stroke-width: 2.7;
+  animation: lab-concept-focus 530ms ease-out both;
+}
+
+.lab-concept .vc-node.vc-active .vc-label {
+  fill: var(--vc-lime);
+}
+
+.lab-concept .vc-difference {
+  fill: var(--vc-lime);
+}
+
+.lab-concept .vc-wire,
+.lab-concept .vc-pulse,
+.lab-concept .vc-arrow,
+.lab-concept .vc-fold,
+.lab-concept .vc-clock-ring,
+.lab-concept .vc-clock-hand,
+.lab-concept .vc-check,
+.lab-concept .vc-guide {
+  fill: none;
+  stroke: var(--vc-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lab-concept .vc-guide {
+  stroke-dasharray: 2 5;
+}
+
+.lab-concept .vc-edge.vc-active .vc-wire {
+  stroke: var(--vc-lime);
+  stroke-width: 2;
+}
+
+.lab-concept .vc-edge .vc-pulse {
+  stroke: var(--vc-lime);
+  stroke-width: 5;
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 109;
+  opacity: 0;
+  animation: lab-concept-trace 900ms cubic-bezier(.22, .6, .36, 1) both;
+}
+
+.lab-concept .vc-edge.vc-later .vc-pulse {
+  animation-delay: 100ms;
+}
+
+.lab-concept .vc-node.vc-active .vc-clock-hand,
+.lab-concept .vc-check {
+  stroke: var(--vc-lime);
+  stroke-width: 2.5;
+}
+
+.lab-concept .vc-checklist {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(66px, 112px) minmax(22px, 68px) minmax(0, 310px);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 16px;
+}
+
+.lab-concept .vc-drawer {
+  display: grid;
+  justify-items: center;
+  color: var(--vc-note);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.lab-concept .vc-drawer svg {
+  display: block;
+  width: 100%;
+  max-height: 111px;
+}
+
+.lab-concept .vc-drawer .vc-drawer-file {
+  fill: var(--vc-lime);
+  font-size: 13px;
+}
+
+.lab-concept .vc-sheet {
+  transform: translateY(19px);
+}
+
+.lab-concept .vc-sheet path:first-child {
+  fill: var(--vc-active-fill);
+  stroke: var(--vc-lime);
+  stroke-width: 1.5;
+}
+
+.lab-concept .vc-sheet .vc-fold {
+  stroke: var(--vc-lime);
+  stroke-width: 1.1;
+}
+
+.lab-concept:not([data-phase="0"]) .vc-sheet {
+  transform: translateY(-3px);
+}
+
+.lab-concept[data-phase="1"] .vc-sheet {
+  animation: lab-concept-lift 650ms cubic-bezier(.18, .8, .25, 1) both;
+}
+
+.lab-concept[data-phase="0"] .vc-drawer-front {
+  stroke: var(--vc-lime);
+  stroke-width: 2;
+  animation: lab-concept-focus 530ms ease-out both;
+}
+
+.lab-concept .vc-drawer-handle {
+  fill: var(--vc-line);
+}
+
+.lab-concept .vc-transfer {
+  position: relative;
+  height: 2px;
+  margin-inline: 4px 8px;
+  background: var(--vc-line);
+}
+
+.lab-concept .vc-transfer::before,
+.lab-concept .vc-transfer::after {
+  position: absolute;
+  top: 50%;
+  content: "";
+}
+
+.lab-concept .vc-transfer::before {
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid var(--vc-line);
+  border-right: 2px solid var(--vc-line);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.lab-concept .vc-transfer::after {
+  left: 0;
+  width: 8px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--vc-lime);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: lab-concept-transfer 850ms ease-out both;
+}
+
+.lab-concept[data-phase="1"] .vc-transfer::after {
+  animation-delay: 260ms;
+}
+
+.lab-concept .vc-table-wrap {
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--vc-line);
+  border-radius: 7px;
+  background-color: var(--vc-surface);
+}
+
+.lab-concept[data-phase="0"] .vc-table-wrap {
+  border-style: dashed;
+}
+
+.lab-concept[data-phase="1"] .vc-table-wrap {
+  animation: lab-concept-unfold 620ms 180ms cubic-bezier(.18, .8, .25, 1) both;
+}
+
+.lab-concept[data-phase="3"] .vc-table-wrap {
+  border-color: var(--vc-lime);
+  box-shadow: inset 0 0 0 1px var(--vc-lime);
+  animation: lab-concept-highlight-table 720ms ease-out both;
+}
+
+.lab-concept table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--vc-ink);
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.lab-concept caption {
+  padding: 2px 0 5px;
+  color: var(--vc-ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: start;
+}
+
+.lab-concept :is(th, td) {
+  padding: 5px 0;
+  text-align: start;
+}
+
+.lab-concept thead th {
+  color: var(--vc-note);
+  font-weight: 600;
+}
+
+.lab-concept tbody th {
+  font-weight: 650;
+}
+
+.lab-concept tbody tr {
+  border-top: 1px solid var(--vc-line);
+}
+
+.lab-concept :is(td, thead th:last-child) {
+  padding-inline-start: 8px;
+  text-align: end;
+}
+
+.lab-concept td {
+  color: var(--vc-note);
+  font-weight: 600;
+}
+
+.lab-concept td:is([data-status="checked"], [data-status="current"]) {
+  color: var(--vc-lime);
+  font-weight: 800;
+}
+
+.lab-concept td[data-status="current"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@container lab-concept (max-width: 520px) {
+  .lab-concept .vc-wide { display: none; }
+  .lab-concept .vc-compact { display: block; }
+
+  .lab-concept .vc-checklist {
+    grid-template-columns: clamp(62px, 25cqw, 106px) clamp(19px, 11cqw, 46px) minmax(0, 270px);
+    padding-inline: 8px;
+  }
+}
+
+@container lab-concept (max-width: 310px) {
+  .lab-concept table { font-size: 12px; }
+  .lab-concept caption { font-size: 14px; }
+}
+
+@keyframes lab-concept-trace {
+  0% { opacity: 0; stroke-dashoffset: 109; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 9; }
+}
+
+@keyframes lab-concept-focus {
+  from { stroke-width: 1.35; }
+  50% { stroke-width: 3.3; }
+}
+
+@keyframes lab-concept-lift {
+  from { transform: translateY(19px); }
+}
+
+@keyframes lab-concept-transfer {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes lab-concept-unfold {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes lab-concept-highlight-table {
+  from { box-shadow: inset 0 0 0 0 var(--vc-lime); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-concept *,
+  .lab-concept *::before,
+  .lab-concept *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .lab-concept {
+    --vc-bg: Canvas;
+    --vc-surface: Canvas;
+    --vc-active-fill: Canvas;
+    --vc-ink: CanvasText;
+    --vc-note: CanvasText;
+    --vc-line: CanvasText;
+    --vc-lime: LinkText;
+    --vc-grid: transparent;
+  }
+}

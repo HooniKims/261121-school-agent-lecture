@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 에이전트 이해하기 · 상세 강의안</title><link rel="stylesheet" href="/lecture.css"><style>.sheet-notes{max-width:920px;margin:auto}.sheet-notes article{padding:2rem 0;border-top:1px solid #abc}.sheet-notes p,.sheet-notes li{white-space:pre-line;line-height:1.65}.sheet-notes h2{font-size:1.65rem}.sheet-notes h1{font-size:3rem}.sheet-notes details{margin:.75rem 0}.sheet-notes a{color:#174990}</style></head><body><header><a href="/">← 발표 슬라이드</a><a href="/sources.html">자료 출처</a></header><main class="sheet-notes"><h1>AI 에이전트 이해하기</h1><p>내일 쓸 활동지에서 마지막 문항만 둘째 쪽으로 넘어갔습니다. 첫 25분은 에이전트 한 명이 이 파일을 어떻게 고치고 확인하는지 따라갑니다. 7·8장은 자율 진행으로 에이전트와 멀티에이전트를 정리합니다. 9장부터는 여러 담당자가 파일을 주고받는 모습을 보고, 15장에서는 Codex로 회의록을 만듭니다. 10분 쉬고 나면 모둠별로 체험학습 안내문을 고쳐 봅니다.</p><div id="chapters"></div></main><script src="/lesson.js"></script><script src="/foundations.js"></script><script src="/build.js"></script><script src="/concept-lessons.js"></script><script src="/course.js"></script><script>
+const make=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;return el};
+window.COURSE.forEach((l,i)=>{const section=document.createElement('article');section.id='slide-'+(i+1);const link=make('a',l.section+' · '+lessonTimeLabel(l)+' · 발표 화면 ↗');link.href='/#'+(i+1);section.append(link,make('h2',(i+1)+'. '+l.title),make('p',l.lead));if(l.originalNumber===4){
+  const links=make('p','');
+  for(const [href,label] of [['/examples/activity-before.pdf','고치기 전 활동지 (2쪽)'],['/examples/activity-after.pdf','고친 활동지 (1쪽)']]){
+    if(links.childNodes.length) links.append(' · ');
+    const pdf=make('a',label);pdf.href=href;links.append(pdf);
+  }
+  section.append(links);
+}const list=document.createElement('ul');l.items.forEach(v=>list.append(make('li',v)));section.append(list,make('p',l.activity));const details=document.createElement('details');details.append(make('summary','강사 노트'),make('p',l.note));section.append(details);document.getElementById('chapters').append(section)});if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script></body></html>

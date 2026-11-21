@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "school-agent-lab",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "schoolagent.alluser.kr", "custom_domain": true }
+  ],
+  "build": {
+    "command": "node authoring/scripts/prepare-site-assets.mjs",
+    "watch_dir": "./public"
+  },
+  "assets": {
+    "directory": "./.wrangler/site-assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/", "/api", "/api/*", "/school-agents.pptx"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Classroom" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Classroom"] }
+  ]
+}

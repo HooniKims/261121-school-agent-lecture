@@ -1,0 +1,181 @@
+const { chromium } = require('/opt/homebrew/lib/node_modules/playwright');
+const assert = require('node:assert/strict');
+const site = process.argv[2] || 'http://127.0.0.1:8897';
+
+async function verifyConceptImage(page, type, step, reduced) {
+  const path = '/art/concepts/' + type + '-' + (step + 1) + (reduced ? '.webp' : '.gif');
+  const result = await page.locator('#stage').evaluate(async (stage, expected) => {
+    const images = [...stage.querySelectorAll('img')];
+    await Promise.all(images.map(img => img.decode()));
+    const illustration = images.find(img => new URL(img.currentSrc).pathname === expected);
+    if (!illustration) return null;
+    const {width,height} = illustration.getBoundingClientRect();
+    return {
+      ratio: illustration.naturalWidth / illustration.naturalHeight,
+      displayed: width > 0 && height > 0 && getComputedStyle(illustration).visibility === 'visible'
+    };
+  }, path);
+  assert.ok(result?.displayed, 'Missing visible concept illustration ' + path);
+  assert.ok(Math.abs(result.ratio - 1.5) < 0.02, 'Not a 3:2 concept illustration ' + path);
+  if (reduced) {
+    assert.equal(await page.locator('#stage img').evaluateAll(imgs =>
+      imgs.some(img => img.currentSrc.endsWith('.gif'))), false, 'Animated image is still displayed');
+    return;
+  }
+  // Decode the GIF itself. A GIF URL can point to a static or accidentally duplicated frame.
+  const stats = await page.evaluate(async url => {
+    const response = await fetch(url);
+    const decoder = new ImageDecoder({data: await response.arrayBuffer(), type: 'image/gif'});
+    try {
+      await decoder.tracks.ready;
+      await decoder.completed;
+      const {frameCount} = decoder.tracks.selectedTrack;
+      const ctx = new OffscreenCanvas(192, 128).getContext('2d', {willReadFrequently:true});
+      let first;
+      let changed = 0;
+      for (const index of new Set([0, Math.floor(frameCount/4), Math.floor(frameCount/2),
+                                   Math.floor(frameCount*3/4), frameCount-1])) {
+        const {image} = await decoder.decode({frameIndex:index});
+        ctx.clearRect(0,0,192,128);
+        ctx.drawImage(image,0,0,192,128);
+        image.close();
+        const pixels = ctx.getImageData(0,0,192,128).data;
+        if (!first) first = pixels;
+        else {
+          let diff = 0;
+          for (let i=0; i<pixels.length; i+=4) {
+            if (Math.abs(first[i]-pixels[i])+Math.abs(first[i+1]-pixels[i+1])+Math.abs(first[i+2]-pixels[i+2]) > 24) diff++;
+          }
+          changed = Math.max(changed, diff);
+        }
+      }
+      return {frameCount, changed};
+    } finally { decoder.close(); }
+  }, path);
+  assert.ok(stats.frameCount > 1 && stats.changed > 10, 'No visible action in ' + path + ' ' + JSON.stringify(stats));
+}
+
+async function verify() {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+    await page.goto(site + '/#1');
+    const cover = await page.locator('.foundation-cover-window video').elementHandle();
+    await page.waitForFunction(video => video.currentTime > 0.3, cover);
+    const start = await cover.evaluate(video => video.currentTime);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    assert.ok(await cover.evaluate((video, t) => video.isConnected && video.loop &&
+      !video.paused && video.currentTime >= t, start), 'Cover restarts between steps');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(video => video.paused, cover);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await cover.evaluate(video => video.isConnected), false);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(site + '/#1');
+    const lessons = await page.evaluate(() => window.COURSE);
+    assert.equal(lessons.length, 32);
+    const chapterEffects = [];
+    for (let n = 1; n <= lessons.length; n++) {
+      const concept = lessons[n - 1].concept;
+      const originalFoundation = !concept && n <= 14;
+      const effects = new Set();
+      for (let step = 0; step < 3; step++) {
+        await page.locator('#again').click();
+        if (originalFoundation) {
+          const names = await page.locator('#drawing').evaluate(root =>
+            root.getAnimations({ subtree: true }).map(animation => animation.animationName)
+          );
+          assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
+          names.forEach(name => effects.add(name));
+        }
+        if (concept) {
+          await verifyConceptImage(page, concept, step, false);
+        } else {
+          const backgroundMoves = await page.locator('#foundation-backdrop').evaluate(host =>
+            [...host.querySelectorAll('video')].some(video => video.loop && !video.paused) ||
+            host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity)
+          );
+          assert.ok(backgroundMoves, 'No looping background at ' + n + '.' + (step + 1));
+        }
+        if (n < lessons.length || step < 2) await page.keyboard.press('ArrowRight');
+      }
+      if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
+    }
+    assert.equal(new Set(chapterEffects).size, 12, 'Some chapters use exactly the same set of effects');
+    // The individual work GIFs start only when a file or instruction reaches its owner.
+    for (const [hash, expected] of [
+      ['#9.3', ['handoff','plan','review']],
+      ['#10.2', ['chief','research','plan','review']],
+      ['#10.3', ['research','plan','review','collect']],
+    ]) {
+      await page.goto(site + '/' + hash);
+      const played = await page.evaluate(async () => {
+        const drawing = document.querySelector('#drawing');
+        const started = [];
+        const observer = new MutationObserver(records => {
+          for (const {target} of records) {
+            if (target.matches('.character-sprite.is-working') && !started.includes(target.dataset.character))
+              started.push(target.dataset.character);
+          }
+        });
+        observer.observe(drawing, {subtree:true, attributes:true, attributeFilter:['class']});
+        document.querySelector('#again').click();
+        const actors = [...drawing.querySelectorAll('[data-duration]')];
+        const lastEnd = Math.max(...actors.map(el => +el.dataset.start + +el.dataset.duration));
+        await new Promise(resolve => setTimeout(resolve, lastEnd + 1750));
+        observer.disconnect();
+        return {started, settled: actors.every(el => !el.classList.contains('is-working'))};
+      });
+      assert.deepEqual(played.started, expected, hash + ' recipient/action order');
+      assert.ok(played.settled, hash + ' final poses');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (let n=1; n<=lessons.length; n++) {
+      await page.goto(site + '/#' + n);
+      const moving = await page.locator('#foundation-backdrop').evaluate(host =>
+        host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity) ||
+        [...host.querySelectorAll('video')].some(video => !video.paused));
+      assert.equal(moving,false,'Background still running in reduced motion on slide ' + n);
+    }
+    for (const n of [7,8]) {
+      for (let step=0; step<3; step++) {
+        await page.goto(site + '/#' + n + '.' + (step+1));
+        await verifyConceptImage(page, lessons[n-1].concept, step, true);
+      }
+    }
+    for (const hash of ['#5.3', '#9.3', '#10.3']) {
+      await page.goto(site + '/' + hash);
+      const still = await page.locator('.character-sprite img').evaluateAll(async images => {
+        await Promise.all(images.map(img => img.decode()));
+        return images.length > 0 && images.every(img => img.currentSrc.endsWith('.webp'));
+      });
+      assert.ok(still, hash + ' reduced-motion stills');
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const hash of ['#1', '#4.3', '#11.3', '#14.3']) {
+      await page.goto(site + '/' + hash);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+      assert.equal(await page.locator('.fa-scene').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+    }
+    for (const n of [7,8]) {
+      for (let step = 0; step < 3; step++) {
+        await page.goto(site + '/#' + n + '.' + (step+1));
+        await verifyConceptImage(page, lessons[n-1].concept, step, true);
+        const layout = await page.evaluate(() => {
+          const stage = document.querySelector('#stage').getBoundingClientRect();
+          return ['#headline','#subtitle'].map(selector => {
+            const rect = document.querySelector(selector).getBoundingClientRect();
+            return rect.left >= stage.left-1 && rect.right <= stage.right+1 &&
+              rect.top >= stage.top-1 && rect.bottom <= stage.bottom+1;
+          });
+        });
+        assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + n + '.' + (step+1));
+      }
+    }
+    console.log('PASS: original 90 moving stages and cover playback, six animated concept GIFs, actor cue order and reduced-motion alternatives.');
+  } finally {
+    await browser.close();
+  }
+}
+verify().catch(error => { console.error(error); process.exitCode = 1; });

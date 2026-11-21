@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>공동 강의실 | School Agent Lab</title>
+  <link rel="stylesheet" href="/room.css">
+  <script src="/room.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/index.html">School Agent Lab</a>
+      <a class="back" href="/index.html">강의로 돌아가기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">공동 강의실</h1>
+      <p>모둠에서 나눈 의견을 올리고, 다른 모둠의 생각에 피드백을 남겨 보세요.</p>
+    </section>
+
+    <p class="privacy" id="privacy"><strong>개인정보 입력 금지</strong> 학생과 교사의 이름, 학교명, 연락처 등 개인을 알아볼 수 있는 정보는 적지 마세요.</p>
+
+    <section class="entry" id="entry" aria-labelledby="entry-title">
+      <div class="panel entry-panel">
+        <h2 id="entry-title">방에 들어가기</h2>
+        <form id="join-form">
+          <label for="code">방 코드</label>
+          <div class="join-controls">
+            <input id="code" name="code" type="text" maxlength="24" required
+              placeholder="예: AB234-CDE56" autocapitalize="characters" autocomplete="off"
+              spellcheck="false" aria-describedby="join-help">
+            <button class="primary" type="submit">입장</button>
+          </div>
+          <small id="join-help">전달받은 코드 10자리를 입력하세요.</small>
+        </form>
+      </div>
+      <div class="panel entry-panel create-panel">
+        <h2>새 방 만들기</h2>
+        <p>방을 만든 뒤 참여 링크를 공유하세요. 방은 7일 동안 열립니다.</p>
+        <button id="create" type="button">새 방 만들기</button>
+      </div>
+    </section>
+    <p id="entry-status" class="status" role="status"></p>
+
+    <section class="room" id="room" aria-labelledby="room-title" hidden>
+      <div class="room-strip">
+        <div>
+          <h2 id="room-title" tabindex="-1">방 코드 <span id="room-code"></span></h2>
+          <p id="expiry"></p>
+        </div>
+        <div class="room-actions">
+          <button id="share" type="button">참여 링크 복사</button>
+          <button id="leave" class="quiet" type="button">다른 방</button>
+        </div>
+      </div>
+      <div class="share-fallback" id="share-fallback" hidden>
+        <label for="share-url">참여 링크</label>
+        <input id="share-url" type="text" readonly>
+      </div>
+      <p id="room-status" class="status" role="status"></p>
+
+      <div class="workbench">
+        <section class="panel composer" aria-labelledby="compose-title">
+          <h2 id="compose-title">모둠 의견 올리기</h2>
+          <form id="opinion-form" class="compose-form">
+            <label>모둠 번호
+              <select name="groupNumber" required></select>
+            </label>
+            <label>모둠 의견
+              <textarea name="body" rows="5" maxlength="1000" required
+                aria-describedby="opinion-count privacy"
+                placeholder="모둠에서 합의한 의견을 적어 주세요."></textarea>
+            </label>
+            <p class="form-meta"><small id="opinion-count" class="count">0 / 1,000자</small></p>
+            <button class="primary" type="submit">의견 올리기</button>
+            <p class="status" role="status"></p>
+          </form>
+        </section>
+
+        <section class="board" aria-labelledby="board-title">
+          <div class="board-header">
+            <div>
+              <h2 id="board-title">모둠 의견</h2>
+              <p id="board-count"></p>
+            </div>
+            <button class="quiet" id="refresh" type="button">새로고침</button>
+          </div>
+          <p id="board-status" class="status" role="status"></p>
+          <p id="empty" class="empty">아직 올린 의견이 없어요. 첫 모둠 의견을 남겨 보세요.</p>
+          <ul id="opinions" class="opinions" role="list" aria-label="모둠 의견 목록"></ul>
+        </section>
+      </div>
+    </section>
+
+    <noscript><p>공동 강의실을 이용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+
+  <template id="opinion-template">
+    <li class="opinion">
+      <article>
+        <header class="opinion-header">
+          <h3></h3>
+          <time></time>
+        </header>
+        <p class="opinion-body"></p>
+        <details>
+          <summary>피드백 <span class="feedback-count">0</span>개</summary>
+          <ul class="feedback-list" role="list" aria-label="피드백 목록"></ul>
+          <form class="compose-form feedback-form">
+            <label>보내는 모둠
+              <select name="groupNumber" required></select>
+            </label>
+            <label>피드백
+              <textarea name="body" rows="3" maxlength="500" required
+                placeholder="좋았던 점이나 더 이야기해 보고 싶은 점을 적어 주세요."></textarea>
+            </label>
+            <p class="form-meta"><small class="count">0 / 500자</small></p>
+            <button type="submit">피드백 보내기</button>
+            <p class="status" role="status"></p>
+          </form>
+        </details>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

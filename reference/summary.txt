@@ -1,0 +1,98 @@
+source.mp4 | 1412.92s 854x450 25.0fps
+Verdict: Mixed production: code / template render 64% + screen recording / screenshot 33% + 3D render 1% + static hold 1% + AI-generated video 1% + still image + pan/zoom 0%; overlays: styled text, text labels, static graphics, subtitles, title (composited in code / an editor); real material used: UI screenshot (462.5s), screen recording (56.2s), photo (16.4s); audio: voice + 381 possible sound effects (unconfirmed signal candidates); packaging: 897 subtitle lines, text labels ×2, 91 possible sound effects at text / sticker pops (unconfirmed)
+Confidence: 0.844
+VLM: Codex reviewed 73/73 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2-60 add information → #61-73 set the mood
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: False)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-  10.36 code_render    0.92 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 8 motion events, element crops shots/shot_001_elements.jpg
+# 2   10.36-  13.32 code_render    0.79 (runner-up screen_capture 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_002_elements.jpg
+# 3   13.32-  16.20 code_render    0.92 (runner-up anim_2d 0.09) | material:rendered by the creator | overlays:- | smooth_move | 7 motion events, element crops shots/shot_003_elements.jpg
+# 4   16.20-  18.00 code_render    0.94 (runner-up anim_2d 0.07) | material:rendered by the creator | overlays:- | smooth_move | 5 motion events, element crops shots/shot_004_elements.jpg
+# 5   18.00-  23.12 code_render    0.93 (runner-up anim_2d 0.10) | material:rendered by the creator | overlays:- | smooth_move | 9 motion events, element crops shots/shot_005_elements.jpg
+# 6   23.12-  25.28 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 2 motion events, element crops shots/shot_006_elements.jpg
+# 7   25.28-  27.60 screen_capture 0.74 (runner-up code_render 0.10) | material:the user's real material | overlays:- | static
+# 8   27.60-  33.60 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 4 motion events, element crops shots/shot_008_elements.jpg
+# 9   33.60-  34.48 screen_capture 0.80 (runner-up code_render 0.06) | material:the user's real material | overlays:- | static_with_subject_motion | 3 motion events, element crops shots/shot_009_elements.jpg
+#10   34.48-  40.64 screen_capture 0.84 (runner-up code_render 0.05) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_010_elements.jpg
+#11   40.64-  46.00 code_render    0.89 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_011_elements.jpg
+#12   46.00-  67.28 code_render    0.90 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 6 motion events, element crops shots/shot_012_elements.jpg
+#13   67.28-  73.56 code_render    0.85 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 2 motion events, element crops shots/shot_013_elements.jpg
+#14   73.56- 103.52 code_render    0.90 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 8 motion events, element crops shots/shot_014_elements.jpg
+#15  103.52- 191.72 code_render    0.88 (runner-up anim_2d 0.09) | material:rendered by the creator | overlays:- | static | 6 motion events, element crops shots/shot_015_elements.jpg
+#16  191.72- 286.04 code_render    0.88 (runner-up anim_2d 0.09) | material:rendered by the creator | overlays:- | static | 9 motion events, element crops shots/shot_016_elements.jpg
+#17  286.04- 289.84 code_render    0.91 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 7 motion events, element crops shots/shot_017_elements.jpg
+#18  289.84- 291.72 code_render    0.94 (runner-up anim_2d 0.07) | material:rendered by the creator | overlays:- | static | 2 motion events, element crops shots/shot_018_elements.jpg
+#19  291.72- 293.16 code_render    0.93 (runner-up anim_2d 0.13) | material:rendered by the creator | overlays:- | smooth_move | 0 motion events, element crops shots/shot_019_elements.jpg
+#20  293.16- 589.56 code_render    0.89 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 13 motion events, element crops shots/shot_020_elements.jpg
+#21  589.56- 708.96 code_render    0.90 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 12 motion events, element crops shots/shot_021_elements.jpg
+#22  708.96- 715.80 code_render    0.77 (runner-up static_hold 0.15) | material:rendered by the creator | overlays:- | static | 0 motion events, element crops shots/shot_022_elements.jpg
+#23  715.80- 812.24 code_render    0.93 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 20 motion events, element crops shots/shot_023_elements.jpg
+#24  812.24- 821.52 code_render    0.91 (runner-up anim_2d 0.07) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_024_elements.jpg
+#25  821.52- 824.52 code_render    0.84 (runner-up static_hold 0.12) | material:rendered by the creator | overlays:- | static | 0 motion events, element crops shots/shot_025_elements.jpg
+#26  824.52- 826.28 screen_capture 0.51 (runner-up ai_video 0.12) | material:the user's real material | overlays:- | static  ← low confidence, review it
+#27  826.28- 829.96 screen_capture 0.52 (runner-up ai_video 0.13) | material:the user's real material | overlays:- | static  ← low confidence, review it
+#28  829.96- 844.08 screen_capture 0.85 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 6 motion events, element crops shots/shot_028_elements.jpg
+#29  844.08- 849.24 screen_capture 0.84 (runner-up code_render 0.05) | material:the user's real material | overlays:- | static | 2 motion events, element crops shots/shot_029_elements.jpg
+#30  849.24- 851.12 screen_capture 0.53 (runner-up code_render 0.14) | material:the user's real material | overlays:- | static  ← low confidence, review it | 3 motion events, element crops shots/shot_030_elements.jpg
+#31  851.12- 852.32 screen_capture 0.84 (runner-up code_render 0.05) | material:the user's real material | overlays:- | static | 2 motion events, element crops shots/shot_031_elements.jpg
+#32  852.32- 855.76 screen_capture 0.84 (runner-up code_render 0.05) | material:the user's real material | overlays:- | static | 2 motion events, element crops shots/shot_032_elements.jpg
+#33  855.76- 855.92 screen_capture 0.85 (runner-up code_render 0.14) | material:the user's real material | overlays:- | static
+#34  855.92- 857.44 screen_capture 0.85 (runner-up code_render 0.14) | material:the user's real material | overlays:- | static
+#35  857.44- 874.00 code_render    0.89 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_035_elements.jpg
+#36  874.00- 892.92 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 4 motion events, element crops shots/shot_036_elements.jpg
+#37  892.92- 895.36 screen_capture 0.85 (runner-up code_render 0.13) | material:the user's real material | overlays:- | static | 0 motion events, element crops shots/shot_037_elements.jpg
+#38  895.36- 905.28 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 2 motion events, element crops shots/shot_038_elements.jpg
+#39  905.28- 906.00 code_render    0.86 (runner-up screen_capture 0.09) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_039_elements.jpg
+#40  906.00- 906.64 screen_capture 0.85 (runner-up code_render 0.13) | material:the user's real material | overlays:- | static | 0 motion events, element crops shots/shot_040_elements.jpg
+#41  906.64- 923.04 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 4 motion events, element crops shots/shot_041_elements.jpg
+#42  923.04- 934.08 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 4 motion events, element crops shots/shot_042_elements.jpg
+#43  934.08- 991.76 screen_capture 0.85 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 9 motion events, element crops shots/shot_043_elements.jpg
+#44  991.76-1019.76 screen_capture 0.54 (runner-up code_render 0.14) | material:the user's real material | overlays:- | static  ← low confidence, review it | 1 motion events, element crops shots/shot_044_elements.jpg
+#45 1019.76-1080.32 screen_capture 0.85 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 7 motion events, element crops shots/shot_045_elements.jpg
+#46 1080.32-1119.24 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_046_elements.jpg
+#47 1119.24-1136.40 screen_capture 0.84 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_047_elements.jpg
+#48 1136.40-1192.56 screen_capture 0.56 (runner-up code_render 0.12) | material:the user's real material | overlays:- | static  ← low confidence, review it | 9 motion events, element crops shots/shot_048_elements.jpg
+#49 1192.56-1194.08 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 3 motion events, element crops shots/shot_049_elements.jpg
+#50 1194.08-1219.20 screen_capture 0.84 (runner-up code_render 0.05) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_050_elements.jpg
+#51 1219.20-1230.72 screen_capture 0.85 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_051_elements.jpg
+#52 1230.72-1236.52 screen_capture 0.54 (runner-up code_render 0.13) | material:the user's real material | overlays:- | static  ← low confidence, review it | 9 motion events, element crops shots/shot_052_elements.jpg
+#53 1236.52-1261.72 screen_capture 0.84 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 5 motion events, element crops shots/shot_053_elements.jpg
+#54 1261.72-1278.16 static_hold    0.78 (runner-up code_render 0.14) | material:the user's real material | overlays:subtitle,title | static
+#55 1278.16-1286.48 screen_capture 0.86 (runner-up code_render 0.04) | material:the user's real material | overlays:- | static | 3 motion events, element crops shots/shot_055_elements.jpg
+#56 1286.48-1299.92 code_render    0.90 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_056_elements.jpg
+#57 1299.92-1313.36 code_render    0.89 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_057_elements.jpg
+#58 1313.36-1330.12 screen_capture 0.51 (runner-up code_render 0.16) | material:the user's real material | overlays:- | static  ← low confidence, review it | 2 motion events, element crops shots/shot_058_elements.jpg
+#59 1330.12-1348.04 code_render    0.89 (runner-up static_hold 0.08) | material:rendered by the creator | overlays:- | static | 0 motion events, element crops shots/shot_059_elements.jpg
+#60 1348.04-1382.88 code_render    0.79 (runner-up static_hold 0.18) | material:rendered by the creator | overlays:- | static | 0 motion events, element crops shots/shot_060_elements.jpg
+#61 1382.88-1389.76 cg_3d          0.46 (runner-up code_render 0.17) | material:rendered by the creator | overlays:huazi,title | smooth_move  ← low confidence, review it
+#62 1389.76-1390.60 cg_3d          0.49 (runner-up ai_video 0.40) | material:rendered by the creator | overlays:static_graphic | smooth_move  ← low confidence, review it
+#63 1390.60-1390.76 cg_3d          0.49 (runner-up ai_video 0.40) | material:rendered by the creator | overlays:- | smooth_move  ← low confidence, review it
+#64 1390.76-1394.92 ai_video       0.56 (runner-up cg_3d 0.29) | material:AI-generated | overlays:static_graphic | static  ← low confidence, review it  ← open question ①
+#65 1394.92-1396.00 ai_video       0.51 (runner-up cg_3d 0.36) | material:AI-generated | overlays:static_graphic | static  ← low confidence, review it  ← open question ①
+#66 1396.00-1399.96 cg_3d          0.46 (runner-up ai_video 0.42) | material:rendered by the creator | overlays:static_graphic,subtitle | static  ← low confidence, review it
+#67 1399.96-1400.84 cg_3d          0.52 (runner-up ai_video 0.37) | material:rendered by the creator | overlays:- | smooth_move  ← low confidence, review it
+#68 1400.84-1401.96 cg_3d          0.59 (runner-up ai_video 0.32) | material:rendered by the creator | overlays:subtitle | static  ← low confidence, review it
+#69 1401.96-1403.20 still_motion   0.76 (runner-up ai_video 0.12) | material:to confirm | overlays:static_graphic | planar_zoom_pan
+#70 1403.20-1404.92 cg_3d          0.48 (runner-up ai_video 0.40) | material:rendered by the creator | overlays:label,static_graphic | static  ← low confidence, review it
+#71 1404.92-1408.44 ai_video       0.49 (runner-up cg_3d 0.35) | material:AI-generated | overlays:static_graphic,subtitle | smooth_move  ← low confidence, review it  ← open question ①
+#72 1408.44-1409.76 cg_3d          0.50 (runner-up ai_video 0.40) | material:rendered by the creator | overlays:- | smooth_move  ← low confidence, review it
+#73 1409.76-1412.92 code_render    0.88 (runner-up anim_2d 0.08) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_073_elements.jpg
+open question ①: Live action / stop motion or AI, to confirm: no AIGC label; 24fps-source marks appear in AI video, stop motion and cinema-camera footage alike
+
+Framing: shot size medium close-up 57%, medium shot 38%, extreme close-up 4%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 53%, fixed camera (tripod / mount / on the desk) 47%; typical move pull-out
+Lighting: soft frontal light (flat light). Key light frontal (from the camera side; both sides of the subject about equally bright), from above (ceiling light / street lamp / high source); lighting ratio about 1.3:1 (0.4 stops); hard light (sharp shadow edge); colour temperature cool (daylight / cool-white LED); background clearly blurred (shallow depth of field / portrait mode)
+(not live footage: the above describes the light in the picture, for generation prompts, not a shooting plan)
+Grade: natural (close to the original colours); normal saturation, normal contrast, normal blacks, overall neutral
+Editing: 3.1 cuts per minute, 19.36s average shot; no live-action shots
+
+Voice: True (0.578) | Music: False   | SFX: 0 + 381 possible (unconfirmed) | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; SFX: added in post from an SFX library / editor (leaning, to confirm)
+
+Packaging: 897 subtitle lines (bottom/middle/top, up to 5 rows): white text, keywords highlighted in black, line height 5.6%; entrance: hard in×443, scale pop×45, type-on×9, slide in×3, fade in×1; keywords change colour as they are spoken
+Packaging: text label ×2: "sam", "이제는 시에지 일을 말기는"
+Packaging: Possible SFX hits (unconfirmed signal candidates) on: subtitle in ×90, cut ×6, text label in ×1
+Packaging: 1 persistent layers (unchanged across cuts: lay each on once for its span, not per shot): text label "이제는 시에지 일을 말기는" 1261.5–1278.0s
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

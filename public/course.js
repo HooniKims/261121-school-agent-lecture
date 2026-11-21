@@ -1,0 +1,36 @@
+// The case-study illustrations retain their original scene numbers.
+const caseSequence = [
+  [5, 75, 79], [6, 79, 83], [7, 83, 87], [8, 87, 92],
+  [17, 92, 96], [18, 96, 100], [19, 100, 104], [20, 104, 109],
+  [21, 109, 113], [22, 113, 117], [24, 117, 120]
+];
+const pause = {
+  section:'휴식', title:'10분 휴식', time:'65–75', lead:'회의록 초안을 닫고 10분 쉬겠습니다.',
+  headings:['잠시 <em>쉬어 갑니다</em>','회의록 에이전트는 <em>몇 명</em>이었을까요?','돌아오면 <em>체험학습 안내문</em>을 씁니다'],
+  captions:['10분 뒤 이 자리에서 다시 만나요.','녹음을 찾고 받아쓰고 파일을 저장한 AI는 한 명이었습니다.','휴식 뒤에는 모둠별로 일정표와 견적서를 펴 주세요.'],
+  items:['장 목록 아래에서 모둠 활동지를 열 수 있습니다.'],
+  activity:'휴식 후 모둠별로 가상 자료를 펼칩니다.',
+  note:'10분간 쉬고 연수 시작 75분에 다시 모입니다. 돌아오면 “회의록을 만든 AI는 몇 명이었나요?”라고 물어보세요. 한 명이 녹음 찾기부터 저장까지 여러 일을 했습니다. 이제 모둠 활동지를 펴고 첫 번째 자료를 읽습니다.'
+};
+const caseChanges = {
+  5:{title:'현장체험학습 안내문 한 장',lead:'모둠마다 가상 일정표와 견적서를 펼칩니다. 168명에게 알릴 집합 시각과 1인당 부담금을 먼저 찾아보세요.'},
+  17:{activity:'모둠 점검표에서 한 항목을 골라 대조한 자료, 확인 방법, 결과를 한 줄에 적습니다.'},
+  18:{activity:'옆 모둠과 점검표를 바꿔 읽고 교사가 허락해야 할 일에 표시합니다.'},
+  20:{title:'모둠 활동 · 안내문에서 오류 여섯 곳 찾기'},
+  21:{title:'체험학습 안내문을 맡길 지시문'},
+  22:{title:'다음 주에 우리 모둠이 맡겨 볼 일'}
+};
+const applied = caseSequence.map(([scene, start, end]) => {
+  const lesson = {...window.LESSON[scene-1], ...caseChanges[scene], scene, section:'학교 적용', time:start+'–'+end};
+  return lesson;
+});
+// Keep renderer and backdrop keys independent of the displayed chapter number.
+const originalCourse = [...window.FOUNDATIONS, ...window.BUILD, pause, ...applied]
+  .map((lesson, index) => ({ ...lesson, originalNumber: index + 1 }));
+window.COURSE = [
+  ...originalCourse.slice(0, 6),
+  ...(window.CONCEPT_LESSONS || []),
+  ...originalCourse.slice(6),
+];
+
+const lessonTimeLabel = lesson => lesson.time === '자율 진행' ? lesson.time : lesson.time + '분';

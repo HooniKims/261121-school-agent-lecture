@@ -1,0 +1,325 @@
+#foundation-backdrop .foundation-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#foundation-backdrop .foundation-plate__image {
+  --ink: .40;
+  --enter-x: 2.6cqw;
+  --enter-y: 0px;
+  --enter-angle: 0deg;
+  --enter-scale: 1;
+  --anchor-x: 64%;
+  --anchor-y: 50%;
+  position: absolute;
+  inset: auto -4cqw -9cqh auto;
+  width: 35cqw;
+  height: 57cqh;
+  object-fit: cover;
+  object-position: var(--crop, center);
+  filter: saturate(.72);
+  mask-image: radial-gradient(ellipse at var(--anchor-x) var(--anchor-y),
+      #000 14%, #000b 36%, #0004 57%, transparent 74%);
+  opacity: var(--ink);
+  animation: foundation-plate-enter var(--duration, 740ms) cubic-bezier(.18, .68, .28, 1)
+      var(--delay, 0ms) backwards;
+}
+
+/* 2–4 · Keep the same teacher's desk behind the worksheet demonstration. */
+#foundation-backdrop :is([data-plate="2"],[data-plate="3"],[data-plate="4"]) img {
+  --crop: 87% bottom;
+  --ink: .34;
+  --enter-x: 1.2cqw;
+  --enter-y: 1.8cqh;
+  inset: auto -4cqw -11cqh auto;
+  width: 38cqw;
+  height: 55cqh;
+}
+#foundation-backdrop [data-plate="3"] img {--ink:.25}
+#foundation-backdrop [data-plate="4"] img {--ink:.30;--duration:900ms}
+#foundation-backdrop [data-plate="4"][data-phase="2"] img {--ink:.43;--delay:440ms}
+
+/* 6 · The paper handbook settles at the edge of the reading area. */
+#foundation-backdrop [data-plate="6"] img {
+  --crop: 42% 82%;
+  --anchor-x: 34%;
+  --enter-x: -1cqw;
+  --enter-y: 3cqh;
+  --enter-angle: -4deg;
+  inset-inline: -4cqw auto;
+}
+
+/* 7 · Three desks share a goal and relay a result. */
+#foundation-backdrop [data-plate="7"] img {
+  --crop: 65% bottom;
+  --ink: .30;
+  --enter-x: 3.8cqw;
+  --duration: 860ms;
+}
+
+/* 8 · A document is passed back from a specialist. */
+#foundation-backdrop [data-plate="8"] img {
+  --crop: 79% 76%;
+  --enter-x: 3.5cqw;
+  --enter-y: -2cqh;
+  --enter-angle: 3deg;
+  inset-block-end: -6cqh;
+}
+
+/* 9 · Two streams come together on a page and are compared. */
+#foundation-backdrop [data-plate="9"] img {
+  --crop: 55% bottom;
+  --anchor-x: 35%;
+  --enter-x: -3.2cqw;
+  --enter-y: 2cqh;
+  --ink: .34;
+  inset-inline: -4cqw auto;
+}
+
+/* 10 · The workspace rises from the edge of the slide. */
+#foundation-backdrop [data-plate="10"] img {
+  --crop: 25% bottom;
+  --enter-x: 0px;
+  --enter-y: 4cqh;
+}
+
+/* 11 · A local machine and a cloud server share the same view. */
+#foundation-backdrop [data-plate="11"] img {
+  --crop: 62% center;
+  --ink: .34;
+  --enter-x: 0px;
+  --enter-y: -2.5cqh;
+  --duration: 900ms;
+}
+
+/* 12 · The reusable checklist opens. */
+#foundation-backdrop [data-plate="12"] img {
+  --crop: 72% 75%;
+  --enter-x: 1cqw;
+  --enter-y: 1cqh;
+  --enter-angle: 6deg;
+  --enter-scale: .94;
+  --duration: 880ms;
+  transform-origin: 75% 80%;
+}
+
+/* Give the illustration its own space on beats it can help explain. */
+#stage:has(#foundation-backdrop .foundation-plate--featured) #drawing > .fa-scene {
+  scale: .65;
+  transform-origin: left center;
+}
+
+#foundation-backdrop .foundation-plate--featured .foundation-plate__image {
+  --ink: .94;
+  inset: auto -.5cqw 15cqh auto;
+  width: 36.5cqw;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: center;
+  filter: saturate(.9);
+  mask-image: linear-gradient(to right, transparent, #000 19%, #000 87%, transparent),
+      linear-gradient(to bottom, transparent, #000 14%, #000 85%, transparent);
+  mask-composite: intersect;
+}
+
+#stage:has(#foundation-backdrop .foundation-plate--featured[data-plate="9"]) #drawing > .fa-scene {
+  transform-origin: right center;
+}
+
+#foundation-backdrop .foundation-plate--featured[data-plate="9"] .foundation-plate__image {
+  --enter-x: -1cqw;
+  --enter-y: 2.8cqh;
+  --enter-scale: .94;
+  --delay: 220ms;
+  inset: auto auto 15cqh -.5cqw;
+  width: 35.5cqw;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 77%, transparent),
+      linear-gradient(to bottom, transparent, #000 11%, #000 88%, transparent);
+}
+
+#foundation-backdrop .foundation-plate--featured[data-plate="11"] .foundation-plate__image {
+  inset-block-end: 19cqh;
+  width: 37cqw;
+}
+
+@keyframes foundation-plate-enter {
+  from {
+    opacity: calc(var(--ink) * .54);
+    transform: translate(var(--enter-x), var(--enter-y)) rotate(var(--enter-angle)) scale(var(--enter-scale));
+  }
+  to {
+    opacity: var(--ink);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #foundation-backdrop .foundation-plate__image {
+    animation: none !important;
+  }
+}
+
+/* The desk keeps moving across all three cover beats. Only its framing changes. */
+#foundation-backdrop .foundation-cover-film {
+  position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+}
+#foundation-backdrop .foundation-cover-window {
+  position:absolute; inset:0 0 0 auto; width:61cqw;
+  mask-image:linear-gradient(90deg,transparent 0%,#0008 22%,#000 40%);
+  transition:width .75s ease, opacity .75s ease, translate .75s ease;
+}
+#foundation-backdrop .foundation-cover-window :is(img,video) {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% center;
+}
+#foundation-backdrop .foundation-cover-film:is([data-phase="1"],[data-phase="2"]) .foundation-cover-window {
+  width:49cqw; opacity:.32; translate:9% 4%;
+  mask-image:radial-gradient(ellipse at 72% 60%,black 16%,#000c 42%,transparent 75%);
+}
+#foundation-backdrop .foundation-cover-film[data-phase="2"] .foundation-cover-window {opacity:.24;translate:15% 5%}
+
+
+/* Decorative props stay near the illustration and take the same repeating motion as its matte. */
+#foundation-backdrop .foundation-plate {
+  --travel-x: 1.2cqw;
+  --travel-y: 1.3cqh;
+  --turn: 2deg;
+}
+#foundation-backdrop .foundation-plate__motif {
+  position:absolute;right:3.5cqw;bottom:6.5cqh;width:19cqw;height:22cqh;
+  opacity:.52;perspective:24cqw;mask-image:radial-gradient(ellipse,#000 53%,#0009 68%,transparent 84%);
+}
+#foundation-backdrop .foundation-plate--featured .foundation-plate__motif {bottom:15.5cqh}
+#foundation-backdrop .foundation-plate__motif i {
+  position:absolute;inset:32% auto auto 43%;width:3.9cqw;height:8.2cqh;
+  border:.1cqw solid #ad9a7a;border-radius:.2cqw;background:#fff2d5;
+  background-image:repeating-linear-gradient(to bottom,#8a9e85 0 .16cqh,transparent .16cqh 1.08cqh);
+  background-position:center;background-repeat:no-repeat;background-size:60% 56%;
+  box-shadow:.17cqw .35cqh .25cqw #554a3a45;
+  --part-x:3.2cqw;--part-y:3.4cqh;--part-turn:10deg;
+}
+#foundation-backdrop .foundation-plate__motif i+i {
+  inset-inline-start:58%;background-color:#eac383;
+  --part-x:-3.2cqw;--part-y:2.8cqh;--part-turn:-9deg;
+}
+
+/* 2: the chat reply appears; 3: a file lifts open; 4: a page feeds out. */
+#foundation-backdrop [data-plate="2"] {--repeat:foundation-reply;--period:5.6s;--travel-x:-.8cqw;--travel-y:1cqh}
+#foundation-backdrop [data-plate="2"] .foundation-plate__motif {right:5cqw;bottom:8cqh}
+#foundation-backdrop [data-plate="2"] .foundation-plate__motif i {width:5cqw;height:4.7cqh;border-radius:.55cqw .55cqw .1cqw .55cqw}
+#foundation-backdrop [data-plate="2"] .foundation-plate__motif i+i {inset-block-start:54%;animation-delay:.8s}
+#foundation-backdrop [data-plate="3"] {--repeat:foundation-file-open;--period:6.3s;--travel-y:1.7cqh;--turn:-2.5deg}
+#foundation-backdrop [data-plate="3"] .foundation-plate__motif i {transform-origin:left bottom;--part-turn:-23deg}
+#foundation-backdrop [data-plate="3"] .foundation-plate__motif i+i {animation:none;opacity:.65}
+#foundation-backdrop [data-plate="4"] {--repeat:foundation-print-feed;--period:6.8s;--travel-y:1.1cqh}
+#foundation-backdrop [data-plate="4"] .foundation-plate__motif {right:2.5cqw;bottom:5.5cqh}
+#foundation-backdrop [data-plate="4"] .foundation-plate__motif i {--part-y:5.6cqh;inset-inline-start:52%}
+#foundation-backdrop [data-plate="4"] .foundation-plate__motif i+i {inset-inline-start:59%;animation-delay:.36s}
+
+/* 5: a checklist scan; 6: a handbook page turns. */
+#foundation-backdrop [data-plate="5"] {--repeat:foundation-checklist-scan;--period:6.1s;--travel-y:1.1cqh}
+#foundation-backdrop [data-plate="5"] img {--ink:.38;width:29cqw;height:53cqh;inset-inline-end:-3cqw}
+#foundation-backdrop [data-plate="5"] .foundation-plate__motif {bottom:6.1cqh}
+#foundation-backdrop [data-plate="5"] .foundation-plate__motif i:first-child {animation:none}
+#foundation-backdrop [data-plate="5"] .foundation-plate__motif i+i {
+  inset:36% auto auto 43%;width:3.9cqw;height:.56cqh;border:0;background:#27766a;
+  --part-y:6.45cqh;
+}
+#foundation-backdrop [data-plate="6"] {--repeat:foundation-handbook-turn;--period:7.4s;--travel-x:1.45cqw;--turn:9deg}
+#foundation-backdrop [data-plate="6"] .foundation-plate__motif {left:2cqw;right:auto}
+#foundation-backdrop [data-plate="6"] .foundation-plate__motif i {transform-origin:left center;--part-turn:64deg}
+#foundation-backdrop [data-plate="6"] .foundation-plate__motif i:first-child {inset-inline-start:28%;animation:none}
+
+/* 7: pass a file; 8: send it to two recipients; 9: join two streams. */
+#foundation-backdrop [data-plate="7"] {--repeat:foundation-relay-pass;--period:6.2s;--travel-x:1.5cqw}
+#foundation-backdrop [data-plate="7"] .foundation-plate__motif i {width:4.7cqw;height:5.9cqh;inset:47% auto auto 37%;--part-x:6.4cqw}
+#foundation-backdrop [data-plate="7"] .foundation-plate__motif i+i {display:none}
+#foundation-backdrop [data-plate="8"] {--repeat:foundation-delegate-route;--period:6.8s;--travel-y:1.5cqh;--turn:-2.2deg}
+#foundation-backdrop [data-plate="8"] .foundation-plate__motif i {inset-inline-start:49%;--part-x:-5.2cqw;--part-y:6cqh;--part-turn:-12deg}
+#foundation-backdrop [data-plate="8"] .foundation-plate__motif i+i {--part-x:5.2cqw;--part-turn:12deg;animation-delay:.43s}
+#foundation-backdrop [data-plate="9"] {--repeat:foundation-stream-merge;--period:7.4s;--travel-x:1.4cqw;--travel-y:1.2cqh}
+#foundation-backdrop [data-plate="9"] .foundation-plate__motif {left:2cqw;right:auto}
+#foundation-backdrop [data-plate="9"] .foundation-plate__motif i {inset:22% auto auto 23%;--part-x:5cqw;--part-y:6cqh;background-color:#d2ebd7}
+#foundation-backdrop [data-plate="9"] .foundation-plate__motif i+i {inset-inline-start:74%;--part-x:-5cqw;background-color:#ecad93}
+
+/* 10: put a file away; 11: a packet goes up; 12: open a reusable skill. */
+#foundation-backdrop [data-plate="10"] {--repeat:foundation-folder-store;--period:6.6s;--travel-y:1.5cqh}
+#foundation-backdrop [data-plate="10"] .foundation-plate__motif i {inset-inline-start:49%;--part-y:7cqh}
+#foundation-backdrop [data-plate="10"] .foundation-plate__motif i+i {
+  inset:66% auto auto 37%;width:7.3cqw;height:5.2cqh;background:#c98f46;animation:none;
+}
+#foundation-backdrop [data-plate="11"] {--repeat:foundation-cloud-sync;--period:6.9s;--travel-x:.9cqw;--travel-y:2cqh}
+#foundation-backdrop [data-plate="11"] .foundation-plate__motif i {
+  inset:65% auto auto 27%;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#397e70;
+  --part-x:7.6cqw;--part-y:9.5cqh;
+}
+#foundation-backdrop [data-plate="11"] .foundation-plate__motif i+i {animation-delay:.52s;background:#e8bb68}
+#foundation-backdrop [data-plate="12"] {--repeat:foundation-skill-open;--period:7.2s;--travel-x:1.25cqw;--turn:2.8deg}
+#foundation-backdrop [data-plate="12"] .foundation-plate__motif i {background-color:#e9c675;--part-x:-3cqw;--part-turn:-16deg}
+#foundation-backdrop [data-plate="12"] .foundation-plate__motif i+i {animation:none;background-color:#538375;opacity:.75}
+
+@media(prefers-reduced-motion:no-preference) {
+  #foundation-backdrop .foundation-plate__image {
+    animation-name:foundation-plate-enter,var(--repeat);
+    animation-duration:var(--duration,740ms),var(--period);
+    animation-delay:var(--delay,0ms),0s;
+    animation-timing-function:cubic-bezier(.18,.68,.28,1),ease-in-out;
+    animation-fill-mode:backwards,none;
+    animation-iteration-count:1,infinite;
+    animation-direction:normal,normal;
+  }
+  #foundation-backdrop .foundation-plate__motif i {
+    --travel-x:var(--part-x);--travel-y:var(--part-y);--turn:var(--part-turn);
+    animation-name:var(--repeat);animation-duration:var(--period);animation-timing-function:ease-in-out;animation-iteration-count:infinite;
+  }
+}
+@keyframes foundation-reply {
+  24%,58% {translate:var(--travel-x) calc(-1 * var(--travel-y))}
+}
+@keyframes foundation-file-open {
+  28%,53% {translate:0 calc(-1 * var(--travel-y));rotate:var(--turn)}
+}
+@keyframes foundation-print-feed {
+  20% {translate:0 calc(-.2 * var(--travel-y))}
+  55%,75% {translate:0 var(--travel-y)}
+}
+@keyframes foundation-checklist-scan {
+  26% {translate:0 calc(.27 * var(--travel-y))}
+  44% {translate:0 calc(.57 * var(--travel-y))}
+  59%,79% {translate:0 var(--travel-y)}
+}
+@keyframes foundation-handbook-turn {
+  36%,54% {translate:var(--travel-x) 0;rotate:y var(--turn)}
+}
+@keyframes foundation-relay-pass {
+  19% {translate:0 calc(-.42 * var(--travel-y))}
+  58%,72% {translate:var(--travel-x) 0}
+}
+@keyframes foundation-delegate-route {
+  20% {rotate:var(--turn)}
+  55%,75% {translate:var(--travel-x) var(--travel-y);rotate:var(--turn)}
+}
+@keyframes foundation-stream-merge {
+  48%,73% {translate:var(--travel-x) var(--travel-y)}
+}
+@keyframes foundation-folder-store {
+  25% {translate:0 calc(-.35 * var(--travel-y))}
+  54%,73% {translate:0 var(--travel-y)}
+}
+@keyframes foundation-cloud-sync {
+  16% {translate:calc(.21 * var(--travel-x)) calc(-.3 * var(--travel-y))}
+  59%,77% {translate:var(--travel-x) calc(-1 * var(--travel-y))}
+}
+@keyframes foundation-skill-open {
+  34%,68% {translate:var(--travel-x) calc(-.36 * var(--travel-y));rotate:var(--turn)}
+}
+@media(max-width:620px) {
+  #foundation-backdrop .foundation-plate__motif {opacity:.38;scale:.89;transform-origin:right bottom}
+}
+@media(prefers-reduced-motion:reduce) {
+  #foundation-backdrop .foundation-plate__motif {display:none}
+  #foundation-backdrop .foundation-cover-window {transition:none}
+  #foundation-backdrop .foundation-cover-window video {display:none}
+}
