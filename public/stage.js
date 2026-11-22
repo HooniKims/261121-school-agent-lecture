@@ -94,7 +94,20 @@ function route(){
  const conceptStart=lessons.findIndex(l=>l.concept==='single')+1;
  paint(m?Number(m[1]):location.hash==='#concept'?(conceptStart||1):1,m?Number(m[2]||1)-1:0);
 }
-function move(delta){const pos=(current-1)*3+step+delta;if(pos>=total*3){openPanel('menu');return}if(pos>=0)paint(Math.floor(pos/3)+1,pos%3)}
+function move(delta){
+ if(delta>0){
+   const scene=get('drawing').querySelector('.fl-skill.fl-s0, .fl-skill.fl-s1');
+   const pending=scene?.getAnimations({subtree:true}).filter(animation=>
+     animation.playState==='running' && Number.isFinite(animation.effect.getComputedTiming().endTime));
+   if(pending?.length){
+     pending.forEach(animation=>animation.finish());
+     return;
+   }
+ }
+ const pos=(current-1)*3+step+delta;
+ if(pos>=total*3){openPanel('menu');return}
+ if(pos>=0)paint(Math.floor(pos/3)+1,pos%3);
+}
 function openPanel(kind){
  const body=get('panel-body');body.replaceChildren();get('panel-title').textContent=kind==='menu'?(advancedMode?'심화 장 목록':'장 목록'):'강사 노트 · '+lessons[current-1].displayNumber+'장';
  if(kind==='menu'){lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='entry';b.setAttribute('aria-current',current===i+1);const number=advancedMode?l.displayNumber+'/'+total:String(l.displayNumber).padStart(2,'0');b.textContent=number+'　'+l.title+'　·　'+lessonTimeLabel(l);b.onclick=()=>{get('panel').close();paint(i+1,0)};body.append(b)})}

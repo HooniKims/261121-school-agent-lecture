@@ -203,29 +203,56 @@
   /* 12장 · SKILL.md: 절차를 묶어 접어 두고, 맞는 요청에 펼친다 (원본 영상 밖, 강의에서 추가) */
   const STEPS = ["회의록이 없는 새 녹음 찾기", "받아쓰기 도구로 발언 옮기기", "학교 양식의 칸 채우기", "없는 내용은 ‘확인 필요’로 남기고 저장"];
   const added = `<span class="fl-added">강의에서 추가한 내용</span>`;
+  // 10.1: 되풀이하던 네 절차가 차례로 보인 뒤 SKILL.md 한 장으로 들어간다. 읽을 시간을 준 다음 하나씩 옮긴다.
+  const SHORT = ["녹음 찾기", "받아쓰기", "학교 양식에 옮기기", "확인할 곳 표시"];
+  const T0 = { show: 400, gap: 450, move: 4600, each: 700, line: 5100, folder: 8000, label: 8700 };
+  // 10.2: ChatGPT 데스크톱 앱의 스킬 목록을 흉내 낸 모의 화면. 사이드바 → 목록 → 이름과 설명 순서로 따라간다.
+  const T1 = { menu: 1500, list: 2300, find: 3900, read: 5600, hint: 7000 };
+  const SKILL_LIST = [
+    ["trip-notice", "체험학습 안내문 초안을 쓸 때", false],
+    ["meeting-minutes", "회의 녹음으로 학교 양식에 맞는 회의록 초안 작성", true],
+    ["worksheet-print", "활동지를 인쇄하기 전 쪽수를 확인할 때", false],
+  ];
+
   function skills(step) {
     if (step === 0) {
       return `<div class="fl fl-skill fl-s0">${added}
-        <ul class="fl-loose">${STEPS.map((s, i) => `<li ${at(i * 120, `--r:${[-7, 5, -4, 8][i]}deg`)}>${i + 1}. ${s}</li>`).join("")}</ul>
-        <ul class="fl-tree" ${at(1250)}><li class="fl-tree-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>meeting-minutes</li>
-          <li class="fl-tree-hot"><i class="fl-ico fl-ico-md" aria-hidden="true"></i>SKILL.md</li>
-          <li class="fl-tree-sub"><i class="fl-ico" aria-hidden="true"></i>서식·예시 <small>필요할 때</small></li></ul>
-        <div class="fl-skillcard" ${at(150)}><div class="fl-skill-tab">스킬마다 작업 방법을 적어 둔다</div>
+        <ol class="fl-loose" aria-label="회의가 끝날 때마다 되풀이하는 절차">${SHORT.map((s, i) =>
+          `<li style="--d:${T0.show + i * T0.gap}ms;--o:${T0.move + i * T0.each}ms;--r:${[-3, 2, -2, 3][i]}deg"><b>${i + 1}</b>${s}</li>`).join("")}</ol>
+        <div class="fl-bundle" ${at(T0.folder)}>
+          <ul class="fl-tree"><li class="fl-tree-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>meeting-minutes</li>
+            <li class="fl-tree-hot"><i class="fl-ico fl-ico-md" aria-hidden="true"></i>SKILL.md</li></ul>
+          <img class="fl-folder-art" src="/art/meeting-skill-folder.webp" alt="" onerror="this.remove()">
+        </div>
+        <div class="fl-skillcard" ${at(150)}><div class="fl-skill-tab">되풀이하는 절차를 한 장에 적는다</div>
           <div class="fl-skill-page"><b class="fl-file-name">SKILL.md</b>
             <code class="fl-k-name"><span>name:</span> meeting-minutes</code>
             <code class="fl-k-desc"><span>description:</span> 회의 녹음으로 회의록을 써 달라고 하면 사용</code>
             <code class="fl-k-proc"><span>## 절차</span></code>
-            <ol>${STEPS.map((s, i) => `<li ${at(950 + i * 150)}>${s}</li>`).join("")}</ol></div></div>
-        <ul class="fl-anat">${[["이름", 1500], ["언제 쓰는지", 1650], ["절차", 1800]].map(([t, ms]) => `<li ${at(ms)}>${t}</li>`).join("")}</ul>
+            <ol>${STEPS.map((s, i) => `<li ${at(T0.line + i * T0.each)}>${s}</li>`).join("")}</ol></div></div>
+        <ul class="fl-anat">${[["이름", 0], ["언제 쓰는지", 250], ["절차", 500]].map(([t, ms]) => `<li ${at(T0.label + ms)}>${t}</li>`).join("")}</ul>
       </div>`;
     }
     if (step === 1) {
-      const shelf = [["trip-notice", "체험학습 안내문을 쓸 때", false], ["meeting-minutes", "회의록을 부탁할 때", true], ["worksheet-print", "활동지를 인쇄하기 전", false]];
       return `<div class="fl fl-skill fl-s1">${added}
-        <div class="fl-ask" ${at(0)}><small>요청</small>“회의록 만들어 줘.”</div>
-        <p class="fl-match" ${at(450)}><b>이름과 설명</b>을 보고 고른 뒤<br>필요한 절차를 읽는다</p>
-        <div class="fl-shelf">${shelf.map(([n, desc, hit], i) => `<div class="fl-cover ${hit ? "fl-hit" : "fl-dim"}" ${at(250 + i * 90)}>
-          <b>${n}</b><span ${hit ? at(800) : ""}>${desc}</span>${hit ? `<ol class="fl-unfold">${STEPS.map((s, k) => `<li ${at(1100 + k * 280)}>${k + 1}. ${s}</li>`).join("")}</ol>` : `<small class="fl-folded">펼치지 않음</small>`}</div>`).join("")}</div>
+        <div class="fl-app" ${at(0)} role="img" aria-label="모의 화면. ChatGPT 데스크톱 앱 사이드바에서 스킬을 누르고 목록에서 meeting-minutes의 이름과 설명을 확인한다.">
+          <div class="fl-app-bar"><i></i><i></i><i></i><b>ChatGPT</b><span>회의록 에이전트</span><em class="fl-mock">모의 화면</em></div>
+          <div class="fl-app-body">
+            <ul class="fl-app-side"><li>새 채팅</li><li>검색</li><li class="fl-side-hot" ${at(T1.menu)}>스킬</li>
+              <li class="fl-side-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>회의록 에이전트</li></ul>
+            <div class="fl-app-main" ${at(T1.list)}><b class="fl-app-title">스킬</b>
+              <ul class="fl-skill-list">${SKILL_LIST.map(([name, desc, hit]) =>
+                `<li class="${hit ? "fl-row-hit" : "fl-row-dim"}" ${at(T1.find)}><code>${name}</code><span ${hit ? at(T1.read) : ""}>${desc}</span></li>`).join("")}</ul></div>
+          </div>
+          <i class="fl-cursor" aria-hidden="true"></i>
+        </div>
+        <div class="fl-follow">
+          <div class="fl-ask fl-ask-sm" ${at(200)}><small>다음 회의가 끝나면</small>“이번 녹음도 회의록으로 써 줘”</div>
+          <ol class="fl-follow-steps"><li ${at(T1.menu)}><span>사이드바에서 <b>스킬</b>을 누른다</span></li>
+            <li ${at(T1.find)}><span>목록에서 <b>meeting-minutes</b>를 찾는다</span></li>
+            <li ${at(T1.read)}><span><b>이름과 설명</b>을 읽는다</span></li></ol>
+          <p class="fl-hint" ${at(T1.hint)}>절차는 작업 폴더의 이 파일에 있다<code>.agents/skills/meeting-minutes/SKILL.md</code></p>
+        </div>
       </div>`;
     }
     const cols = [

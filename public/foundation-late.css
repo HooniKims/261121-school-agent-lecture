@@ -1363,3 +1363,116 @@
   background:radial-gradient(ellipse at 50% 65%, #f2be4e60, transparent 70%);
 }
 .fl-delegate.fl-s2 .fl-stamp { background:var(--go-l); font-size:var(--sm) }
+
+/* ───────── 10장 · 스킬: 10.1 절차 묶기, 10.2 스킬 목록 모의 화면 ───────── */
+.fl-s0 .fl-loose { top: 1cqh; width: 24%; gap: 1.5cqh; }
+.fl-s0 .fl-loose li {
+  display: flex; align-items: center; gap: .7cqw; font-size: var(--copy);
+  animation: fl-loose-in 520ms var(--ease) var(--d, 0ms) both, fl-loose-out 800ms var(--ease) var(--o, 0ms) forwards;
+}
+.fl-s0 .fl-loose li b {
+  display: grid; place-items: center; flex: none; width: 2.1cqw; aspect-ratio: 1; border-radius: 50%;
+  background: var(--tl); color: var(--pp); font-size: var(--sm);
+}
+.fl-bundle { position: absolute; left: 0; top: 0; bottom: 0; width: 25%; animation: fl-rise 620ms var(--ease) var(--d, 0ms) both; }
+.fl-bundle .fl-tree { animation: none; width: 100%; }
+.fl-bundle .fl-tree-dir { white-space: nowrap; }
+/* 서류철 삽화는 왼쪽 빈자리에만 놓고 아주 천천히 흔든다. 글과 배경 그림을 가리지 않는다. */
+.fl-folder-art {
+  position: absolute; left: 1cqw; bottom: 0; width: 17cqw; height: 24cqh; object-fit: contain; object-position: left bottom;
+  transform-origin: 50% 90%; animation: fl-folder-sway 5.2s ease-in-out calc(var(--d, 0ms) + 700ms) infinite alternate;
+  pointer-events: none;
+}
+.fl-app {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 60%; display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+  border: 2px solid var(--ink); border-radius: .8cqw; background: var(--pp); box-shadow: var(--hard);
+  animation: fl-rise 520ms var(--ease) var(--d, 0ms) both;
+}
+.fl-app-bar { display: flex; align-items: center; gap: .5cqw; padding: .8cqh 1cqw; border-bottom: 2px solid var(--ink); background: var(--cr2); font-size: var(--sm); }
+.fl-app-bar > i { width: .8cqw; aspect-ratio: 1; border-radius: 50%; background: #c9c0ad; }
+.fl-app-bar > b { margin-left: .6cqw; font-weight: 900; }
+.fl-app-bar > span { color: var(--mut); font-weight: 700; }
+.fl-mock { margin-left: auto; padding: .2cqh .7cqw; border: 2px solid var(--ink); background: var(--go); color: var(--ink) !important; font-size: var(--sm); font-weight: 900; }
+.fl-app-body { display: grid; grid-template-columns: 27% 1fr; min-height: 0; }
+.fl-app-side { display: grid; align-content: start; gap: .5cqh; padding: 1.2cqh .8cqw !important; border-right: 2px solid #cfc5b0; background: #f3ecdc; }
+.fl-app-side li { display: flex; align-items: center; gap: .5cqw; padding: .7cqh .7cqw; border-radius: .4cqw; font-size: var(--sm); font-weight: 800; color: var(--mut); }
+.fl-side-hot { background: var(--go); color: var(--ink) !important; box-shadow: 0 0 0 2px var(--ink); animation: fl-menu-pick 700ms ease var(--d, 0ms) both; }
+.fl-side-dir { margin-top: 1.2cqh; color: var(--ink) !important; }
+.fl-side-dir .fl-ico { width: 1.5cqw; height: 1.1cqw; border-width: 1px; }
+.fl-app-main { display: grid; align-content: start; gap: 1.1cqh; padding: 1.4cqh 1.2cqw; animation: fl-rise 480ms var(--ease) var(--d, 0ms) both; }
+.fl-app-title { font-size: var(--head); font-weight: 900; letter-spacing: -.05em; }
+.fl-skill-list { display: grid; gap: .9cqh; }
+.fl-skill-list li { display: grid; gap: .35cqh; padding: 1cqh .9cqw; border: 2px solid #cfc5b0; border-radius: .5cqw; background: #fffdf6; }
+.fl-skill-list code { font-size: var(--copy); font-weight: 800; }
+.fl-skill-list span { width: fit-content; font-size: var(--sm); font-weight: 700; color: var(--mut); }
+.fl-row-dim { grid-template-columns: max-content 1fr; align-items: baseline; column-gap: .9cqw; padding-block: .7cqh !important; opacity: .5; animation: fl-row-dim 500ms ease var(--d, 0ms) both; }
+.fl-row-hit { border-color: var(--ink) !important; background: var(--go-l) !important; box-shadow: var(--hard); animation: fl-row-hit 600ms ease var(--d, 0ms) both; }
+.fl-row-hit span { padding: .15cqh .35cqw; background: var(--go); color: var(--ink); animation: fl-desc-read 700ms ease var(--d, 0ms) both; }
+.fl-cursor {
+  position: absolute; left: 88%; top: 57%; z-index: 3; width: 1.5cqw; height: 2.1cqw; background: var(--ink);
+  clip-path: polygon(0 0, 0 82%, 26% 62%, 46% 100%, 62% 92%, 43% 56%, 76% 56%);
+  filter: drop-shadow(0 0 .12cqw var(--pp)); animation: fl-cursor-path 4.3s cubic-bezier(.4,0,.2,1) 300ms both;
+}
+.fl-follow { position: absolute; left: 63%; right: 0; top: 0; display: grid; gap: 1.5cqh; }
+.fl-ask.fl-ask-sm { position: static; width: auto; padding: 1.2cqh 1.1cqw; font-size: var(--copy); letter-spacing: -.04em; }
+.fl-follow-steps { display: grid; gap: .8cqh; counter-reset: fw; }
+.fl-follow-steps li {
+  display: flex; align-items: center; gap: .7cqw; padding: .85cqh .9cqw; border: 2px solid var(--ink); border-radius: .5cqw;
+  background: var(--pp); font-size: var(--sm); font-weight: 700; counter-increment: fw;
+  animation: fl-step-on 560ms var(--ease) var(--d, 0ms) both;
+}
+.fl-follow-steps li::before {
+  content: counter(fw); display: grid; place-items: center; flex: none; width: 1.9cqw; aspect-ratio: 1; border-radius: 50%;
+  background: var(--tl); color: var(--pp); font-weight: 900;
+}
+.fl-hint { display: grid; gap: .4cqh; width: 78%; color: var(--mut); font-size: var(--sm); font-weight: 700; animation: fl-rise 480ms var(--ease) var(--d, 0ms) both; }
+.fl-hint code { color: var(--ink); font-size: .92em; font-weight: 700; overflow-wrap: anywhere; }
+@keyframes fl-loose-in { from { opacity: 0; transform: translateY(-3cqh) rotate(var(--r)); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes fl-loose-out { from { opacity: 1; transform: rotate(var(--r)); } to { opacity: 0; transform: translate(23cqw, 5cqh) scale(.5); } }
+@keyframes fl-folder-sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg) translateY(-.35cqh); } }
+@keyframes fl-menu-pick { 0% { background: transparent; box-shadow: none; color: var(--mut); } 45% { transform: scale(.94); } }
+@keyframes fl-row-dim { from { opacity: 1; } }
+@keyframes fl-row-hit { 0% { border-color: #cfc5b0; background: #fffdf6; box-shadow: none; } 55% { transform: scale(1.02); } }
+@keyframes fl-desc-read { 0% { background: transparent; color: var(--mut); } 40% { background: var(--co-l); } }
+@keyframes fl-cursor-path {
+  0% { left: 46%; top: 86%; }
+  26%, 34% { left: 13%; top: 43%; }
+  82%, 100% { left: 88%; top: 57%; }
+}
+.fl-row-dim span { width: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* 휴대폰처럼 좁은 화면: 글자가 더 줄지 않으므로 곁가지를 접고 사이드바, meeting-minutes의 이름·설명, 따라 할 세 단계만 남긴다. */
+@media (max-width: 640px) {
+  .fl-s1 .fl-row-dim span, .fl-s1 .fl-hint, .fl-s1 .fl-app-bar > span, .fl-s1 .fl-side-dir .fl-ico { display: none; }
+  .fl-s1 .fl-app { width: 56%; }
+  .fl-s1 .fl-app-body { grid-template-columns: 30% 1fr; }
+  .fl-s1 .fl-app-side { padding: .8cqh .5cqw !important; gap: .2cqh; }
+  .fl-s1 .fl-app-side li { padding: .4cqh .4cqw; }
+  .fl-s1 .fl-app-main { padding: .8cqh .8cqw; gap: .6cqh; }
+  .fl-s1 .fl-skill-list { gap: .5cqh; }
+  .fl-s1 .fl-skill-list li { padding: .5cqh .6cqw; }
+  .fl-s1 .fl-skill-list code { font-size: var(--sm); }
+  .fl-s1 .fl-follow { left: 58%; gap: .7cqh; }
+  .fl-s1 .fl-ask.fl-ask-sm { padding: .7cqh .8cqw; font-size: var(--sm); gap: .2cqh; }
+  .fl-s1 .fl-follow-steps { gap: .45cqh; }
+  .fl-s1 .fl-follow-steps li { padding: .4cqh .5cqw; gap: .5cqw; }
+  .fl-s1 .fl-follow-steps li::before { width: 2.6cqw; }
+  .fl-s1 .fl-added { right: auto; left: 58%; bottom: -5.2cqh; transform: none; padding: .3cqh .8cqw; }
+  .fl-s1 .fl-skill-list li:last-child { display: none; }
+  /* 10.1: 오른쪽 이름표 열을 접고 문서 카드를 넓혀 네 절차가 모두 테두리 안에 들어오게 한다. */
+  .fl-s0 .fl-anat { display: none; }
+  .fl-s0 .fl-skillcard { left: 29%; width: 71%; bottom: auto; }
+  .fl-s0 .fl-skill-page { height: auto; gap: .45cqh; padding: .9cqh 1.2cqw 1.1cqh; }
+  .fl-s0 .fl-skill-tab { padding: .35cqh .9cqw; }
+  .fl-s0 .fl-skill-page code { white-space: normal; }
+  .fl-s0 .fl-k-proc { margin-top: 0; }
+  .fl-s0 .fl-skill-page ol { gap: .35cqh; }
+  .fl-s0 .fl-skill-page ol li { padding: .3cqh .6cqw; }
+  .fl-s0 .fl-bundle { width: 27%; }
+  .fl-s0 .fl-tree { gap: .6cqh; top: 1cqh; }
+  .fl-s0 .fl-tree li:not(.fl-tree-dir) { padding: .4cqh .6cqw; }
+  .fl-s0 .fl-tree-hot::after { display: none; }
+  .fl-s0 .fl-folder-art { width: 14cqw; height: 15cqh; bottom: 6cqh; }
+  .fl-s0 .fl-added { right: auto; left: 0; bottom: -1cqh; transform: none; padding: .3cqh .8cqw; }
+  .fl-s0 .fl-loose { width: 27%; gap: .8cqh; }
+  .fl-s0 .fl-loose li { padding: .5cqh .6cqw; font-size: var(--sm); }
+}

@@ -163,6 +163,11 @@ async function verify() {
             );
             assert.ok(backgroundMoves, 'No looping background at ' + n + '.' + (step + 1));
           }
+          if (lessons[n - 1].originalNumber === 12 && step < 2) {
+            const before = await page.locator('#count').innerText();
+            await page.locator('#next').click();
+            assert.equal(await page.locator('#count').innerText(), before, 'First click should reveal the completed skill scene');
+          }
           if (n < lessons.length || step < 2) await page.keyboard.press('ArrowRight');
         }
         if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
@@ -225,6 +230,27 @@ async function verify() {
         return captionTop - Math.max(...labels.map(label => label.getBoundingClientRect().bottom));
       });
       assert.ok(gap > 0, 'Slide 5.1 caption covers the workflow labels at width ' + width);
+      await page.goto(site + '/#10.1');
+      const procedures = page.locator('.fl-skill-page ol li');
+      assert.equal(await procedures.count(), 4);
+      const proceduresFit = await procedures.evaluateAll(items => {
+        const card = items[0].closest('.fl-skill-page').getBoundingClientRect();
+        return items.every(item => {
+          const row = item.getBoundingClientRect();
+          return row.bottom <= card.bottom && row.right <= card.right;
+        });
+      });
+      assert.ok(proceduresFit, 'Slide 10.1 overflows the procedure card at width ' + width);
+      await page.goto(site + '/#10.2');
+      const description = page.locator('.fl-row-hit span');
+      assert.ok(await description.isVisible(), 'The meeting skill description is hidden');
+      const fits = await description.evaluate(el => {
+        const window = el.closest('.fl-app').getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()].every(r => r.bottom <= window.bottom && r.right <= window.right);
+      });
+      assert.ok(fits, 'Slide 10.2 clips the selected skill description at width ' + width);
     }
     for (const path of ['/#1', '/#4.3', '/advanced/#4.3', '/#10.3']) {
       await page.goto(site + path);

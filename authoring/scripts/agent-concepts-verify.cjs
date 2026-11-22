@@ -20,6 +20,15 @@ async function walkCourse(page, path, count) {
       stages.push(text);
       if (lesson.originalNumber === 1) assert.equal(await page.locator('.foundation-cover-window img[src="/art/foundation-cover.webp"]').count(), 1);
       if (lesson.originalNumber === 2) assert.equal(await page.locator('#foundation-backdrop img[src="/art/foundation-worksheet.webp"]').count(), 1);
+      if (lesson.originalNumber === 12 && s === 0) {
+        const folder = page.locator('#drawing img[src="/art/meeting-skill-folder.webp"]').first();
+        assert.ok(await folder.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+      }
+      if (lesson.originalNumber === 12 && s === 1) {
+        assert.match(text, /meeting-minutes/);
+        assert.match(text, /스킬/);
+        assert.match(text, /회의록/);
+      }
       if (lesson.originalNumber <= 6) {
         assert.doesNotMatch(text, teamTerms);
         assert.doesNotMatch(text, oldExample);
