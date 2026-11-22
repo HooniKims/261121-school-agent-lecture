@@ -1,6 +1,6 @@
 # 261121_학교에이전트강의
 
-[공개 강의 · AI 에이전트 이해하기](https://schoolagent.alluser.kr/)
+[공개 강의 · AI 에이전트 이해하기](https://schoolagent.alluser.kr/) · [최종 화면 PDF · 32장](https://schoolagent.alluser.kr/school-agents-final.pdf)
 
 공개본은 움직이는 로봇 표지로 시작합니다. 첫 25분은 교사가 내일 나눠 줄 활동지를 맡기고 에이전트가 인쇄 미리보기로 결과를 확인하는 과정입니다. 7~8장에서는 새로 그린 종이 로봇 GIF를 보며 에이전트와 멀티에이전트의 차이를 짚습니다. 두 장의 진행 시간은 발표자가 정합니다. 9장에서 여러 담당자가 결과를 주고받는 방식으로 넘어갑니다. 15~20장은 Codex로 회의록 에이전트를 만드는 시연이고, 휴식 뒤 45분은 학교 업무 모둠 실습입니다. 발표와 상세 강의안은 같은 강의 순서(`public/course.js`)를 사용합니다.
 
@@ -45,7 +45,7 @@ API에는 하이픈 없이 대문자 10자리 코드를 전달합니다. 제출 
 
 ## 배포 담당자
 
-`wrangler.jsonc`는 독립 Worker `school-agent-lab`, 전용 SQLite Durable Object `Classroom`, 정적 에셋 배포 경로 `.wrangler/site-assets`를 선언합니다. Wrangler 빌드가 `public/`에서 이 경로를 준비합니다. PowerPoint가 25 MiB를 넘으면 Worker가 조각을 이어 기존 파일 주소로 내려줍니다. Custom Domain은 `schoolagent.alluser.kr` 한 호스트로 지정합니다.
+`wrangler.jsonc`는 독립 Worker `school-agent-lab`, 전용 SQLite Durable Object `Classroom`, 정적 에셋 배포 경로 `.wrangler/site-assets`를 선언합니다. Wrangler 빌드가 `public/`에서 이 경로를 준비합니다. 강의 자료는 `public/school-agents-final.pdf` 한 파일을 정적 에셋으로 배포합니다. PDF는 각 장의 마지막 화면을 한 쪽씩 담고, 크기는 5MB 이하로 맞춥니다. Custom Domain은 `schoolagent.alluser.kr` 한 호스트로 지정합니다.
 
 1. Cloudflare에서 `alluser.kr` 존을 관리하는 계정으로 인증하고, `schoolagent.alluser.kr`에 충돌하는 DNS 레코드나 Worker 연결이 있는지 확인합니다. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 2. 강의 파일과 참여 링크를 확인한 뒤 이 폴더에서 `npm run deploy`를 실행합니다.

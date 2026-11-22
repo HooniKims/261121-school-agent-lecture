@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { once } from "node:events";
@@ -146,58 +146,43 @@ test("local Worker serves the room and persists isolated collaboration in SQLite
   }
 });
 
-test("the PowerPoint URL serves small files and streams large files across chunk boundaries", async () => {
+test("retired PowerPoint downloads return 404 with or without leftover files", async () => {
   const project = await mkdtemp(join(tmpdir(), "school-agent-download-"));
-  const doc = join(project, "public", "school-agents.pptx");
+  const publicDir = join(project, "public");
+  const chunkDirectory = "pptx-" + "a".repeat(64);
+  const retired = [
+    "school-agents.pptx",
+    "school-agents-light.pptx",
+    "school-agents-download.json",
+    chunkDirectory + "/0.bin",
+  ];
   let worker;
   try {
-    await mkdir(join(project, "public"));
+    await mkdir(publicDir);
     await mkdir(join(project, "authoring", "scripts"), { recursive: true });
     await cp("src", join(project, "src"), { recursive: true });
     await cp("wrangler.jsonc", join(project, "wrangler.jsonc"));
     await cp("authoring/scripts/prepare-site-assets.mjs", join(project, "authoring/scripts/prepare-site-assets.mjs"));
+    await writeFile(join(publicDir, "index.html"), "<h1>School Agent Lab</h1>");
 
-    for (const size of [1907, 26 * 1024 * 1024 + 19]) {
-      const bytes = Buffer.allocUnsafe(size);
-      for (let i=0; i<size; i++) bytes[i] = (i*73 + (i>>>16)) & 255;
-      await writeFile(doc, bytes);
+    for (const withLeftovers of [false, true]) {
+      if (withLeftovers) {
+        await mkdir(join(publicDir, chunkDirectory));
+        for (const path of retired) await writeFile(join(publicDir, path), "retired download");
+      }
       worker = await startWorker(join(project, ".state"), project);
-      const url = worker.base + "/school-agents.pptx";
-      const get = await fetch(url);
-      assert.equal(get.status, 200);
-      assert.equal(Buffer.compare(Buffer.from(await get.arrayBuffer()), bytes), 0);
-      const head = await fetch(url, {method:"HEAD"});
-      assert.equal(head.status, 200);
-      assert.equal(Number(head.headers.get("content-length")), size);
-      assert.equal((await head.arrayBuffer()).byteLength, 0);
-
-      const suffix = await fetch(url, { headers: { Range: "bytes=-17" } });
-      assert.equal(suffix.status, 206);
-      assert.deepEqual(Buffer.from(await suffix.arrayBuffer()), bytes.subarray(-17));
-
-      if (size > 25*1024*1024) {
-        const manifest = await readFile(join(project, ".wrangler/site-assets/school-agents-download.json"), "utf8");
-        const {partSize} = JSON.parse(manifest);
-        const start = partSize-8;
-        const end = partSize+14;
-        const cross = await fetch(url, {headers:{Range:`bytes=${start}-${end}`}});
-        assert.equal(cross.status, 206);
-        assert.equal(cross.headers.get("Content-Range"), `bytes ${start}-${end}/${size}`);
-        assert.deepEqual(Buffer.from(await cross.arrayBuffer()),bytes.subarray(start, end+1));
-        const unsatisfied = await fetch(url, {headers:{Range:`bytes=${size}-`}});
-        assert.equal(unsatisfied.status, 416);
-        assert.equal(unsatisfied.headers.get("Content-Range"), `bytes */${size}`);
-        const cached = await fetch(url, {headers:{"If-None-Match":get.headers.get("ETag")}});
-        assert.equal(cached.status, 304);
-        const obsolete = await fetch(url, {method:"HEAD",headers:{"If-Range":'"old"',Range:"bytes=0-5"}});
-        assert.equal(obsolete.status, 200);
-        assert.equal(Number(obsolete.headers.get("Content-Length")), size);
+      assert.equal((await fetch(worker.base + "/")).status, 200);
+      for (const path of retired) {
+        const url = worker.base + "/" + path;
+        assert.equal((await fetch(url)).status, 404, path);
+        assert.equal((await fetch(url, { method: "HEAD" })).status, 404, path);
+        assert.equal((await fetch(url, { headers: { Range: "bytes=0-9" } })).status, 404, path);
       }
       await worker.stop();
       worker = null;
     }
   } finally {
-    if (worker) await worker.stop();
-    await rm(project, {recursive:true, force:true});
+    await worker?.stop();
+    await rm(project, { recursive: true, force: true });
   }
 });

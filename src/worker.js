@@ -1,5 +1,4 @@
 import { DurableObject } from "cloudflare:workers";
-import { serveDeck } from "./pptx-download.js";
 
 const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const codePattern = new RegExp(`^[${alphabet}]{10}$`);
@@ -77,10 +76,9 @@ function entryText(value, max) {
 }
 
 export default {
-  async fetch(request, env, context) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
-    if (pathname === "/school-agents.pptx") return serveDeck(request, env.ASSETS, context);
     if (pathname === "/" && ["GET", "HEAD"].includes(request.method)) {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));

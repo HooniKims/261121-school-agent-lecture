@@ -7,12 +7,12 @@
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | 32장, 장마다 3단계로 진행하는 모션 슬라이드. 방향키로 진행하고 O로 장 목록, N으로 강사 노트를 연다. [공개 첫 장](https://schoolagent.alluser.kr/#1) |
-| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 32장 96단계 모두 웹과 PowerPoint에서 배경이 움직인다. PPTX는 약 45.3 MiB이며 같은 주소에서 한 파일로 내려받는다. Worker `school-agent-lab` 버전 `53ce07db-276f-4970-bd15-78800238aa45`. |
+| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 32장 96단계 모두 웹에서 배경이 움직인다. 2026-11-22에 각 장의 마지막 화면을 담은 32쪽 PDF(3,751,421바이트)를 배포하고 PowerPoint 원본·경량본의 공개 주소를 닫았다. Worker `school-agent-lab` 버전 `a491c147-080a-40e5-84ee-f3cacf45c356`. |
 | 강의 흐름 | 첫 25분(1~6장)은 에이전트 한 명의 일을 활동지 인쇄 사례로 설명한다. 7~8장은 에이전트와 멀티에이전트 개념 설명(자율 진행), 9~14장은 역할 나누기와 도구·작업 공간 25분, 15~20장은 회의록 에이전트 직접 만들기 15분, 21장은 휴식 10분, 22~32장은 학교 적용 45분. [직접 만들기 첫 장](https://schoolagent.alluser.kr/#15) · [학교 적용 첫 장](https://schoolagent.alluser.kr/#22) |
-| 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 15~18장은 윈도우 탐색기·메모장 모션, 19장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 20장은 그 실행에서 저장된 회의록이다. 19장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. PowerPoint 19장에도 GIF가 들어 있다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
-| 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [PowerPoint 원본 파일](public/school-agents.pptx) |
+| 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 15~18장은 윈도우 탐색기·메모장 모션, 19장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 20장은 그 실행에서 저장된 회의록이다. 19장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
+| 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [최종 화면 PDF · 32장](https://schoolagent.alluser.kr/school-agents-final.pdf)(원본 `public/school-agents-final.pdf`) |
 | 레퍼런스 | [영상 분석](reference/영상%20분석.md), [한국어 타임코드 자막](reference/captions.ko-orig.vtt), [장면 분석과 스토리보드](reference/full), [참고 웹 슬라이드 캡처](reference/slide-design). 원본의 결과 확인·재시도 설명을 강의 4장에서는 5번 문항이 다음 쪽에 넘어간 수업 활동지로 설명한다. |
-| 후속 작업 | PowerPoint 슬라이드 쇼에서 19장 GIF가 움직이는지 확인한다(파일에 들어간 것까지만 확인했다). 한컴오피스에서 [결과 회의록](authoring/recordly/result)과 [양식](demo/회의록%20에이전트/양식/회의록%20양식.hwpx)을 열어 표·글꼴을 확인한다(이 Mac에는 한컴이 없어 rhwp 렌더러로만 확인했다). 윈도우 PC에서 같은 폴더로 한 번 실행해 받아쓰기 도구 설치 안내를 확인한다. 학교 적용 부분은 15분 줄어든 45분에 맞춰 모둠 활동 시간을 실제 연수에서 점검한다. |
+| 후속 작업 | 한컴오피스에서 [결과 회의록](authoring/recordly/result)과 [양식](demo/회의록%20에이전트/양식/회의록%20양식.hwpx)을 열어 표·글꼴을 확인한다(이 Mac에는 한컴이 없어 rhwp 렌더러로만 확인했다). 윈도우 PC에서 같은 폴더로 한 번 실행해 받아쓰기 도구 설치 안내를 확인한다. 학교 적용 부분은 15분 줄어든 45분에 맞춰 모둠 활동 시간을 실제 연수에서 점검한다. |
 
 ## 어디를 수정할까
 
@@ -54,6 +54,8 @@ node authoring/scripts/agent-concepts-verify.cjs http://localhost:8787
 
 ## 강의 수정 후 PPTX와 강사용 진행안 갱신
 
+PPTX는 이제 제작 중간본이며 배포하지 않는다. 배포 자료는 `public/school-agents-final.pdf`다.
+
 브라우저에서 추가한 두 장의 제목·삽화·자막 위치를 캡처하고, 보관한 기존 발표 파일에 새 장을 삽입한다. 기존 캐릭터와 시연 영상의 재생 타이밍은 원본에서 가져온다.
 
 1. 프로젝트 루트에서 `python3 -m http.server 8897 --bind 127.0.0.1 --directory public`으로 정적 미리보기를 연다.
@@ -66,7 +68,7 @@ python3 authoring/scripts/export-course-pptx.py
 python3 authoring/scripts/verify-course-pptx.py
 ```
 
-3. 1장에서 표지 영상이 움직이고 클릭으로 단계를 넘겨도 이어지는지, 2장의 책상 삽화가 보이는지 확인한다. 4장 활동지의 둘째 쪽과 수정 후 한 쪽 미리보기, 17장 메모장 입력, 19장 실행 영상, 22장 학교 사례를 열어 자막과 화면을 대조한다. PowerPoint 슬라이드 쇼에서도 클릭 순서를 확인한다. 공개할 변경이 준비되면 `npm run deploy`로 기존 Cloudflare Worker `school-agent-lab`에 배포한다. 공동 작업방은 `Classroom` Durable Object를 사용한다.
+3. 1장에서 표지 영상이 움직이고 클릭으로 단계를 넘겨도 이어지는지, 2장의 책상 삽화가 보이는지 확인한다. 4장 활동지의 둘째 쪽과 수정 후 한 쪽 미리보기, 17장 메모장 입력, 19장 실행 영상, 22장 학교 사례를 열어 자막과 화면을 대조한다. 강의 화면이 바뀌었으면 `public/school-agents-final.pdf`도 32장 최종 화면으로 다시 만든다. 공개할 변경이 준비되면 `npm run deploy`로 기존 Cloudflare Worker `school-agent-lab`에 배포한다. 공동 작업방은 `Classroom` Durable Object를 사용한다.
 
 ## 다음 세션의 출발점
 
