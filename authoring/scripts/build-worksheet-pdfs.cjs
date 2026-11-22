@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const publicDir = path.resolve(__dirname, '../../public');
 const instruction = '글을 읽고 물음에 답하세요.';
-const answerInstruction = '답은 아래 답칸에 쓰세요.';
+const answerInstruction = '아래 빈칸에 답을 쓰세요.';
 const questions = [
   '글의 중심 내용을 쓰세요.',
   '중요한 낱말을 하나 고르세요.',

@@ -21,9 +21,9 @@
     "자기 생각을 한 문장으로 쓰세요."
   ];
   const instruction = "글을 읽고 물음에 답하세요.";
-  const answerInstruction = "답은 아래 답칸에 쓰세요.";
-  const conditions = ["A4 1쪽", "5문항", "본문 11pt", "답칸 두 줄"];
-  const keptConditions = "5문항 · 본문 11pt · 답칸 두 줄 유지";
+  const answerInstruction = "아래 빈칸에 답을 쓰세요.";
+  const conditions = ["A4 1쪽", "5문항", "본문 11pt", "빈칸 두 줄"];
+  const keptConditions = "5문항 · 본문 11pt · 빈칸 두 줄 유지";
 
   function question(number, moving = false) {
     return `<li class="fm-question${moving ? " fm-question-return" : ""}" value="${number}">
@@ -123,12 +123,18 @@
       <div class="fm-edit-proof" ${cue("drop")}>
         <div class="fm-print-toolbar">활동지 편집</div>
         <div class="fm-edit-lines">
-          <span>${instruction}</span>
-          <del class="fm-duplicate">${answerInstruction}</del>
+          <span class="fm-edit-field" aria-label="남기는 안내: ${instruction}">${instruction}</span>
+          <del class="fm-erase-line" aria-label="지우는 안내: ${answerInstruction}"><span class="fm-edit-field fm-erase-field">${answerInstruction}</span></del>
+          <div class="fm-edit-question" aria-label="남기는 문항: 5번 문항과 학생이 답을 쓸 빈칸 두 줄">
+            <b>5. ${questions[4]}</b>
+            <i class="fm-edit-blank" aria-hidden="true"></i><i class="fm-edit-blank" aria-hidden="true"></i>
+            <small ${cue("print", 3050)}>학생이 답을 쓸 빈칸 두 줄</small>
+          </div>
+          <span class="fm-eraser" aria-hidden="true"><img src="/art/worksheet-eraser.webp" alt="" onerror="this.parentNode.classList.add('is-missing')"></span>
         </div>
-        <div class="fm-edit-locked" ${cue("print", 930)}>${keptConditions}</div>
+        <div class="fm-edit-locked" ${cue("print", 3300)}>${keptConditions}</div>
       </div>
-      <div class="fm-work-aside" ${cue("word", 550)}><b>답칸이 보이니<br>이 한 줄은 뺀다</b></div>
+      <div class="fm-work-aside" ${cue("word", 550)}><b>빈칸이 보이니<br>이 한 줄은 지운다</b></div>
     </div>`;
     return `<div class="fm-work-flow fm-proof-flow">
       ${preview("after")}
@@ -154,7 +160,7 @@
     const stop = 1320;
     return `<div class="fm-score fm-score--question" style="--run-until:${stop}ms">
       <div class="fm-question-case" ${cue("slip")}><small>만약</small>
-        <b>그래도 넘친다면</b><span>한 쪽에 맞추려면<br>답칸을 줄여야 한다.</span>
+        <b>그래도 넘친다면</b><span>한 쪽에 맞추려면<br>빈칸을 줄여야 한다.</span>
       </div>
       <div class="fm-trackfield">
         <div class="fm-runner fm-runner-stop">${window.foundationCharacter("runner", 0, stop, "runner-stop")}
@@ -168,7 +174,7 @@
 
   function instructions(s) {
     if (s === 0) return `<div class="fm-rulepair"><div class="fm-loose" ${cue("land")}><small>이번 활동지</small><b>5문항으로<br>만들기</b></div>
-      <div class="fm-manual-cover" ${cue("slip",320)}><small>매번 지킬 규칙</small><b>A4 한 쪽<br>본문 11pt<br>답칸 두 줄</b><i></i></div></div>`;
+      <div class="fm-manual-cover" ${cue("slip",320)}><small>매번 지킬 규칙</small><b>A4 한 쪽<br>본문 11pt<br>빈칸 두 줄</b><i></i></div></div>`;
     if (s === 2) return `<div class="fm-proof"><div ${cue("slip")}><small>새 작업</small><b>활동지를 새로 만들어 줘.</b></div>
       <span ${cue("strike",420)}>→</span><div class="fm-proof-sheet" ${cue("print",680)}><small>지침에 따라 작성</small><b>새 활동지</b><strong ${cue("stamp",1100)}>인쇄 미리보기 확인</strong></div></div>`;
     const leaf=(name,tool,side)=>`<div class="fm-leaf ${side}" ${cue(side==="right"?"fold":"slip",side==="right"?320:0)}>

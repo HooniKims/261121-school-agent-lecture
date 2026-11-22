@@ -45,6 +45,11 @@ async function verify() {
           assert.doesNotMatch(text, teamTerms);
           assert.doesNotMatch(text, oldExample);
         }
+        if (n === 4 && s === 1) {
+          assert.ok(await page.locator('.fm-eraser img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+          assert.equal(await page.locator('.fm-edit-blank').count(), 2);
+          assert.equal(await page.locator('.fm-erase-line').evaluate(el => el.getBoundingClientRect().height), 0);
+        }
         if (n === 17 && s === 0) assert.match(text, /# 회의록 에이전트/);
         if (n === 17 && s === 2) assert.match(text, /확인 필요/);
         if (n === 18 && s === 1) assert.match(text, /AGENTS\.md/);
@@ -67,7 +72,7 @@ async function verify() {
     assert.match(scenes[0].join(' '), /목표/);
     assert.match(scenes.slice(0,3).flat().join(' '), /활동지/);
     const worksheet = scenes[3].join(' ');
-    for (const term of [/5번|다섯째|다섯 번째/, /두 쪽|둘째|두 번째|2\s*쪽|2\s*\/\s*2/, /한 쪽|한 장|1\s*쪽|1\s*\/\s*1/, /11\s*(?:pt|포인트)/i, /답\s*칸|답\s*쓸|답을\s*쓸/]) assert.match(worksheet,term);
+    for (const term of [/5번|다섯째|다섯 번째/, /두 쪽|둘째|두 번째|2\s*쪽|2\s*\/\s*2/, /한 쪽|한 장|1\s*쪽|1\s*\/\s*1/, /11\s*(?:pt|포인트)/i, /빈칸|답을\s*쓸/]) assert.match(worksheet,term);
     assert.match(scenes[6].join(' '), /에이전트/);
     assert.match(scenes[6].join(' '), /목표/);
     assert.match(scenes[6].join(' '), /결과/);
