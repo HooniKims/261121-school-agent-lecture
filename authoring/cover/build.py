@@ -17,6 +17,8 @@ FPS, SECONDS = 24, 10
 FRAME_COUNT = FPS * SECONDS
 RESET_FRAME = int(9.5 * FPS)
 SCALE = SIZE[0] / 768
+FIRST_MOTION = (0.17, 4.45)
+SECOND_MOTION = (4.60, 9.45)
 # These coordinates are on the 768×512 drawing. The shoulder cut ends inside
 # the stationary socket. The claw and its sheet continue the moving wrist.
 CROP = (502, 209, 745, 340)
@@ -47,11 +49,15 @@ def pulse(t, start, peak, hold, end):
 
 
 def lift(t):
-    return 7.4 * pulse(t, 4.05, 5.75, 6.45, 9.15)
+    first = pulse(t, FIRST_MOTION[0], 2.34, 2.46, FIRST_MOTION[1])
+    second = pulse(t, SECOND_MOTION[0], 7.02, 7.14, SECOND_MOTION[1])
+    return 7.4 * (.82 * first + second)
 
 
 def inspect(t):
-    return pulse(t, .5, 1.75, 2.25, 3.8)
+    first = pulse(t, FIRST_MOTION[0], 1.99, 2.10, FIRST_MOTION[1])
+    second = pulse(t, SECOND_MOTION[0], 6.67, 6.78, SECOND_MOTION[1])
+    return .88 * first + second
 
 
 class Cover:
@@ -112,9 +118,15 @@ class Cover:
 
     def frame(self, t):
         up = lift(t)
-        if up == 0:
-            strength = inspect(t)
-            return self.props.draw(self.source.copy(), strength) if strength else self.source
+        strength = inspect(t)
+        if not (up or strength):
+            return self.source
+        result = self.source.copy()
+        if up:
+            self.draw_submission(result, up)
+        return self.props.draw(result, strength)
+
+    def draw_submission(self, result, up):
         coordinates = [self.yy + up * SCALE * self.weight, self.xx]
         new_a = map_coordinates(self.alpha, coordinates, order=1)
         new_arm = np.stack([map_coordinates(self.arm[:, :, c], coordinates, order=1)
@@ -140,9 +152,7 @@ class Cover:
         uncovered = fringe & (new_a < .05) & (up > 2.5)
         rgb[uncovered] = self.rgb[self.yy[uncovered].astype(int) + 9,
                                   self.xx[uncovered].astype(int)]
-        result = self.source.copy()
         result.paste(Image.fromarray(np.uint8(np.rint(np.clip(rgb, 0, 255)))), self.box[:2])
-        return result
 
 
 FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error"]

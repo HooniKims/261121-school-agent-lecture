@@ -15,7 +15,7 @@ async function verifyCoverProps(cover) {
     {name:'bookcase', box:[746,25,103,112], moves:false},
     {name:'tray', box:[650,393,184,63], moves:false},
   ];
-  const changes = await cover.evaluate(async (coverVideo, regions) => {
+  const {changes, simultaneousSamples} = await cover.evaluate(async (coverVideo, regions) => {
     const film = URL.createObjectURL(await (await fetch(coverVideo.currentSrc)).blob());
     const video = document.createElement('video');
     const ready = new Promise(resolve => video.addEventListener('loadeddata', resolve, {once:true}));
@@ -24,31 +24,36 @@ async function verifyCoverProps(cover) {
     const canvas = new OffscreenCanvas(850,567);
     const ctx = canvas.getContext('2d', {willReadFrequently:true});
     const maxChanged = regions.map(() => 0);
-    let original;
-    for (const fraction of [.01, .15, .25, .45, .60, .75]) {
+    let original, previous;
+    let simultaneousSamples = 0;
+    for (let time = .1; time < video.duration; time += .25) {
       const sought = new Promise(resolve => video.addEventListener('seeked', resolve, {once:true}));
-      video.currentTime = video.duration * fraction;
+      video.currentTime = time;
       await sought;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const crops = regions.map(region => ctx.getImageData(...region.box).data);
-      if (!original) { original = crops; continue; }
-      crops.forEach((crop, r) => {
+      if (!original) { original = previous = crops; continue; }
+      const movingNow = crops.map((crop, r) => {
+        const before = regions[r].moves ? previous[r] : original[r];
         let changed = 0;
         for (let p = 0; p < crop.length; p += 4) {
-          const before = original[r];
           if (Math.abs(crop[p] - before[p]) > 12 || Math.abs(crop[p+1] - before[p+1]) > 12 ||
               Math.abs(crop[p+2] - before[p+2]) > 12) changed++;
         }
         maxChanged[r] = Math.max(maxChanged[r], changed);
+        return changed > 20;
       });
+      if (regions.every((region, i) => !region.moves || movingNow[i])) simultaneousSamples++;
+      previous = crops;
     }
     URL.revokeObjectURL(film);
-    return maxChanged;
+    return {changes:maxChanged, simultaneousSamples};
   }, regions);
   regions.forEach(({name, moves}, i) => {
     if (moves) assert.ok(changes[i] > 20, 'Cover lost its ' + name + ' motion');
     else assert.equal(changes[i], 0, 'Cover drags the ' + name);
   });
+  assert.ok(simultaneousSamples >= 4, 'Both arms and their props must move together across multiple frames');
 }
 
 async function verifyConceptImage(page, type, step, reduced) {

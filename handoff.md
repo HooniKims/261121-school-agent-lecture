@@ -7,7 +7,7 @@
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | 32장, 장마다 3단계로 진행하는 모션 슬라이드. 방향키로 진행하고 O로 장 목록, N으로 강사 노트를 연다. [공개 첫 장](https://schoolagent.alluser.kr/#1) |
-| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 웹 강의는 32장 96단계이며 각 단계는 발표자가 직접 넘긴다. 2026-11-22에 각 장의 마지막 화면을 담은 32쪽 PDF(3,336,080바이트)를 배포하고 PowerPoint 원본·경량본의 공개 주소를 닫았다. Worker `school-agent-lab` 버전 `d6b2952f-862a-407d-9cb0-9c8a8dab534f`. |
+| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 웹 강의는 32장 96단계이며 각 단계는 발표자가 직접 넘긴다. 2026-11-22에 각 장의 마지막 화면을 담은 32쪽 PDF(3,336,080바이트)를 배포하고 PowerPoint 원본·경량본의 공개 주소를 닫았다. Worker `school-agent-lab` 버전 `b98c308a-de77-4ef0-a765-9c09dd74b579`. |
 | 강의 흐름 | 첫 25분(1~6장)은 에이전트 한 명의 일을 활동지 인쇄 사례로 설명한다. 7~8장은 에이전트와 멀티에이전트 개념 설명(자율 진행), 9~14장은 역할 나누기와 도구·작업 공간 25분, 15~20장은 회의록 에이전트 직접 만들기 15분, 21장은 휴식 10분, 22~32장은 학교 적용 45분. [직접 만들기 첫 장](https://schoolagent.alluser.kr/#15) · [학교 적용 첫 장](https://schoolagent.alluser.kr/#22) |
 | 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 15~18장은 윈도우 탐색기·메모장 모션, 19장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 20장은 그 실행에서 저장된 회의록이다. 19장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
 | 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [최종 화면 PDF · 32장](https://schoolagent.alluser.kr/school-agents-final.pdf)(원본 `public/school-agents-final.pdf`) |
@@ -22,7 +22,7 @@
 | --- | --- |
 | 강의 전체 순서, 휴식, 후반 학교 사례 배치 | `public/course.js`, `public/lesson.js` |
 | 개념 장의 제목·단계별 자막·발문·강사 노트 | 기존 장은 `public/foundations.js`, 추가한 7~8장은 `public/concept-lessons.js` |
-| 전반부 타이포그래피·모션·삽화 | 1~6장과 공통 화면은 `public/foundation-art.*`, 9~14장은 `public/foundation-late.*`, 1장은 로봇이 돋보기로 왼손의 종이를 살핀 뒤 오른손의 종이를 서류함 쪽으로 움직이는 10초 표지 영상(`public/art/foundation-cover-loop.mp4`)을 세 단계에 걸쳐 이어 재생하고, 2장은 페더 처리한 교사 책상 그림을 움직인다. 장면별 페더 삽화는 `public/foundation-plates.*`와 `public/art/foundation-*.webp`에 있다. `node authoring/scripts/agent-motion-qa.cjs <URL>`로 96단계의 배경 모션과 전반부 다시 보기를 확인한다. |
+| 전반부 타이포그래피·모션·삽화 | 1~6장과 공통 화면은 `public/foundation-art.*`, 9~14장은 `public/foundation-late.*`, 1장은 로봇이 돋보기로 왼손의 종이를 살피는 동안 오른팔도 서류함 위에서 종이를 함께 움직이는 10초 표지 영상(`public/art/foundation-cover-loop.mp4`, 재현 코드 `authoring/cover/build.py`)을 세 단계에 걸쳐 이어 재생하고, 2장은 페더 처리한 교사 책상 그림을 움직인다. 장면별 페더 삽화는 `public/foundation-plates.*`와 `public/art/foundation-*.webp`에 있다. `node authoring/scripts/agent-motion-qa.cjs <URL>`로 96단계의 배경 모션과 전반부 다시 보기를 확인한다. |
 | 7~8장 신규 GIF | `public/art/concepts/`에 단계별 GIF와 동작 줄이기용 WebP가 있다. 두 장의 생성 원화·프롬프트와 제작 코드는 `authoring/characters/concepts/`에 보관한다. |
 | 후반 배경 삽화 | 15~32장은 `public/applied-backdrops.js`와 `public/applied-backdrops.css`에서 장별 소품과 반복 동작을 정하고, `public/art/classroom/`에서 소품 원화를 불러온다. |
 | 윤문 | 새 강의와 수정 작업은 [강의안 프롬프트](강의안%20프롬프트.md)와 [강의안 문체 가이드](강의안_문체_가이드.md)를 참고한다. [강의 원고 윤문 기록](_tasks/04-강의원고-윤문.md)에 단계별 수정 예가 있다. |
