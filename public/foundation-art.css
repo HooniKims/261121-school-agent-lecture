@@ -123,7 +123,7 @@
 .fm-overflow-sheet .fm-question::before {color:#93432d}
 
 .fm-edit-lines {
-  --field-w:31cqw;--field-h:5.3cqh;--erase-at:1.05s;--erase-for:1.25s;
+  --field-w:31cqw;--field-h:5.3cqh;--erase-at:4s;--erase-for:4s;
   position:relative;box-sizing:border-box;display:grid;justify-items:start;align-content:start;min-height:32.4cqh;padding:2.1cqh 1.9cqw 2.2cqh;background:#fff9eb;color:#27463b;
 }
 .fm-edit-field {
@@ -133,7 +133,7 @@
 /* 지우는 안내 줄: 기본값이 지운 뒤(접힌) 상태라서 동작 줄이기에서는 편집을 마친 화면이 보인다. */
 .fm-erase-line {
   display:block;height:0;margin-top:0;overflow:hidden;text-decoration:none;opacity:0;
-  animation:fm-erase-collapse .62s cubic-bezier(.4,0,.2,1) calc(var(--erase-at) + var(--erase-for) + .18s) both;
+  animation:fm-erase-collapse 1s cubic-bezier(.45,0,.2,1) calc(var(--erase-at) + var(--erase-for) + .35s) both;
 }
 .fm-erase-field {
   border-color:#cf7a5f;background:#f8d9c9;color:#7d4638;
@@ -147,22 +147,16 @@
   position:absolute;left:1.9cqw;top:calc(2.1cqh + var(--field-h) + 1cqh + var(--field-h) / 2);z-index:2;
   width:7.4cqw;aspect-ratio:1.45;margin:-3.2cqw 0 0 -3.7cqw;opacity:0;pointer-events:none;
   filter:drop-shadow(.3cqw .42cqw 0 #28483d38);
-  animation:fm-eraser-pass calc(var(--erase-for) + .5s) linear calc(var(--erase-at) - .25s) both;
+  animation:fm-eraser-pass calc(var(--erase-for) + 1s) linear calc(var(--erase-at) - .5s) both;
 }
-.fm-eraser img {display:block;width:100%;height:100%;object-fit:contain;animation:fm-eraser-rub .21s ease-in-out calc(var(--erase-at) - .1s) 6 alternate both}
+.fm-eraser img {display:block;width:100%;height:100%;object-fit:contain;animation:fm-eraser-rub .3s ease-in-out var(--erase-at) 14 alternate both}
 .fm-eraser.is-missing img {display:none}
 .fm-eraser.is-missing::before {
   content:'';position:absolute;inset:22% 8%;border-radius:.45cqw;rotate:-18deg;
   background:linear-gradient(90deg,#f4efe2 0 30%,#2f6f8f 30% 68%,#e98a78 68%);border:.14cqw solid #24463b;
-  animation:fm-eraser-rub .21s ease-in-out calc(var(--erase-at) - .1s) 6 alternate both;
+  animation:fm-eraser-rub .3s ease-in-out var(--erase-at) 14 alternate both;
 }
 .fm-edit-locked {padding:1.4cqh 1.9cqw;color:#16483f;font-size:1.62cqw;font-weight:bold}
-.fm-print-after .fm-turn-page {
-  position:absolute;top:1.5cqh;left:calc(50% - 7.675cqw + var(--travel));opacity:0;
-  transform-origin:left center;animation:fm-old-page .67s ease-in .66s both;
-}
-.fm-print-after .fm-question-return {z-index:1;animation:fm-return-question 1.12s cubic-bezier(.3,.06,.24,1) .18s both}
-.fm-print-after .fm-print-pages>.fm-sheet .fm-sheet-page {animation:fm-page-count .26s 1.26s both}
 .fm-work-finish>b {font-size:6.9cqw;color:#155e4f}
 .fm-work-finish strong {
   width:fit-content;border:.18cqw solid #337458;color:#155844;background:#f1f4dc;
@@ -174,17 +168,12 @@
 @keyframes fm-erase-collapse {from{height:var(--field-h);margin-top:1cqh;opacity:1}to{height:0;margin-top:0;opacity:1}}
 @keyframes fm-eraser-pass {
   0%{opacity:0;translate:-2cqw -2.4cqh}
-  14.3%{opacity:1;translate:0 0}
-  85.7%{opacity:1;translate:var(--field-w) 0}
+  10%{opacity:1;translate:0 0}
+  90%{opacity:1;translate:var(--field-w) 0}
   100%{opacity:0;translate:calc(var(--field-w) + 2cqw) -2.4cqh}
 }
 @keyframes fm-eraser-rub {from{transform:translateY(-.35cqh) rotate(-3deg)}to{transform:translateY(.35cqh) rotate(3deg)}}
-@keyframes fm-old-page {from{opacity:1}to{opacity:0;transform:perspective(35cqw) rotateY(-78deg)}}
-@keyframes fm-return-question {
-  0%,21%{transform:translate(var(--travel),-29.5cqh)}
-  64%{transform:translate(2.6cqw,-2cqh)}
 }
-@keyframes fm-page-count {from{opacity:0}}
 
 .fm-score {display:flex;align-items:center;gap:4cqw}
 .fm-counter {position:relative;flex:0 0 20cqw;text-align:center;color:#164f44}

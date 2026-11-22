@@ -7,14 +7,14 @@
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | 32장, 장마다 3단계로 진행하는 모션 슬라이드. 방향키로 진행하고 O로 장 목록, N으로 강사 노트를 연다. [공개 첫 장](https://schoolagent.alluser.kr/#1) |
-| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 32장 96단계 모두 웹에서 배경이 움직인다. 2026-11-22에 각 장의 마지막 화면을 담은 32쪽 PDF(3,339,385바이트)를 배포하고 PowerPoint 원본·경량본의 공개 주소를 닫았다. Worker `school-agent-lab` 버전 `f7e2b04d-d86b-4dfe-9105-a648fc3e801b`. |
+| 공개본 | 2026-11-21 기존 표지와 페더 삽화를 보존하고 6장 뒤에 에이전트와 멀티에이전트 설명 두 장을 추가했다. 새 두 장의 시간은 발표자가 정한다. 웹 강의는 32장 96단계이며 각 단계는 발표자가 직접 넘긴다. 2026-11-22에 각 장의 마지막 화면을 담은 32쪽 PDF(3,336,080바이트)를 배포하고 PowerPoint 원본·경량본의 공개 주소를 닫았다. Worker `school-agent-lab` 버전 `b92dc7dd-e750-470d-a466-0cbf03672c8b`. |
 | 강의 흐름 | 첫 25분(1~6장)은 에이전트 한 명의 일을 활동지 인쇄 사례로 설명한다. 7~8장은 에이전트와 멀티에이전트 개념 설명(자율 진행), 9~14장은 역할 나누기와 도구·작업 공간 25분, 15~20장은 회의록 에이전트 직접 만들기 15분, 21장은 휴식 10분, 22~32장은 학교 적용 45분. [직접 만들기 첫 장](https://schoolagent.alluser.kr/#15) · [학교 적용 첫 장](https://schoolagent.alluser.kr/#22) |
 | 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 15~18장은 윈도우 탐색기·메모장 모션, 19장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 20장은 그 실행에서 저장된 회의록이다. 19장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
 | 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [최종 화면 PDF · 32장](https://schoolagent.alluser.kr/school-agents-final.pdf)(원본 `public/school-agents-final.pdf`) |
 | 레퍼런스 | [영상 분석](reference/영상%20분석.md), [한국어 타임코드 자막](reference/captions.ko-orig.vtt), [장면 분석과 스토리보드](reference/full), [참고 웹 슬라이드 캡처](reference/slide-design). 원본의 결과 확인·재시도 설명을 강의 4장에서는 5번 문항이 다음 쪽에 넘어간 수업 활동지로 설명한다. |
 | 후속 작업 | 한컴오피스에서 [결과 회의록](authoring/recordly/result)과 [양식](demo/회의록%20에이전트/양식/회의록%20양식.hwpx)을 열어 표·글꼴을 확인한다(이 Mac에는 한컴이 없어 rhwp 렌더러로만 확인했다). 윈도우 PC에서 같은 폴더로 한 번 실행해 받아쓰기 도구 설치 안내를 확인한다. 학교 적용 부분은 15분 줄어든 45분에 맞춰 모둠 활동 시간을 실제 연수에서 점검한다. |
 
-4장 두 번째 화면은 지우개가 “아래 빈칸에 답을 쓰세요.”라는 안내 한 줄을 지우는 장면이다. 문항과 학생이 답을 쓸 두 줄은 함께 위로 올라온다. [공개 장면](https://schoolagent.alluser.kr/#4.2) · [지우개 원화](public/art/worksheet-eraser.webp)
+4장 두 번째 화면은 안내를 약 4초 보여 준 뒤 지우개가 약 4초 동안 “아래 빈칸에 답을 쓰세요.”라는 안내 한 줄을 지우는 장면이다. 문항과 학생이 답을 쓸 두 줄은 함께 위로 올라온다. 도중에 ‘다음’을 누르면 완성된 활동지가 바로 보인다. [공개 장면](https://schoolagent.alluser.kr/#4.2) · [지우개 원화](public/art/worksheet-eraser.webp)
 
 ## 어디를 수정할까
 
@@ -22,10 +22,10 @@
 | --- | --- |
 | 강의 전체 순서, 휴식, 후반 학교 사례 배치 | `public/course.js`, `public/lesson.js` |
 | 개념 장의 제목·단계별 자막·발문·강사 노트 | 기존 장은 `public/foundations.js`, 추가한 7~8장은 `public/concept-lessons.js` |
-| 전반부 타이포그래피·모션·삽화 | 1~6장과 공통 화면은 `public/foundation-art.*`, 9~14장은 `public/foundation-late.*`, 1장은 원래의 10초 표지 영상(`public/art/foundation-cover-loop.mp4`)을 세 단계에 걸쳐 이어 재생하고, 2장은 페더 처리한 교사 책상 그림을 움직인다. 장면별 페더 삽화는 `public/foundation-plates.*`와 `public/art/foundation-*.webp`에 있다. `node authoring/scripts/agent-motion-qa.cjs <URL>`로 96단계의 배경 모션과 전반부 다시 보기를 확인한다. |
+| 전반부 타이포그래피·모션·삽화 | 1~6장과 공통 화면은 `public/foundation-art.*`, 9~14장은 `public/foundation-late.*`, 1장은 고정된 배경 위에서 로봇 오른팔만 움직이는 10초 표지 영상(`public/art/foundation-cover-loop.mp4`)을 세 단계에 걸쳐 이어 재생하고, 2장은 페더 처리한 교사 책상 그림을 움직인다. 장면별 페더 삽화는 `public/foundation-plates.*`와 `public/art/foundation-*.webp`에 있다. `node authoring/scripts/agent-motion-qa.cjs <URL>`로 96단계의 배경 모션과 전반부 다시 보기를 확인한다. |
 | 7~8장 신규 GIF | `public/art/concepts/`에 단계별 GIF와 동작 줄이기용 WebP가 있다. 두 장의 생성 원화·프롬프트와 제작 코드는 `authoring/characters/concepts/`에 보관한다. |
 | 후반 배경 삽화 | 15~32장은 `public/applied-backdrops.js`와 `public/applied-backdrops.css`에서 장별 소품과 반복 동작을 정하고, `public/art/classroom/`에서 소품 원화를 불러온다. |
-| 윤문 | 새 강의와 수정 작업은 [강의안 문체 가이드](강의안_문체_가이드.md)를 참고한다. [강의 원고 윤문 기록](_tasks/04-강의원고-윤문.md)에 단계별 수정 예가 있다. |
+| 윤문 | 새 강의와 수정 작업은 [강의안 프롬프트](강의안%20프롬프트.md)와 [강의안 문체 가이드](강의안_문체_가이드.md)를 참고한다. [강의 원고 윤문 기록](_tasks/04-강의원고-윤문.md)에 단계별 수정 예가 있다. |
 | 활동지 인쇄 전후 | 4장 상세 강의안에서 [수정 전 두 쪽](public/examples/activity-before.pdf)과 [수정 후 한 쪽](public/examples/activity-after.pdf)을 연다. `node authoring/scripts/build-worksheet-pdfs.cjs`로 두 파일을 다시 만든다. |
 | 5·9·10장 캐릭터 원화와 GIF | `authoring/characters/runner/build.py`와 `authoring/characters/late/build.py`를 Python과 Pillow로 실행한다. `public/art/character-*.gif`와 모션 감소용 WebP가 생성된다. 조사·기획·검토 담당은 `authoring/characters/team/build.py`, 총괄이 결과를 회수하는 장면은 `authoring/characters/late/collect.py`로 재생성한다. 재생 순서는 `public/foundation-late.js`에서 정하며 `public/foundation-characters.js`가 각 인물의 대기·동작·완료 그림을 교체한다. |
 | 15~20장 회의록 에이전트 만들기의 원고 | `public/build.js` |

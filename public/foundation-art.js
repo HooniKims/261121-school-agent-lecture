@@ -81,8 +81,8 @@
   function preview(mode) {
     const after = mode === "after";
     const inspect = mode === "inspect";
-    const pages = after ? `${sheet({numbers:[1,2,3,4,5],page:"1/1",moving:true})}
-        <div class="fm-turn-page" aria-hidden="true">${sheet({page:"2/2",continuation:true})}</div>` :
+    // 4.3은 '다음'을 누르면 바로 읽히는 완성 화면이다. 둘째 쪽과 날아오는 문항은 그리지 않는다.
+    const pages = after ? sheet({numbers:[1,2,3,4,5],page:"1/1",moving:true}) :
       `${sheet({numbers:[1,2,3,4],page:"1/2",before:true})}
         ${sheet({numbers:[5],page:"2/2",continuation:true,extra:inspect ? "" : "fm-overflow-sheet"})}`;
     return `<div class="fm-print-window fm-print-${mode}">
@@ -128,21 +128,21 @@
           <div class="fm-edit-question" aria-label="남기는 문항: 5번 문항과 학생이 답을 쓸 빈칸 두 줄">
             <b>5. ${questions[4]}</b>
             <i class="fm-edit-blank" aria-hidden="true"></i><i class="fm-edit-blank" aria-hidden="true"></i>
-            <small ${cue("print", 3050)}>학생이 답을 쓸 빈칸 두 줄</small>
+            <small ${cue("print", 9500)}>학생이 답을 쓸 빈칸 두 줄</small>
           </div>
           <span class="fm-eraser" aria-hidden="true"><img src="/art/worksheet-eraser.webp" alt="" onerror="this.parentNode.classList.add('is-missing')"></span>
         </div>
-        <div class="fm-edit-locked" ${cue("print", 3300)}>${keptConditions}</div>
+        <div class="fm-edit-locked" ${cue("print", 10100)}>${keptConditions}</div>
       </div>
       <div class="fm-work-aside" ${cue("word", 550)}><b>빈칸이 보이니<br>이 한 줄은 지운다</b></div>
     </div>`;
     return `<div class="fm-work-flow fm-proof-flow">
       ${preview("after")}
       <div class="fm-work-aside fm-work-finish">
-        <small ${cue("print", 1220)}>5문항이 모두 들어갔다</small>
-        <b ${cue("count", 1220)}>한 쪽</b>
-        <span ${cue("print", 1510)}>${keptConditions}</span>
-        <strong ${cue("stamp", 1800)}>선생님이 보고 인쇄할지 정한다</strong>
+        <small>5문항이 모두 들어갔다</small>
+        <b>한 쪽</b>
+        <span>${keptConditions}</span>
+        <strong>선생님이 보고 인쇄할지 정한다</strong>
       </div>
     </div>`;
   }

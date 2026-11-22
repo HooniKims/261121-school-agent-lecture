@@ -86,7 +86,14 @@ async function verify() {
           const names = await page.locator('#drawing').evaluate(root =>
             root.getAnimations({ subtree: true }).map(animation => animation.animationName)
           );
-          assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
+          if (n === 4 && step === 2) {
+            assert.equal(names.length, 0, 'The finished worksheet must be visible immediately');
+            assert.equal(await page.locator('#drawing .fm-sheet').count(), 1);
+            assert.equal(await page.locator('#drawing .fm-question').count(), 5);
+            assert.ok(await page.locator('.fm-work-finish strong').isVisible());
+          } else {
+            assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
+          }
           names.forEach(name => effects.add(name));
         }
         if (concept) {
@@ -173,7 +180,7 @@ async function verify() {
         assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + n + '.' + (step+1));
       }
     }
-    console.log('PASS: original 90 moving stages and cover playback, six animated concept GIFs, actor cue order and reduced-motion alternatives.');
+    console.log('PASS: motion across 32 slides, immediate worksheet result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
   } finally {
     await browser.close();
   }

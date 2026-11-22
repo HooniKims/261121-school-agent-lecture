@@ -250,7 +250,7 @@
   background: var(--co);
   color: var(--pp);
   opacity: 0;
-  animation: fl-fly 560ms cubic-bezier(.5,0,.3,1) var(--d, 0ms) both;
+  animation: fl-fly var(--travel) cubic-bezier(.4,0,.4,1) var(--d, 0ms) both;
 }
 
 /* ───────── 8장 · 서브에이전트 ───────── */
@@ -396,7 +396,7 @@
   white-space: nowrap;
   box-shadow: var(--hard);
   translate: -50% -50%;
-  animation: fl-deal 640ms var(--ease) var(--d, 0ms) both;
+  animation: fl-deal var(--travel) ease-in-out var(--d, 0ms) both;
 }
 .fl-back {
   position: absolute;
@@ -409,7 +409,7 @@
   font-size: var(--sm);
   font-weight: 800;
   white-space: nowrap;
-  animation: fl-return 520ms var(--ease) var(--d, 0ms) both;
+  animation: fl-return 1400ms ease-in-out var(--d, 0ms) both;
 }
 .fl-stamp {
   padding: .5cqh .8cqw;
@@ -427,7 +427,7 @@
   z-index: 3;
   translate: -50% -50%;
   opacity: 0;
-  animation: fl-collect 760ms var(--ease) var(--d, 0ms) both;
+  animation: fl-collect 1600ms ease-in-out var(--d, 0ms) both;
 }
 .fl-final {
   position: absolute;

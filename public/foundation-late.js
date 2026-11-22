@@ -20,7 +20,7 @@
     { role: "검토", character: "review", only: "기획안 살피기", ctx: ["빠진 내용 찾기", "사실 확인", "표현 점검"], take: "기획.md", give: "검토 의견" },
   ];
   // 사람의 시작 신호 → 담당이 일함 → 파일이 다음 책상으로 날아감 → 다시 사람의 신호
-  const RELAY = { flag: [80, 1940, 4080], take: [0, 1850, 4010], give: [1100, 3260, 5520], fly: [1290, 3450] };
+  const RELAY = { flag: [450, 4350, 8250], give: [1950, 5850, 9750], fly: [2300, 6200], travel: 1600 };
 
   function multi(step) {
     const desks = TEAM.map((t, i) => {
@@ -40,7 +40,7 @@
       return `<div class="fl-desk fl-desk-run" ${at(RELAY.flag[i] + 100)}>
         <span class="fl-flag" ${at(RELAY.flag[i])}><b>나</b>“${t.role} 시작해 줘.”</span>${head}
         <span class="fl-mini">${action}</span>
-        <div class="fl-io">${t.take ? doc(t.take, "fl-doc-in", RELAY.take[i]) : '<span class="fl-io-empty">조사부터 시작</span>'}
+        <div class="fl-io">${t.take ? doc(t.take, "fl-doc-in", RELAY.fly[i - 1] + RELAY.travel) : '<span class="fl-io-empty">조사부터 시작</span>'}
           <span class="fl-io-arrow" aria-hidden="true"></span>${doc(t.give, "fl-doc-out", RELAY.give[i])}</div></div>`;
     });
     const gap = k => step === 1
@@ -56,7 +56,7 @@
     }
     if (step === 1) return `<div class="fl fl-multi fl-s1">${grid}</div>`;
     return `<div class="fl fl-multi fl-s2">${grid}
-      <div class="fl-flight" aria-hidden="true">
+      <div class="fl-flight" style="--travel:${RELAY.travel}ms" aria-hidden="true">
         ${doc("조사.md", "fl-fly", RELAY.fly[0], "--x0:14.8%;--x1:50%")}
         ${doc("기획.md", "fl-fly", RELAY.fly[1], "--x0:50%;--x1:85.2%")}
       </div></div>`;
@@ -80,22 +80,23 @@
         <span class="fl-nope" ${at(1350)}>나는 총괄에게만 요청</span>
       </div>`;
     }
-    const top = small => `<div class="fl-boss fl-boss-top">${step === 2 ? window.foundationCharacter("collect", 2500, 2450) : window.foundationCharacter("chief", 0, 1600)}<strong>총괄</strong><small>${small}</small></div>`;
+    const top = small => `<div class="fl-boss fl-boss-top">${step === 2 ? window.foundationCharacter("collect", 4400, 3200) : window.foundationCharacter("chief", 0, 1650)}<strong>총괄</strong><small>${small}</small></div>`;
     if (step === 1) {
-      const order = [380, 2230, 4150];
+      const order = [650, 5250, 8050];
+      const travel = 1350;
       return `<div class="fl fl-delegate fl-s1">${top("담당별로 일 나누기")}
         ${svg(XS.map((x, i) => line(`M 500 74 C 500 130 ${x * 10} 110 ${x * 10} 166`, order[i])).join(""))}
-        ${SUBS.map(([r, task], i) => `<div class="fl-sub" style="left:${XS[i]}%"><em class="fl-num" ${at(order[i])}>${i + 1}</em>${window.foundationCharacter(TEAM[i].character, order[i] + 640, 1280)}<strong>${r} 담당</strong></div>
-          <span class="fl-task" ${at(order[i], `--x:${XS[i]}%`)}>${task}</span>`).join("")}
-        <span class="fl-back" ${at(2010, `--x:${XS[0]}%`)}>조사 결과를 기획 담당에게</span>
+        ${SUBS.map(([r, task], i) => `<div class="fl-sub" style="left:${XS[i]}%"><em class="fl-num" ${at(order[i])}>${i + 1}</em>${window.foundationCharacter(TEAM[i].character, order[i] + travel, 1280)}<strong>${r} 담당</strong></div>
+          <span class="fl-task" ${at(order[i], `--x:${XS[i]}%;--travel:${travel}ms`)}>${task}</span>`).join("")}
+        <span class="fl-back" ${at(3500, `--x:${XS[0]}%`)}>조사 결과를 기획 담당에게</span>
       </div>`;
     }
     return `<div class="fl fl-delegate fl-s2">${top("담당별 결과 모으기")}
-      ${svg(XS.map((x, i) => line(`M ${x * 10} 166 C ${x * 10} 110 500 130 500 74`, 200 + i * 220)).join("") + line("M 590 36 H 700", 4530, "fl-line-hot"))}
-      <div class="fl-final" ${at(4820)}><small>요청한 사람에게 전달</small><strong>최종 결과</strong></div>
-      ${SUBS.map(([r, , result], i) => `<div class="fl-sub" style="left:${XS[i]}%">${window.foundationCharacter(TEAM[i].character, 120 + i * 930, 1250)}<strong>${r} 담당</strong>
-        <span class="fl-stamp" ${at(1320 + i * 930)}>${result}</span></div>
-        ${doc(result, "fl-rise-doc", 1370 + i * 930, `--x:${XS[i]}%`)}`).join("")}
+      ${svg(XS.map((x, i) => line(`M ${x * 10} 166 C ${x * 10} 110 500 130 500 74`, 1750 + i * 1950)).join("") + line("M 590 36 H 700", 7600, "fl-line-hot"))}
+      <div class="fl-final" ${at(8050)}><small>요청한 사람에게 전달</small><strong>최종 결과</strong></div>
+      ${SUBS.map(([r, , result], i) => `<div class="fl-sub" style="left:${XS[i]}%">${window.foundationCharacter(TEAM[i].character, 250 + i * 1950, 1250)}<strong>${r} 담당</strong>
+        <span class="fl-stamp" ${at(1500 + i * 1950)}>${result}</span></div>
+        ${doc(result, "fl-rise-doc", 1750 + i * 1950, `--x:${XS[i]}%`)}`).join("")}
     </div>`;
   }
 
