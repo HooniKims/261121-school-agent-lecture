@@ -2,7 +2,6 @@
 import json
 import posixpath
 import sys
-import subprocess
 import shutil
 from copy import deepcopy
 from pathlib import Path
@@ -110,13 +109,14 @@ if __name__ == "__main__":
     if len(sys.argv)>1:
         build(*map(Path,sys.argv[1:]))
     else:
-        course = json.loads(subprocess.check_output(['node','authoring/scripts/course-order.cjs'],text=True))
+        # The captured deck is the input to the archived PowerPoint builder.
+        course = json.loads(Path('authoring/course-export/deck.json').read_text())
         with ZipFile(raw) as pkg:
             slides=E.fromstring(pkg.read('ppt/presentation.xml')).find('p:sldIdLst',NS)
             if len(slides)!=len(course):
                 raise ValueError('Course and PPTX order differ. Run build-agent-slides.cjs before publishing.')
             contains_insert=any(el.get('{'+NS['r']+'}id','').startswith('rIdConcept') for el in slides)
-            if contains_insert!=any(lesson['concept'] for lesson in course):
+            if contains_insert!=any(lesson.get('concept') for lesson in course):
                 raise ValueError('PowerPoint is missing its current concept lessons.')
             if pkg.testzip() is not None:raise ValueError('Invalid PowerPoint ZIP')
         if contains_insert:

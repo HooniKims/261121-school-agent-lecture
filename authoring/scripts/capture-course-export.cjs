@@ -16,6 +16,9 @@ async function capture() {
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({content:'*,*::before,*::after{transition:none!important}'});
     const lessons = await page.evaluate(() => window.COURSE.map(l => ({title:l.title, originalNumber:l.originalNumber, concept:l.concept, note:l.note})));
+    if (out === path.resolve('authoring/course-export') && await page.evaluate(() => Boolean(window.ADVANCED_COURSE?.length))) {
+      throw Error('본편과 심화가 분리되어 있습니다. 이 폴더의 캡처는 보관본 PowerPoint 재현에 사용합니다. 새 캡처에는 별도 출력 폴더를 지정하세요.');
+    }
     if (!lessons.some(l=>l.concept)) throw Error('The site has no inserted concept lessons.');
     const manifest=path.join(out,'deck.json');
     const old=selected&&fs.existsSync(manifest)?JSON.parse(fs.readFileSync(manifest,'utf8')):[];

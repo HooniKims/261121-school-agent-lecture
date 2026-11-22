@@ -27,10 +27,21 @@ const applied = caseSequence.map(([scene, start, end]) => {
 // Keep renderer and backdrop keys independent of the displayed chapter number.
 const originalCourse = [...window.FOUNDATIONS, ...window.BUILD, pause, ...applied]
   .map((lesson, index) => ({ ...lesson, originalNumber: index + 1 }));
-window.COURSE = [
+
+const [singleConcept, multiConcept] = window.CONCEPT_LESSONS;
+const mainTimes = ['30–34', '34–38', '38–43', '43–46', '46–49', '49–53', '53–57', '57–61', '61–65'];
+const mainCourse = [
   ...originalCourse.slice(0, 6),
-  ...(window.CONCEPT_LESSONS || []),
-  ...originalCourse.slice(6),
-];
+  { ...singleConcept, time: '25–30' },
+  ...originalCourse.slice(9).map((lesson, index) => ({
+    ...lesson, time: mainTimes[index] ?? lesson.time
+  })),
+].map((lesson, index) => ({ ...lesson, displayNumber: index + 1 }));
+
+window.ADVANCED_COURSE = [multiConcept, ...originalCourse.slice(6, 9)]
+  .map((lesson, index) => ({ ...lesson, displayNumber: index + 1, time: '자율 진행' }));
+
+const advancedMode = /^\/advanced(?:\/index\.html|\/)?$/.test(location.pathname);
+window.COURSE = advancedMode ? window.ADVANCED_COURSE : mainCourse;
 
 const lessonTimeLabel = lesson => lesson.time === '자율 진행' ? lesson.time : lesson.time + '분';

@@ -40,7 +40,7 @@
         ${step === 2 ? `<tr class="end-new"><th scope="row">견적서 · 버스 6대, 학생 168명</th><td>버스비 3,600,000 ÷ 168 → 100원 단위로 올림<br>21,500 + 입장료 6,000 + 도시락값 7,000</td><td><strong>34,500원 · 일치</strong></td></tr>` : ""}
       </tbody>
     </table>
-    ${step === 2 ? `<div class="end-note end-new">작성 담당이 계산 → 검토 담당이 견적서와 대조 → 교사가 확인</div>` : ""}`;
+    ${step === 2 ? `<div class="end-note end-new">에이전트가 계산하고 견적서와 대조 → 교사가 확인</div>` : ""}`;
   }
 
   function approval(step) {
@@ -111,7 +111,7 @@
   function prompt(step) {
     const sections = [
       [
-        ["[목표]", "체험학습 가정통신문"], ["[역할]", "정리 → 작성 → 검토"],
+        ["[목표]", "체험학습 가정통신문"], ["[작업 순서]", "자료 읽기 → 초안 쓰기 → 대조하기"],
         ["[도구]", "계산·요일 확인"], ["[자료]", "A~D만 사용"],
       ],
       [
@@ -123,7 +123,7 @@
       return `<div class="end-prompt end-new">${sections[step].map(([name, value]) => item(name,value)).join("")}</div>`;
     }
     return `<div class="end-prompt end-prompt-pair end-new">
-      ${item("업무에 맞춰 바꾸기", "목표 · 역할 이름 · 점검표 · 자료", "end-focus")}
+      ${item("업무에 맞춰 바꾸기", "목표 · 작업 순서 · 점검표 · 자료", "end-focus")}
       ${item("그대로 쓰기", "계산 확인 · 막힐 때 할 일 · 교사 승인")}
     </div>`;
   }
@@ -142,7 +142,7 @@
       </div>`;
     }
     return `<div class="end-counts end-new">
-      ${[["1", "목표", "감독 배정표"], ["2", "역할", "배정 · 검토"], ["4", "점검 항목", "예. 빈 감독 칸이 있나?"], ["2", "교사 확인", "예. 배정표 공지 전"], ["1", "멈춤 조건", "배정 규칙 충돌"]].map(([count, name, example]) =>
+      ${[["1", "목표", "감독 배정표"], ["2", "할 일", "배정한 뒤 빈 칸 확인"], ["4", "점검 항목", "예. 빈 감독 칸이 있나?"], ["2", "교사 확인", "예. 배정표 공지 전"], ["1", "멈춤 조건", "배정 규칙 충돌"]].map(([count, name, example]) =>
       `<div><strong>${count}</strong><span>${name}</span><small>${example}</small></div>`).join("")}
     </div>`;
   }

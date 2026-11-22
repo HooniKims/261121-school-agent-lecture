@@ -127,51 +127,55 @@ async function verify() {
     await page.keyboard.press('ArrowRight');
     assert.equal(await cover.evaluate(video => video.isConnected), false);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(site + '/#1');
-    const lessons = await page.evaluate(() => window.COURSE);
-    assert.equal(lessons.length, 32);
+    const decks = [{path:'/', total:28}, {path:'/advanced/', total:4}];
+    const conceptRoutes = [{path:'/#7', type:'single'}, {path:'/advanced/#1', type:'multi'}];
     const chapterEffects = [];
-    for (let n = 1; n <= lessons.length; n++) {
-      const concept = lessons[n - 1].concept;
-      const originalFoundation = !concept && n <= 14;
-      const effects = new Set();
-      for (let step = 0; step < 3; step++) {
-        await page.locator('#again').click();
-        if (originalFoundation) {
-          const names = await page.locator('#drawing').evaluate(root =>
-            root.getAnimations({ subtree: true }).map(animation => animation.animationName)
-          );
-          if (n === 4 && step === 2) {
-            assert.equal(names.length, 0, 'The finished worksheet must be visible immediately');
-            assert.equal(await page.locator('#drawing .fm-sheet').count(), 1);
-            assert.equal(await page.locator('#drawing .fm-question').count(), 5);
-            assert.ok(await page.locator('.fm-work-finish strong').isVisible());
-          } else {
-            assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
+    for (const deck of decks) {
+      await page.goto(site + deck.path + '#1');
+      const lessons = await page.evaluate(() => window.COURSE);
+      assert.equal(lessons.length, deck.total);
+      for (let n = 1; n <= lessons.length; n++) {
+        const concept = lessons[n - 1].concept;
+        const originalFoundation = lessons[n - 1].originalNumber <= 12;
+        const effects = new Set();
+        for (let step = 0; step < 3; step++) {
+          await page.locator('#again').click();
+          if (originalFoundation) {
+            const names = await page.locator('#drawing').evaluate(root =>
+              root.getAnimations({ subtree: true }).map(animation => animation.animationName)
+            );
+            if (lessons[n - 1].originalNumber === 4 && step === 2) {
+              assert.equal(names.length, 0, 'The finished worksheet must be visible immediately');
+              assert.equal(await page.locator('#drawing .fm-sheet').count(), 1);
+              assert.equal(await page.locator('#drawing .fm-question').count(), 5);
+              assert.ok(await page.locator('.fm-work-finish strong').isVisible());
+            } else {
+              assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
+            }
+            names.forEach(name => effects.add(name));
           }
-          names.forEach(name => effects.add(name));
+          if (concept) {
+            await verifyConceptImage(page, concept, step, false);
+          } else {
+            const backgroundMoves = await page.locator('#foundation-backdrop').evaluate(host =>
+              [...host.querySelectorAll('video')].some(video => video.loop && !video.paused) ||
+              host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity)
+            );
+            assert.ok(backgroundMoves, 'No looping background at ' + n + '.' + (step + 1));
+          }
+          if (n < lessons.length || step < 2) await page.keyboard.press('ArrowRight');
         }
-        if (concept) {
-          await verifyConceptImage(page, concept, step, false);
-        } else {
-          const backgroundMoves = await page.locator('#foundation-backdrop').evaluate(host =>
-            [...host.querySelectorAll('video')].some(video => video.loop && !video.paused) ||
-            host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity)
-          );
-          assert.ok(backgroundMoves, 'No looping background at ' + n + '.' + (step + 1));
-        }
-        if (n < lessons.length || step < 2) await page.keyboard.press('ArrowRight');
+        if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
       }
-      if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
     }
     assert.equal(new Set(chapterEffects).size, 12, 'Some chapters use exactly the same set of effects');
     // The individual work GIFs start only when a file or instruction reaches its owner.
     for (const [hash, expected] of [
-      ['#9.3', ['handoff','plan','review']],
-      ['#10.2', ['chief','research','plan','review']],
-      ['#10.3', ['research','plan','review','collect']],
+      ['/advanced/#2.3', ['handoff','plan','review']],
+      ['/advanced/#3.2', ['chief','research','plan','review']],
+      ['/advanced/#3.3', ['research','plan','review','collect']],
     ]) {
-      await page.goto(site + '/' + hash);
+      await page.goto(site + hash);
       const played = await page.evaluate(async () => {
         const drawing = document.querySelector('#drawing');
         const started = [];
@@ -193,26 +197,22 @@ async function verify() {
       assert.ok(played.settled, hash + ' final poses');
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (let n=1; n<=lessons.length; n++) {
-      await page.goto(site + '/#' + n);
-      const moving = await page.locator('#foundation-backdrop').evaluate(host =>
-        host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity) ||
-        [...host.querySelectorAll('video')].some(video => !video.paused));
-      assert.equal(moving,false,'Background still running in reduced motion on slide ' + n);
-    }
-    for (const n of [7,8]) {
-      for (let step=0; step<3; step++) {
-        await page.goto(site + '/#' + n + '.' + (step+1));
-        await verifyConceptImage(page, lessons[n-1].concept, step, true);
+    for (const deck of decks) {
+      for (let n=1; n<=deck.total; n++) {
+        await page.goto(site + deck.path + '#' + n);
+        const moving = await page.locator('#foundation-backdrop').evaluate(host =>
+          host.getAnimations({subtree:true}).some(a => a.effect.getTiming().iterations === Infinity) ||
+          [...host.querySelectorAll('video')].some(video => !video.paused));
+        assert.equal(moving, false, 'Background still running in reduced motion on ' + deck.path + '#' + n);
       }
     }
-    for (const hash of ['#5.3', '#9.3', '#10.3']) {
-      await page.goto(site + '/' + hash);
+    for (const path of ['/#5.3', '/advanced/#2.3', '/advanced/#3.3']) {
+      await page.goto(site + path);
       const still = await page.locator('.character-sprite img').evaluateAll(async images => {
         await Promise.all(images.map(img => img.decode()));
         return images.length > 0 && images.every(img => img.currentSrc.endsWith('.webp'));
       });
-      assert.ok(still, hash + ' reduced-motion stills');
+      assert.ok(still, path + ' reduced-motion stills');
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 844 });
@@ -226,15 +226,15 @@ async function verify() {
       });
       assert.ok(gap > 0, 'Slide 5.1 caption covers the workflow labels at width ' + width);
     }
-    for (const hash of ['#1', '#4.3', '#11.3', '#14.3']) {
-      await page.goto(site + '/' + hash);
+    for (const path of ['/#1', '/#4.3', '/advanced/#4.3', '/#10.3']) {
+      await page.goto(site + path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
       assert.equal(await page.locator('.fa-scene').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
     }
-    for (const n of [7,8]) {
+    for (const {path, type} of conceptRoutes) {
       for (let step = 0; step < 3; step++) {
-        await page.goto(site + '/#' + n + '.' + (step+1));
-        await verifyConceptImage(page, lessons[n-1].concept, step, true);
+        await page.goto(site + path + '.' + (step+1));
+        await verifyConceptImage(page, type, step, true);
         const layout = await page.evaluate(() => {
           const stage = document.querySelector('#stage').getBoundingClientRect();
           return ['#headline','#subtitle'].map(selector => {
@@ -243,10 +243,10 @@ async function verify() {
               rect.top >= stage.top-1 && rect.bottom <= stage.bottom+1;
           });
         });
-        assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + n + '.' + (step+1));
+        assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + path + '.' + (step+1));
       }
     }
-    console.log('PASS: motion across 32 slides, immediate worksheet result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
+    console.log('PASS: motion across 28 core and four advanced slides, immediate worksheet result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
   } finally {
     await browser.close();
   }

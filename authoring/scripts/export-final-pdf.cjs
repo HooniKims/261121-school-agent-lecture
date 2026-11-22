@@ -4,7 +4,8 @@ const path = require('node:path');
 const { chromium } = require('/opt/homebrew/lib/node_modules/playwright');
 
 const site = process.argv[2] || 'http://127.0.0.1:8897';
-const target = path.resolve(process.argv[3] || 'public/school-agents-final.pdf');
+const advanced = new URL(site).pathname.split('/').includes('advanced');
+const target = path.resolve(process.argv[3] || (advanced ? 'public/advanced/multi-agent.pdf' : 'public/school-agents-final.pdf'));
 const fileLimit = 5_000_000;
 
 async function capture(page, number) {
@@ -22,7 +23,7 @@ async function capture(page, number) {
         animation.finish();
       }
     }
-    if (document.querySelector('#count').textContent !== n + '/' + window.COURSE.length + ' · 3/3') {
+    if (current !== n || step !== 2 || !document.querySelector('#count').textContent.endsWith('3/3')) {
       throw new Error('마지막 단계가 아닙니다: ' + n);
     }
   }, number);
@@ -37,6 +38,7 @@ async function exportPdf() {
     const total = await page.evaluate(() => window.COURSE.length);
     const print = await browser.newPage();
     await print.setContent('<html lang="ko"><meta charset="utf-8"><title>AI 에이전트 이해하기</title><style>@page{size:960pt 540pt;margin:0}body{margin:0}img{display:block;width:960pt;height:540pt;break-after:page}img:last-of-type{break-after:auto}</style><body></body></html>');
+    await print.evaluate(title => { document.title = title; }, await page.title());
     const frames = [];
     for (let n=1; n<=total; n++) frames.push(await capture(page, n));
     for (const quality of [0.8, 0.74, 0.68, 0.6]) {

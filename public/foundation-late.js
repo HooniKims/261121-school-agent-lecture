@@ -201,37 +201,37 @@
   }
 
   /* 12장 · SKILL.md: 절차를 묶어 접어 두고, 맞는 요청에 펼친다 (원본 영상 밖, 강의에서 추가) */
-  const STEPS = ["캘린더에서 오늘 일정 확인", "어제부터 온 중요한 메일 찾기", "마감과 중요도를 보고 순서 정하기", "사실과 추측을 구분해 브리핑 작성"];
+  const STEPS = ["회의록이 없는 새 녹음 찾기", "받아쓰기 도구로 발언 옮기기", "학교 양식의 칸 채우기", "없는 내용은 ‘확인 필요’로 남기고 저장"];
   const added = `<span class="fl-added">강의에서 추가한 내용</span>`;
   function skills(step) {
     if (step === 0) {
       return `<div class="fl fl-skill fl-s0">${added}
         <ul class="fl-loose">${STEPS.map((s, i) => `<li ${at(i * 120, `--r:${[-7, 5, -4, 8][i]}deg`)}>${i + 1}. ${s}</li>`).join("")}</ul>
-        <ul class="fl-tree" ${at(1250)}><li class="fl-tree-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>morning-briefing</li>
+        <ul class="fl-tree" ${at(1250)}><li class="fl-tree-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>meeting-minutes</li>
           <li class="fl-tree-hot"><i class="fl-ico fl-ico-md" aria-hidden="true"></i>SKILL.md</li>
           <li class="fl-tree-sub"><i class="fl-ico" aria-hidden="true"></i>서식·예시 <small>필요할 때</small></li></ul>
         <div class="fl-skillcard" ${at(150)}><div class="fl-skill-tab">스킬마다 작업 방법을 적어 둔다</div>
           <div class="fl-skill-page"><b class="fl-file-name">SKILL.md</b>
-            <code class="fl-k-name"><span>name:</span> morning-briefing</code>
-            <code class="fl-k-desc"><span>description:</span> “오늘 출근 준비해 줘.”라고 하면 사용</code>
+            <code class="fl-k-name"><span>name:</span> meeting-minutes</code>
+            <code class="fl-k-desc"><span>description:</span> 회의 녹음으로 회의록을 써 달라고 하면 사용</code>
             <code class="fl-k-proc"><span>## 절차</span></code>
             <ol>${STEPS.map((s, i) => `<li ${at(950 + i * 150)}>${s}</li>`).join("")}</ol></div></div>
         <ul class="fl-anat">${[["이름", 1500], ["언제 쓰는지", 1650], ["절차", 1800]].map(([t, ms]) => `<li ${at(ms)}>${t}</li>`).join("")}</ul>
       </div>`;
     }
     if (step === 1) {
-      const shelf = [["video-plan", "영상 기획할 때", false], ["morning-briefing", "출근 준비를 부탁할 때", true], ["worksheet-print", "활동지를 인쇄하기 전", false]];
+      const shelf = [["trip-notice", "체험학습 안내문을 쓸 때", false], ["meeting-minutes", "회의록을 부탁할 때", true], ["worksheet-print", "활동지를 인쇄하기 전", false]];
       return `<div class="fl fl-skill fl-s1">${added}
-        <div class="fl-ask" ${at(0)}><small>요청</small>“오늘 출근 준비해 줘.”</div>
+        <div class="fl-ask" ${at(0)}><small>요청</small>“회의록 만들어 줘.”</div>
         <p class="fl-match" ${at(450)}><b>이름과 설명</b>을 보고 고른 뒤<br>필요한 절차를 읽는다</p>
         <div class="fl-shelf">${shelf.map(([n, desc, hit], i) => `<div class="fl-cover ${hit ? "fl-hit" : "fl-dim"}" ${at(250 + i * 90)}>
           <b>${n}</b><span ${hit ? at(800) : ""}>${desc}</span>${hit ? `<ol class="fl-unfold">${STEPS.map((s, k) => `<li ${at(1100 + k * 280)}>${k + 1}. ${s}</li>`).join("")}</ol>` : `<small class="fl-folded">펼치지 않음</small>`}</div>`).join("")}</div>
       </div>`;
     }
     const cols = [
-      ["지침", "매번 지킨다", "AGENTS.md · CLAUDE.md", ["모르는 내용은 확인하기", "기존 파일 삭제 전 확인하기"]],
-      ["스킬", "필요할 때 절차를 읽는다", "SKILL.md", ["1. 캘린더에서 오늘 일정 확인", "2. 중요한 메일 찾기"]],
-      ["도구", "검색하고 파일을 만든다", "연결된 기능", ["캘린더 읽기", "메일 검색", "파일 만들기"]],
+      ["지침", "매번 지킨다", "AGENTS.md · CLAUDE.md", ["학교 양식과 로고 쓰기", "분량은 A4 한 쪽"]],
+      ["스킬", "필요할 때 절차를 읽는다", "SKILL.md", ["2. 받아쓰기 도구로 발언 옮기기", "3. 학교 양식의 칸 채우기"]],
+      ["도구", "받아쓰고 파일을 만든다", "연결된 기능", ["녹음 받아쓰기", "양식 열기", "파일 저장"]],
     ];
     return `<div class="fl fl-skill fl-s2">
       ${cols.map(([k, v, f, items], i) => `<div class="fl-col fl-col-${i}" ${at(i * 160)}><small>${f}</small><strong>${k}</strong><em>${v}</em>

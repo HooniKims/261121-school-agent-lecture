@@ -25,6 +25,17 @@ const captions=[
  ['혼자 풀어 보고 모둠 답을 맞춰 보세요. 회신 마감은 4월 9일과 19일 중 어느 날일까요?','안내문 발송, 견적서 정리, 버스 계약 중에서 AI에게 바로 맡길 수 있는 일은 무엇인가요?','다음 시간에는 모둠별로 오늘 쓴 지시문을 실행하고 결과를 원자료와 비교합니다. 작성한 활동지를 챙겨 주세요.']
 ];
 const get=id=>document.getElementById(id);
+const courseLink=get('course-link');
+const menuCourseLink=get('menu-course-link');
+const mainOrigin=new URLSearchParams(location.search).get('from');
+const originMatch=mainOrigin?.match(/^([1-9]\d*)(?:\.([123]))?$/);
+const returnSlide=originMatch && Number(originMatch[1])<=mainCourse.length ? mainOrigin : '7.3';
+if(advancedMode){
+ courseLink.textContent=menuCourseLink.textContent='본편으로 돌아가기';
+ get('course-pdf').href='/advanced/multi-agent.pdf';
+ get('course-pdf').textContent='심화 슬라이드 PDF';
+ get('course-handout').href='/handout.html?track=advanced';
+}
 let current=1,step=0;
 function paint(n,s,write=true){
  const previous=lessons[current-1];
@@ -67,21 +78,26 @@ function paint(n,s,write=true){
  }
  get('headline').className='motion-title';
  get('stage').classList.toggle('build-page',!!l.build);window.buildMotion(get('drawing'));window.playCharacterCues(get('drawing'));
+ const number=l.displayNumber,hash=number+(step?'.'+(step+1):'');
  const chapterLabel=l.concept?l.section+' · '+lessonTimeLabel(l):l.section;
- get('chapter').textContent=chapterLabel+'  /  '+String(current).padStart(2,'0')+' · '+total;
- get('count').textContent=current+'/'+total+' · '+(step+1)+'/3';get('fill').style.width=((current-1+(step+1)/3)/total*100)+'%';
+ get('chapter').textContent=advancedMode
+   ? '심화 '+number+'/'+total+' · '+lessonTimeLabel(l)
+   : chapterLabel+'  /  '+String(number).padStart(2,'0')+' · '+total;
+ get('count').textContent=(advancedMode?'심화 ':'')+number+'/'+total+' · '+(step+1)+'/3';
+ get('fill').style.width=((current-1+(step+1)/3)/total*100)+'%';
  get('prev').disabled=current===1&&step===0;get('next').textContent=current===total&&step===2?'장 목록':step===2?'다음 장 →':'다음 →';
- if(write)history.replaceState(null,'','#'+current+(step?'.'+(step+1):''));
+ courseLink.href=menuCourseLink.href=advancedMode?'/#'+returnSlide:'/advanced/?from='+hash+'#1';
+ if(write)history.replaceState(null,'','#'+hash);
 }
 function route(){
  const m=location.hash.match(/^#(?:slide-)?(\d+)(?:\.(\d+))?$/);
  const conceptStart=lessons.findIndex(l=>l.concept==='single')+1;
- paint(m?Number(m[1]):location.hash==='#concept'?(conceptStart||3):1,m?Number(m[2]||1)-1:0);
+ paint(m?Number(m[1]):location.hash==='#concept'?(conceptStart||1):1,m?Number(m[2]||1)-1:0);
 }
 function move(delta){const pos=(current-1)*3+step+delta;if(pos>=total*3){openPanel('menu');return}if(pos>=0)paint(Math.floor(pos/3)+1,pos%3)}
 function openPanel(kind){
- const body=get('panel-body');body.replaceChildren();get('panel-title').textContent=kind==='menu'?'장 목록':'강사 노트 · '+current+'장';
- if(kind==='menu'){lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='entry';b.setAttribute('aria-current',current===i+1);b.textContent=String(i+1).padStart(2,'0')+'　'+l.title+'　·　'+lessonTimeLabel(l);b.onclick=()=>{get('panel').close();paint(i+1,0)};body.append(b)})}
+ const body=get('panel-body');body.replaceChildren();get('panel-title').textContent=kind==='menu'?(advancedMode?'심화 장 목록':'장 목록'):'강사 노트 · '+lessons[current-1].displayNumber+'장';
+ if(kind==='menu'){lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='entry';b.setAttribute('aria-current',current===i+1);const number=advancedMode?l.displayNumber+'/'+total:String(l.displayNumber).padStart(2,'0');b.textContent=number+'　'+l.title+'　·　'+lessonTimeLabel(l);b.onclick=()=>{get('panel').close();paint(i+1,0)};body.append(b)})}
  else{const l=lessons[current-1];for(const [h,v] of [[lessonTimeLabel(l)+' · '+l.title,l.note],['참여 활동',l.activity],['자료와 예시',l.items.join('\n\n')]]){const label=document.createElement('h3');label.textContent=h;const p=document.createElement('p');p.textContent=v;body.append(label,p)}}
  if(kind==='notes'){
    const range=lessons[current-1].source;
@@ -97,7 +113,7 @@ function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();el
 get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('stage').onclick=()=>move(1);get('again').onclick=()=>paint(current,step);
 get('menu').onclick=()=>openPanel('menu');get('notes').onclick=()=>openPanel('notes');get('full').onclick=fullscreen;get('close').onclick=()=>get('panel').close();
 window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||get('panel').open)return;
- if(e.key===' '&&e.target.tagName==='BUTTON')return;
+ if(e.key===' '&&['BUTTON','A'].includes(e.target.tagName))return;
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}
  else if(e.key==='Home')paint(1,0);else if(e.key==='End')paint(total,2);

@@ -5,9 +5,11 @@ const readCourse=require('./course-order.cjs');
 async function build() {
   const course=readCourse();
   if (course.some(l=>l.concept)) {
-    // Keep the approved original graphics byte for byte. Only page markers and inserted
-    // concept lessons need the current browser renderer.
-    execFileSync(process.execPath,['authoring/scripts/capture-course-export.cjs'],{stdio:'inherit'});
+    // The combined presentation is archived. Rebuild it from its captured frames
+    // once the live course has separate main and advanced routes.
+    if (!readCourse('advanced')?.length) {
+      execFileSync(process.execPath,['authoring/scripts/capture-course-export.cjs'],{stdio:'inherit'});
+    }
     execFileSync('python3',['authoring/scripts/export-course-pptx.py',
       'authoring/pptx-templates/original-30.pptx','authoring/course-export','authoring/school-raw.pptx'],{stdio:'inherit'});
     return;

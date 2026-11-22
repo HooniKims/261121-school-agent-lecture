@@ -34,6 +34,17 @@
 .concept-progress {display:flex;gap:.6cqw}
 .concept-progress i {display:block;width:1.15cqw;height:.55cqh;border-radius:1cqw;background:#c9c9af}
 .concept-progress .is-current {width:2.9cqw;background:#ad7742}
+.concept-files {
+  display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:1.1cqh 1cqw;margin:.6cqh 0 0;
+}
+.concept-files dt {color:#5c5949;font-size:1.6cqw;font-weight:700}
+.concept-files dd {display:flex;flex-wrap:wrap;gap:.7cqw;margin:0}
+.concept-files dd span {
+  display:flex;align-items:baseline;gap:.55cqw;padding:.75cqh .85cqw;
+  background:#fff9ed;border:.14cqw solid #b9c4b1;border-radius:.4cqw;white-space:nowrap;
+}
+.concept-files small {color:#5c5949;font-size:1.35cqw;font-weight:700}
+.concept-files code {color:#0e5147;font:700 1.75cqw/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 
 #foundation-backdrop .concept-backdrop {
   position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:-1;pointer-events:none;

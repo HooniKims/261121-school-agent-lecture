@@ -1,10 +1,10 @@
 # 261121_학교에이전트강의
 
-[공개 강의 · AI 에이전트 이해하기](https://schoolagent.alluser.kr/) · [최종 화면 PDF · 32장](https://schoolagent.alluser.kr/school-agents-final.pdf)
+[본 강의](https://schoolagent.alluser.kr/) · [심화로 알아보기 · 멀티에이전트](https://schoolagent.alluser.kr/advanced/) · [본 강의 PDF](https://schoolagent.alluser.kr/school-agents-final.pdf) · [심화 PDF](https://schoolagent.alluser.kr/advanced/multi-agent.pdf)
 
-공개본은 움직이는 로봇 표지로 시작합니다. 첫 25분은 교사가 내일 나눠 줄 활동지를 맡기고 에이전트가 인쇄 미리보기로 결과를 확인하는 과정입니다. 7~8장에서는 새로 그린 종이 로봇 GIF를 보며 에이전트와 멀티에이전트의 차이를 짚습니다. 두 장의 진행 시간은 발표자가 정합니다. 9장에서 여러 담당자가 결과를 주고받는 방식으로 넘어갑니다. 15~20장은 Codex로 회의록 에이전트를 만드는 시연이고, 휴식 뒤 45분은 학교 업무 모둠 실습입니다. 발표와 상세 강의안은 같은 강의 순서(`public/course.js`)를 사용합니다.
+본 강의는 28장입니다. 교사가 활동지를 맡기는 장면에서 출발해 에이전트가 목표를 받고 도구를 쓰는 과정을 살펴봅니다. 7장에서는 다음 작업에도 같은 기준을 쓰는 법을 짚습니다. 이어서 작업 폴더와 스킬을 살펴보고, 11~16장에서 학교 회의록을 작성하는 에이전트를 직접 만듭니다. 휴식 뒤 45분은 학교 업무 모둠 실습입니다.
 
-강의 페이지는 `public/index.html`에 둡니다. `/`와 `/index.html`에서 열리며, 강의의 **공동 강의실 참여** 링크는 `/room.html`로 연결합니다.
+발표자는 필요한 때 심화로 이동해 네 장에 걸쳐 역할 분담, 파일 인계와 총괄의 조율을 살펴보고 본 강의로 돌아올 수 있습니다. 두 과정은 같은 발표 프로그램과 원고를 사용합니다. 협업 실습은 [공동 작업방](https://schoolagent.alluser.kr/room.html)에서 진행합니다.
 
 강의안을 새로 쓰거나 고칠 때 참고할 [강의안 문체 가이드](강의안_문체_가이드.md).
 
@@ -47,7 +47,7 @@ API에는 하이픈 없이 대문자 10자리 코드를 전달합니다. 제출 
 
 ## 배포 담당자
 
-`wrangler.jsonc`는 독립 Worker `school-agent-lab`, 전용 SQLite Durable Object `Classroom`, 정적 에셋 배포 경로 `.wrangler/site-assets`를 선언합니다. Wrangler 빌드가 `public/`에서 이 경로를 준비합니다. 강의 자료는 `public/school-agents-final.pdf` 한 파일을 정적 에셋으로 배포합니다. PDF는 각 장의 마지막 화면을 한 쪽씩 담고, 크기는 5MB 이하로 맞춥니다. Custom Domain은 `schoolagent.alluser.kr` 한 호스트로 지정합니다.
+`wrangler.jsonc`는 독립 Worker `school-agent-lab`, 전용 SQLite Durable Object `Classroom`, 정적 에셋 배포 경로 `.wrangler/site-assets`를 선언합니다. Wrangler 빌드가 `public/`에서 이 경로를 준비합니다. 본편과 심화 PDF는 각각 `public/school-agents-final.pdf`와 `public/advanced/multi-agent.pdf`에 배포합니다. PDF는 각 장의 마지막 화면을 한 쪽씩 담고, 크기는 5MB 이하로 맞춥니다. Custom Domain은 `schoolagent.alluser.kr` 한 호스트로 지정합니다.
 
 1. Cloudflare에서 `alluser.kr` 존을 관리하는 계정으로 인증하고, `schoolagent.alluser.kr`에 충돌하는 DNS 레코드나 Worker 연결이 있는지 확인합니다. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 2. 강의 파일과 참여 링크를 확인한 뒤 이 폴더에서 `npm run deploy`를 실행합니다.
