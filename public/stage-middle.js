@@ -31,18 +31,18 @@
     return (
       '<div class="mid-row mid-s8">' +
       '<div class="mid-card mid-col ' + t.at(0) + '">' +
-      '<div class="mid-cap">기준이 모호한 질문</div>' +
+      '<div class="mid-cap">무엇을 볼지 정하지 않은 질문</div>' +
       '<div class="mid-q mid-bad">"잘 썼는가?"</div>' +
       '<div class="mid-bubble mid-ai"' + t.d(250) + ">네, 잘 썼습니다 ✓</div>" +
       '<div class="mid-tip">무엇을 확인했을까?</div>' +
       "</div>" +
-      '<div class="' + t.at(1) + '">' + arrow("", 0) + '<div class="mid-arrow-cap">예/아니요로</div></div>' +
+      '<div class="' + t.at(1) + '">' + arrow("", 0) + '<div class="mid-arrow-cap">질문 바꾸기</div></div>' +
       '<div class="mid-card mid-col mid-grow ' + t.at(1) + '">' +
       '<div class="mid-cap">확인할 수 있는 항목</div>' +
-      checkRow(t, "버스 대수 = 반 수", "6대 = 6개 반", "AI", 100) +
-      checkRow(t, "집합이 출발보다 앞섬", "08:30 &lt; 08:50", "AI", 250) +
-      checkRow(t, "회신 마감이 체험일보다 앞섬", "4.9. &lt; 4.16.", "AI", 400) +
-      checkRow(t, "그날 학교 행사와 겹치지 않음", "학교 일정표 필요", "교사", 550) +
+      checkRow(t, "반마다 버스가 한 대씩인가?", "6대 = 6개 반", "AI", 100) +
+      checkRow(t, "출발 전에 모이는가?", "08:30 &lt; 08:50", "AI", 250) +
+      checkRow(t, "체험일 전에 회신을 받는가?", "4.9. &lt; 4.16.", "AI", 400) +
+      checkRow(t, "같은 날 교내 행사가 있는가?", "학교 일정표 필요", "교사", 550) +
       "</div>" +
       "</div>"
     );

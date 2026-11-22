@@ -15,9 +15,9 @@
 
   /* 7장 · 멀티에이전트: 담당마다 책상, 맥락은 따로, 결과는 파일 릴레이 */
   const TEAM = [
-    { role: "조사", character: "research", only: "자료 조사만", ctx: ["출처 12건", "통계 자료", "인터뷰 메모"], take: "", give: "조사.md" },
-    { role: "기획", character: "plan", only: "기획만", ctx: ["구성안", "시청 대상", "장면 순서"], take: "조사.md", give: "기획.md" },
-    { role: "검토", character: "review", only: "검토만", ctx: ["빠진 내용", "사실 확인", "표현 점검"], take: "기획.md", give: "검토 의견" },
+    { role: "조사", character: "research", only: "자료 찾기", ctx: ["출처 12건", "통계 자료", "인터뷰 메모"], take: "", give: "조사.md" },
+    { role: "기획", character: "plan", only: "영상 구성 짜기", ctx: ["구성안", "누가 볼지", "장면 순서"], take: "조사.md", give: "기획.md" },
+    { role: "검토", character: "review", only: "기획안 살피기", ctx: ["빠진 내용 찾기", "사실 확인", "표현 점검"], take: "기획.md", give: "검토 의견" },
   ];
   // 사람의 시작 신호 → 담당이 일함 → 파일이 다음 책상으로 날아감 → 다시 사람의 신호
   const RELAY = { flag: [80, 1940, 4080], take: [0, 1850, 4010], give: [1100, 3260, 5520], fly: [1290, 3450] };
@@ -33,24 +33,24 @@
       }
       if (step === 1) {
         return `<div class="fl-desk fl-desk-ctx" ${at(i * 120)}>${head}
-          <small class="fl-tag">작업 맥락</small>
+          <small class="fl-tag">작업에 참고할 내용</small>
           <ul class="fl-ctx">${t.ctx.map((c, k) => `<li ${at(300 + k * 260 + i * 110)}>${c}</li>`).join("")}</ul></div>`;
       }
-      const action = ["조사 파일 건네기", "자료를 읽고 구성안 작성", "기획안과 원자료 대조"][i];
+      const action = ["조사 파일 넘기기", "자료를 읽고 구성안 작성", "기획안을 원자료와 비교"][i];
       return `<div class="fl-desk fl-desk-run" ${at(RELAY.flag[i] + 100)}>
-        <span class="fl-flag" ${at(RELAY.flag[i])}><b>나</b>“${t.role} 시작해”</span>${head}
+        <span class="fl-flag" ${at(RELAY.flag[i])}><b>나</b>“${t.role} 시작해 줘.”</span>${head}
         <span class="fl-mini">${action}</span>
-        <div class="fl-io">${t.take ? doc(t.take, "fl-doc-in", RELAY.take[i]) : '<span class="fl-io-empty">첫 담당</span>'}
+        <div class="fl-io">${t.take ? doc(t.take, "fl-doc-in", RELAY.take[i]) : '<span class="fl-io-empty">조사부터 시작</span>'}
           <span class="fl-io-arrow" aria-hidden="true"></span>${doc(t.give, "fl-doc-out", RELAY.give[i])}</div></div>`;
     });
     const gap = k => step === 1
-      ? `<i class="fl-wall" ${at(150 + k * 120)}><span>맥락 따로</span></i>`
+      ? `<i class="fl-wall" ${at(150 + k * 120)}><span>각자 따로</span></i>`
       : `<i class="fl-gap" aria-hidden="true"></i>`;
     const grid = `<div class="fl-desks">${desks[0]}${gap(0)}${desks[1]}${gap(1)}${desks[2]}</div>`;
     if (step === 0) {
       return `<div class="fl fl-multi fl-s0">
-        <p class="fl-count" ${at(900)}>AI 직원<b>3</b>명</p>
-        <div class="fl-goal" ${at(0)}><small>하나의 목표</small><strong>새 영상 준비</strong></div>
+        <p class="fl-count" ${at(900)}>담당 AI <b>3</b>명</p>
+        <div class="fl-goal" ${at(0)}><small>하나의 목표</small><strong>새 영상 만들기</strong></div>
         ${svg(line("M 500 52 C 500 96 148 84 148 128", 120) + line("M 500 52 V 128", 160) + line("M 500 52 C 500 96 852 84 852 128", 200))}
         ${grid}</div>`;
     }
@@ -63,7 +63,7 @@
   }
 
   /* 8장 · 서브에이전트: 목표는 총괄 한 명에게 → 나눠 주기 → 결과 회수 */
-  const SUBS = [["조사", "관련 자료 조사해", "조사 결과"], ["기획", "이 자료로 영상 구조 만들어", "구성안"], ["검토", "전체 결과 한번 확인해", "검토 의견"]];
+  const SUBS = [["조사", "관련 자료를 찾아 줘.", "조사 결과"], ["기획", "이 자료로 영상 구성을 짜 줘.", "구성안"], ["검토", "빠진 내용이 있는지 봐 줘.", "검토 의견"]];
   const XS = [16.5, 50, 83.5];
   function delegate(step) {
     if (step === 0) {
@@ -74,25 +74,25 @@
           + line("M 92 152 C 260 252 680 272 818 226", 1110, "fl-line-x")
           + line("M 92 136 H 452", 150, "fl-line-hot"))}
         <div class="fl-me">${bot("fl-bot-me")}<strong>나</strong></div>
-        <span class="fl-say" ${at(150)}>“영상 준비해 줘”</span>
-        <div class="fl-boss" ${at(700)}><i class="fl-ring" ${at(700)} aria-hidden="true"></i>${window.foundationCharacter("chief")}<strong>총괄 담당</strong></div>
+        <span class="fl-say" ${at(150)}>“영상을 준비해 줘.”</span>
+        <div class="fl-boss" ${at(700)}><i class="fl-ring" ${at(700)} aria-hidden="true"></i>${window.foundationCharacter("chief")}<strong>총괄</strong></div>
         <div class="fl-idles">${idle}</div>
-        <span class="fl-nope" ${at(1350)}>한 명씩 직접 지시하지 않음</span>
+        <span class="fl-nope" ${at(1350)}>나는 총괄에게만 요청</span>
       </div>`;
     }
     const top = small => `<div class="fl-boss fl-boss-top">${step === 2 ? window.foundationCharacter("collect", 2500, 2450) : window.foundationCharacter("chief", 0, 1600)}<strong>총괄</strong><small>${small}</small></div>`;
     if (step === 1) {
       const order = [380, 2230, 4150];
-      return `<div class="fl fl-delegate fl-s1">${top("판단하고 나눠 줌")}
+      return `<div class="fl fl-delegate fl-s1">${top("담당별로 일 나누기")}
         ${svg(XS.map((x, i) => line(`M 500 74 C 500 130 ${x * 10} 110 ${x * 10} 166`, order[i])).join(""))}
         ${SUBS.map(([r, task], i) => `<div class="fl-sub" style="left:${XS[i]}%"><em class="fl-num" ${at(order[i])}>${i + 1}</em>${window.foundationCharacter(TEAM[i].character, order[i] + 640, 1280)}<strong>${r} 담당</strong></div>
           <span class="fl-task" ${at(order[i], `--x:${XS[i]}%`)}>${task}</span>`).join("")}
-        <span class="fl-back" ${at(2010, `--x:${XS[0]}%`)}>조사 결과 도착 → 다음 담당</span>
+        <span class="fl-back" ${at(2010, `--x:${XS[0]}%`)}>조사 결과를 기획 담당에게</span>
       </div>`;
     }
-    return `<div class="fl fl-delegate fl-s2">${top("팀장 역할")}
+    return `<div class="fl fl-delegate fl-s2">${top("담당별 결과 모으기")}
       ${svg(XS.map((x, i) => line(`M ${x * 10} 166 C ${x * 10} 110 500 130 500 74`, 200 + i * 220)).join("") + line("M 590 36 H 700", 4530, "fl-line-hot"))}
-      <div class="fl-final" ${at(4820)}><small>결과를 모아 돌려줌</small><strong>최종 결과</strong></div>
+      <div class="fl-final" ${at(4820)}><small>요청한 사람에게 전달</small><strong>최종 결과</strong></div>
       ${SUBS.map(([r, , result], i) => `<div class="fl-sub" style="left:${XS[i]}%">${window.foundationCharacter(TEAM[i].character, 120 + i * 930, 1250)}<strong>${r} 담당</strong>
         <span class="fl-stamp" ${at(1320 + i * 930)}>${result}</span></div>
         ${doc(result, "fl-rise-doc", 1370 + i * 930, `--x:${XS[i]}%`)}`).join("")}
@@ -106,8 +106,8 @@
   function orchestrate(step) {
     if (step === 0) {
       return `<div class="fl fl-orch fl-s0">${ruler}
-        ${lane("10%", "조사", `<span class="fl-bar" ${at(150, "--l:0%;--w:42%;--t:950ms")}>조사 진행</span>${doc("조사.md", "fl-done", 1100)}`)}
-        ${lane("52%", "기획", `<span class="fl-wait" ${at(0, "--l:0%;--w:42%")}>조사 결과를 기다리는 중</span>
+        ${lane("10%", "조사", `<span class="fl-bar" ${at(150, "--l:0%;--w:42%;--t:950ms")}>자료 조사</span>${doc("조사.md", "fl-done", 1100)}`)}
+        ${lane("52%", "기획", `<span class="fl-wait" ${at(0, "--l:0%;--w:42%")}>조사 결과 기다리기</span>
           <span class="fl-bar" ${at(1500, "--l:44%;--w:40%;--t:900ms")}>기획 시작</span>`)}
         ${svg(line("M 572 74 C 572 120 556 112 556 150", 1250, "fl-line-hot"))}
       </div>`;
@@ -117,17 +117,17 @@
         ${lane("4%", "경쟁사 조사", `<span class="fl-bar" ${at(300, "--l:0%;--w:42%;--t:1100ms")}>경쟁사.md</span>`)}
         ${lane("31%", "고객 조사", `<span class="fl-bar fl-bar-gold" ${at(300, "--l:0%;--w:42%;--t:1100ms")}>고객.md</span>`)}
         <i class="fl-start" ${at(100)}><span>동시에 시작</span></i>
-        ${lane("67%", "순서대로라면", `<span class="fl-ghost" ${at(1500, "--l:0%;--w:42%")}>경쟁사</span><span class="fl-ghost" ${at(1700, "--l:43%;--w:42%")}>고객</span>`, "fl-lane-ghost")}
-        <p class="fl-save" ${at(1950)}>서로 기다릴 필요가 없으면<br><b>함께 진행</b></p>
+        ${lane("67%", "차례로 하면", `<span class="fl-ghost" ${at(1500, "--l:0%;--w:42%")}>경쟁사</span><span class="fl-ghost" ${at(1700, "--l:43%;--w:42%")}>고객</span>`, "fl-lane-ghost")}
+        <p class="fl-save" ${at(1950)}>서로의 결과가 필요 없으면<br><b>동시에 진행</b></p>
       </div>`;
     }
     return `<div class="fl fl-orch fl-s2">${ruler}
       ${lane("4%", "경쟁사 조사", `<span class="fl-bar fl-static" style="--l:0%;--w:100%">경쟁사.md · 이용자 <u>3만 명</u></span>`, "fl-lane-short")}
       ${lane("30%", "고객 조사", `<span class="fl-bar fl-bar-gold fl-static" style="--l:0%;--w:100%">고객.md · 이용자 <u>5만 명</u></span>`, "fl-lane-short")}
       ${svg(line("M 548 40 C 600 40 592 75 640 75", 100) + line("M 548 110 C 600 110 592 75 640 75", 100) + line("M 712 103 V 200", 1550))}
-      <div class="fl-merge" ${at(450)}><strong>합류</strong><span>두 파일 대조</span></div>
-      <p class="fl-clash" ${at(950)}>값이 다름<br>→ <b>출처 재확인</b></p>
-      ${lane("72%", "기획", `<span class="fl-bar" ${at(1700, "--l:56%;--w:42%;--t:750ms")}>확인한 값으로 기획</span>`)}
+      <div class="fl-merge" ${at(450)}><strong>결과 모으기</strong><span>두 파일 비교</span></div>
+      <p class="fl-clash" ${at(950)}>이용자 수가 달라<br><b>출처를 다시 확인</b></p>
+      ${lane("72%", "기획", `<span class="fl-bar" ${at(1700, "--l:56%;--w:42%;--t:750ms")}>확인한 수치로 기획</span>`)}
     </div>`;
   }
 
@@ -140,20 +140,20 @@
   function workspace(step) {
     if (step === 0) {
       return `<div class="fl fl-ws fl-s0">
-        <div class="fl-chatgone" ${at(0)}><span>채팅창</span><i>묻고 답 받기</i></div>
+        <div class="fl-chatgone" ${at(0)}><span>채팅창</span><i>묻고 답을 받는 곳</i></div>
         <span class="fl-swap" ${at(250)} aria-hidden="true"></span>
         <div class="fl-bigfolder" ${at(350)}><i class="fl-lid" aria-hidden="true"></i><i class="fl-body" ${at(600)} aria-hidden="true"></i><strong>영상 프로젝트</strong></div>
         <ul class="fl-spill">${[["기획안.md", "md"], ["대본.md", "md"], ["썸네일.png", "img"]].map(([n, k], i) =>
           `<li ${at(950 + i * 170)}><i class="fl-ico fl-ico-${k}" aria-hidden="true"></i>${n}</li>`).join("")}</ul>
-        <p class="fl-mega" ${at(1450)}>폴더가<br><em>책상</em></p>
+        <p class="fl-mega" ${at(1450)}>작업은<br><em>폴더에서</em></p>
       </div>`;
     }
     if (step === 1) {
-      const cmds = [["읽기", "기획안.md", 150], ["만들기", "요약.md", 700], ["고치기", "대본.md", 1250], ["실행", "미리보기 확인", 1800]];
+      const cmds = [["읽기", "기획안.md", 150], ["만들기", "요약.md", 700], ["고치기", "대본.md", 1250], ["열기", "미리보기", 1800]];
       return `<div class="fl fl-ws fl-s1">
-        ${explorer("영상 프로젝트", row("기획안.md <mark>읽음</mark>", "md", "fl-read", 550) + row("대본.md <mark>고침</mark>", "md", "fl-mod", 1650)
+        ${explorer("영상 프로젝트", row("기획안.md <mark>읽음</mark>", "md", "fl-read", 550) + row("대본.md <mark>수정</mark>", "md", "fl-mod", 1650)
           + row("썸네일.png", "img") + row("요약.md <mark>새 파일</mark>", "md", "fl-new", 1100))}
-        <div class="fl-term"><div class="fl-term-bar"><i aria-hidden="true"></i>터미널 · 에이전트의 손</div>
+        <div class="fl-term"><div class="fl-term-bar"><i aria-hidden="true"></i>터미널 · 파일 작업</div>
           ${cmds.map(([v, o, ms], k) => `<code class="fl-cmd-${k}" ${at(ms)}><b>›</b> <em>${v}</em> ${o}</code>`).join("")}
           <code class="fl-ok" ${at(2250)}>✓ 결과 확인</code></div>
       </div>`;
@@ -161,7 +161,7 @@
     return `<div class="fl fl-ws fl-s2">
       ${explorer("작업 전", row("기획안.md", "md") + row("대본.md", "md") + row("썸네일.png", "img"), "fl-before")}
       <span class="fl-arrow-big" ${at(250)} aria-hidden="true"></span>
-      ${explorer("작업 후 · 폴더를 다시 열면", row("기획안.md", "md") + row("대본.md <mark>고침</mark>", "md", "fl-mod", 900) + row("썸네일.png", "img")
+      ${explorer("작업 후 같은 폴더", row("기획안.md", "md") + row("대본.md <mark>수정</mark>", "md", "fl-mod", 900) + row("썸네일.png", "img")
         + row("요약.md <mark>새 파일</mark>", "md", "fl-new", 1200) + row("미리보기.html <mark>새 파일</mark>", "web", "fl-new", 1450), "fl-after", 350)}
     </div>`;
   }
@@ -172,20 +172,20 @@
       return `<div class="fl fl-env fl-s0">
         <div class="fl-laptop"><div class="fl-screen" ${at(1250)}>
             <small>내 컴퓨터 · 에이전트 작업 중</small><span class="fl-prog"><i ${at(100)}></i></span>
-            <b class="fl-off" ${at(1550)}>작업 멈춤</b></div>
+            <b class="fl-off" ${at(1550)}>작업이 멈춤</b></div>
           <div class="fl-base"><i class="fl-power" ${at(1050)} aria-hidden="true"></i><small>전원</small></div></div>
         <p class="fl-mega" ${at(1800)}>끄면<br><em>멈춘다</em></p>
-        <span class="fl-local" ${at(200)}>로컬 = 내 컴퓨터에서 실행</span>
+        <span class="fl-local" ${at(200)}>로컬에서 실행 · 내 컴퓨터</span>
       </div>`;
     }
     if (step === 1) {
-      const trig = [["예약 시간", "매일 아침 8시"], ["새 데이터", "새 파일 도착"], ["사람의 요청", "지금 확인해 줘"]];
+      const trig = [["예약 시간", "매일 아침 8시"], ["새 자료", "파일 도착"], ["사람의 요청", "지금 확인해 줘."]];
       return `<div class="fl fl-env fl-s1">
         <ul class="fl-triggers">${trig.map(([k, v], i) => `<li class="${i === 0 ? "fl-fire" : ""}" ${at(i === 0 ? 250 : 0)}><small>${k}</small>${v}</li>`).join("")}</ul>
         ${svg(line("M 268 44 C 360 44 350 104 436 104", 450, "fl-line-hot") + line("M 744 104 H 790", 1450, "fl-line-hot"))}
-        <div class="fl-cloud"><div class="fl-server" ${at(800)}><i class="fl-lamp" ${at(800)} aria-hidden="true"></i><strong>클라우드 컴퓨터</strong><span>늘 켜져 있고, 빌려 쓰는 만큼 비용</span></div></div>
+        <div class="fl-cloud"><div class="fl-server" ${at(800)}><i class="fl-lamp" ${at(800)} aria-hidden="true"></i><strong>클라우드 컴퓨터</strong><span>필요할 때 실행 · 사용량에 따라 과금</span></div></div>
         ${doc("새 자료 확인.md", "fl-cloud-out", 1500)}
-        <ol class="fl-cycle"><li ${at(0)}>대기</li><li ${at(800)}>깨어나 실행</li><li ${at(1900)}>다시 대기</li></ol>
+        <ol class="fl-cycle"><li ${at(0)}>대기</li><li ${at(800)}>작업 시작</li><li ${at(1900)}>다시 대기</li></ol>
       </div>`;
     }
     const perms = [["캘린더", "일정 읽기", true], ["메일", "읽기", true], ["메일", "보내기", false], ["문서 저장소", "브리핑 파일 만들기", true]];
@@ -195,12 +195,12 @@
       <div class="fl-gatebox"><i class="fl-gate" aria-hidden="true"><span>권한</span></i>
         <span class="fl-try fl-try-ok" ${at(1350)}>일정 읽기 ✓</span>
         <span class="fl-try fl-try-no" ${at(1650)}>메일 보내기 ✕</span></div>
-      <p class="fl-mega fl-mega-s" ${at(2000)}>사람이 <em>허락한 만큼</em></p>
+      <p class="fl-mega fl-mega-s" ${at(2000)}>허용한 작업만 <em>실행</em></p>
     </div>`;
   }
 
   /* 12장 · SKILL.md: 절차를 묶어 접어 두고, 맞는 요청에 펼친다 (원본 영상 밖, 강의에서 추가) */
-  const STEPS = ["캘린더에서 오늘 일정 확인", "어제 이후 중요한 메일 찾기", "마감·중요도로 할 일 순서 정하기", "사실과 추측을 나눠 브리핑 쓰기"];
+  const STEPS = ["캘린더에서 오늘 일정 확인", "어제부터 온 중요한 메일 찾기", "마감과 중요도를 보고 순서 정하기", "사실과 추측을 구분해 브리핑 작성"];
   const added = `<span class="fl-added">강의에서 추가한 내용</span>`;
   function skills(step) {
     if (step === 0) {
@@ -208,34 +208,34 @@
         <ul class="fl-loose">${STEPS.map((s, i) => `<li ${at(i * 120, `--r:${[-7, 5, -4, 8][i]}deg`)}>${i + 1}. ${s}</li>`).join("")}</ul>
         <ul class="fl-tree" ${at(1250)}><li class="fl-tree-dir"><i class="fl-ico fl-ico-dir" aria-hidden="true"></i>morning-briefing</li>
           <li class="fl-tree-hot"><i class="fl-ico fl-ico-md" aria-hidden="true"></i>SKILL.md</li>
-          <li class="fl-tree-sub"><i class="fl-ico" aria-hidden="true"></i>서식·예시 <small>필요하면</small></li></ul>
-        <div class="fl-skillcard" ${at(150)}><div class="fl-skill-tab">스킬 폴더 하나 = 설명서 하나</div>
+          <li class="fl-tree-sub"><i class="fl-ico" aria-hidden="true"></i>서식·예시 <small>필요할 때</small></li></ul>
+        <div class="fl-skillcard" ${at(150)}><div class="fl-skill-tab">스킬마다 작업 방법을 적어 둔다</div>
           <div class="fl-skill-page"><b class="fl-file-name">SKILL.md</b>
             <code class="fl-k-name"><span>name:</span> morning-briefing</code>
-            <code class="fl-k-desc"><span>description:</span> “오늘 출근 준비해 줘” 같은 요청에 사용</code>
+            <code class="fl-k-desc"><span>description:</span> “오늘 출근 준비해 줘.”라고 하면 사용</code>
             <code class="fl-k-proc"><span>## 절차</span></code>
             <ol>${STEPS.map((s, i) => `<li ${at(950 + i * 150)}>${s}</li>`).join("")}</ol></div></div>
         <ul class="fl-anat">${[["이름", 1500], ["언제 쓰는지", 1650], ["절차", 1800]].map(([t, ms]) => `<li ${at(ms)}>${t}</li>`).join("")}</ul>
       </div>`;
     }
     if (step === 1) {
-      const shelf = [["video-plan", "영상 기획 요청에", false], ["morning-briefing", "“출근 준비해 줘” 요청에", true], ["worksheet-print", "활동지를 인쇄하기 전에", false]];
+      const shelf = [["video-plan", "영상 기획할 때", false], ["morning-briefing", "출근 준비를 부탁할 때", true], ["worksheet-print", "활동지를 인쇄하기 전", false]];
       return `<div class="fl fl-skill fl-s1">${added}
-        <div class="fl-ask" ${at(0)}><small>요청</small>“오늘 출근 준비해 줘”</div>
-        <p class="fl-match" ${at(450)}>평소엔 <b>이름과 설명</b>만 보고<br>맞는 스킬을 고른다</p>
+        <div class="fl-ask" ${at(0)}><small>요청</small>“오늘 출근 준비해 줘.”</div>
+        <p class="fl-match" ${at(450)}><b>이름과 설명</b>을 보고 고른 뒤<br>필요한 절차를 읽는다</p>
         <div class="fl-shelf">${shelf.map(([n, desc, hit], i) => `<div class="fl-cover ${hit ? "fl-hit" : "fl-dim"}" ${at(250 + i * 90)}>
-          <b>${n}</b><span ${hit ? at(800) : ""}>${desc}</span>${hit ? `<ol class="fl-unfold">${STEPS.map((s, k) => `<li ${at(1100 + k * 280)}>${k + 1}. ${s}</li>`).join("")}</ol>` : `<small class="fl-folded">접어 둠</small>`}</div>`).join("")}</div>
+          <b>${n}</b><span ${hit ? at(800) : ""}>${desc}</span>${hit ? `<ol class="fl-unfold">${STEPS.map((s, k) => `<li ${at(1100 + k * 280)}>${k + 1}. ${s}</li>`).join("")}</ol>` : `<small class="fl-folded">펼치지 않음</small>`}</div>`).join("")}</div>
       </div>`;
     }
     const cols = [
-      ["지침", "늘 지킨다", "AGENTS.md · CLAUDE.md", ["모르는 정보는 지어내지 않기", "기존 파일 함부로 지우지 않기"]],
-      ["스킬", "그 일을 할 때 꺼낸다", "SKILL.md", ["1. 캘린더에서 오늘 일정 확인", "2. 중요한 메일 찾기"]],
-      ["도구", "실제로 한다", "연결된 기능", ["캘린더 읽기", "메일 검색", "파일 만들기"]],
+      ["지침", "매번 지킨다", "AGENTS.md · CLAUDE.md", ["모르는 내용은 확인하기", "기존 파일 삭제 전 확인하기"]],
+      ["스킬", "필요할 때 절차를 읽는다", "SKILL.md", ["1. 캘린더에서 오늘 일정 확인", "2. 중요한 메일 찾기"]],
+      ["도구", "검색하고 파일을 만든다", "연결된 기능", ["캘린더 읽기", "메일 검색", "파일 만들기"]],
     ];
     return `<div class="fl fl-skill fl-s2">
       ${cols.map(([k, v, f, items], i) => `<div class="fl-col fl-col-${i}" ${at(i * 160)}><small>${f}</small><strong>${k}</strong><em>${v}</em>
         <ul>${items.map((t, j) => j ? `<li>${t}</li>` : `<li class="${["", "fl-call", "fl-called"][i]}" ${at([0, 1150, 1650][i])}>${t}</li>`).join("")}</ul></div>`).join("")}
-      <span class="fl-calls" ${at(1400)}>절차가 <b>도구를 부른다</b></span>
+      <span class="fl-calls" ${at(1400)}>절차에 따라 <b>도구를 사용한다</b></span>
     </div>`;
   }
 

@@ -30,17 +30,17 @@
     if (step === 0) {
       return `<div class="end-lead end-center end-new">
         <strong class="end-claim">“확인했습니다.”</strong>
-        <p>무엇을 무엇과 대조했나요?</p>
+        <p>안내문에 적힌 요일과 부담금을 어디서 확인했나요?</p>
       </div>`;
     }
     return `<table class="end-table end-evidence" aria-label="근거 대조 결과">
       <thead><tr><th scope="col">근거</th><th scope="col">확인 방법</th><th scope="col">결과</th></tr></thead>
       <tbody>
-        <tr${step === 1 ? ' class="end-new"' : ""}><th scope="row">기본계획 · 4월 16일</th><td>달력으로 요일 확인</td><td><strong>금요일 · 일치</strong></td></tr>
-        ${step === 2 ? `<tr class="end-new"><th scope="row">견적서 · 168명</th><td>3,600,000 ÷ 168 → 21,500원으로 올림<br>+ 입장 6,000 + 도시락 7,000</td><td><strong>34,500원 · 일치</strong></td></tr>` : ""}
+        <tr${step === 1 ? ' class="end-new"' : ""}><th scope="row">기본계획 · 2027년 4월 16일</th><td>2027년 달력에서 요일 찾기</td><td><strong>금요일 · 일치</strong></td></tr>
+        ${step === 2 ? `<tr class="end-new"><th scope="row">견적서 · 버스 6대, 학생 168명</th><td>버스비 3,600,000 ÷ 168 → 100원 단위로 올림<br>21,500 + 입장료 6,000 + 도시락값 7,000</td><td><strong>34,500원 · 일치</strong></td></tr>` : ""}
       </tbody>
     </table>
-    ${step === 2 ? `<div class="end-note end-new">작성자가 점검 → 검토 담당이 대조 → 교사가 확인</div>` : ""}`;
+    ${step === 2 ? `<div class="end-note end-new">작성 담당이 계산 → 검토 담당이 견적서와 대조 → 교사가 확인</div>` : ""}`;
   }
 
   function approval(step) {
@@ -48,21 +48,21 @@
       return grid([
         item("되돌리기 어려운가?", "안내문 발송"),
         item("돈이 오가는가?", "부담금 확정"),
-        item("개인정보가 걸리는가?", "인솔 계획"),
+        item("학생 정보가 들어가는가?", "인솔 계획"),
         item("학교 이름으로 나가는가?", "버스 계약"),
       ], "end-four end-new");
     }
     if (step === 1) {
-      return `${flow([item("AI", "승인 요청 정리"), item("멈춤", "교사 판단", "end-focus end-gate"), item("사람", "학교 공식 결재")])}
+      return `${flow([item("AI", "초안과 발송 대상 정리"), item("교사", "내용과 대상 확인", "end-focus end-gate"), item("발송 전", "학교 결재 절차")])}
         <div class="end-note end-new">발송 · 결제 · 외부 연락 · 기록 수정 전 멈춤</div>`;
     }
     return `<div class="end-request end-new">
       <strong class="end-stamp">승인 요청</strong>
       ${grid([
-        item("무엇을", "가정통신문 발송"),
-        item("왜", "회신 일정 안내"),
-        item("바뀌는 것", "학부모에게 전달"),
-        item("되돌리기", "발송 후 회수 어려움"),
+        item("보낼 문서", "체험학습 안내문"),
+        item("보내는 이유", "회신 일정 안내"),
+        item("받는 사람", "2학년 학부모"),
+        item("발송 뒤", "회수하기 어려움"),
       ], "end-four")}
     </div>`;
   }
@@ -73,14 +73,14 @@
         ${item("기본계획", "168명")}
         <span class="end-sign" role="img" aria-label="서로 다름">≠</span>
         ${item("견적서", "170명")}
-      </div><div class="end-note">값이 다르면 두 값을 함께 보고합니다.</div>`;
+      </div><div class="end-note">에이전트가 교사에게 묻습니다. “버스비를 몇 명으로 나눌까요?”</div>`;
     }
     if (step === 1) {
-      return `${flow([item("먼저", "실패 이유 보고"), item("방법 변경", "다른 방법으로 수정", "end-focus"), item("한도", "최대 2회")])}
-        <div class="end-note end-new">자료 부족은 자료 요청 · 도구를 못 쓰면 [검산 필요]</div>`;
+      return `${flow([item("초안의 부담금", "33,500원"), item("견적서를 보고", "버스비부터 다시 계산", "end-focus"), item("고친 부담금", "34,500원")])}
+        <div class="end-note end-new">계산 도구를 쓸 수 없을 때는 결과 옆에 [검산 필요]라고 적습니다.</div>`;
     }
-    return `${flow([item("1회", "수정 → 재검토"), item("2회", "수정 → 재검토"), item("여전히 문제", "교사 확인 필요", "end-focus end-gate")])}
-      <div class="end-note end-new">남은 문제를 적고 멈춥니다.</div>`;
+    return `${flow([item("첫 번째", "고치고 다시 계산"), item("두 번째", "고친 뒤 다시 비교"), item("그래도 다르면", "교사에게 질문", "end-focus end-gate")])}
+      <div class="end-note end-new">에이전트는 어디까지 확인했는지 적고 교사의 답을 기다립니다.</div>`;
   }
 
   const errors = [
@@ -88,7 +88,7 @@
     ["집합", "08:50 집합·출발", "08:30 집합 / 08:50 출발"],
     ["부담금", "33,500원", "34,500원 · 차액 환급"],
     ["우천 시", "행사 취소", "실내 프로그램"],
-    ["참고", "학생 건강 정보", "문장 삭제 · 비공개 조사"],
+    ["참고", "학생 건강 정보", "안내문에서 삭제 · 별도 조사"],
     ["회신 마감", "4/19(월)", "4/9(금)"],
   ];
 
@@ -115,8 +115,8 @@
         ["[도구]", "계산·요일 확인"], ["[자료]", "A~D만 사용"],
       ],
       [
-        ["[검증]", "근거 · 방법 · 결과"], ["[실패 처리]", "수정 2회 후 보고"],
-        ["[승인]", "발송 전 교사 승인"], ["[금지]", "추측 · 개인정보"],
+        ["[검증]", "근거 · 방법 · 결과"], ["[막힐 때]", "두 번 고쳐도 틀리면 질문"],
+        ["[승인]", "발송 전 교사 승인"], ["[쓰지 않을 내용]", "추측한 값 · 학생 개인정보"],
       ],
     ];
     if (step < 2) {
@@ -124,7 +124,7 @@
     }
     return `<div class="end-prompt end-prompt-pair end-new">
       ${item("업무에 맞춰 바꾸기", "목표 · 역할 이름 · 점검표 · 자료", "end-focus")}
-      ${item("그대로 쓰기", "도구 · 실패 처리 · 승인 · 금지")}
+      ${item("그대로 쓰기", "계산 확인 · 막힐 때 할 일 · 교사 승인")}
     </div>`;
   }
 
@@ -142,7 +142,7 @@
       </div>`;
     }
     return `<div class="end-counts end-new">
-      ${[["1", "목표", "감독 배정표"], ["2", "역할", "배정 · 검토"], ["4", "점검표", "예. 빈 칸 없음"], ["2", "승인", "예. 공지 전"], ["1", "멈춤 조건", "배정 규칙 충돌"]].map(([count, name, example]) =>
+      ${[["1", "목표", "감독 배정표"], ["2", "역할", "배정 · 검토"], ["4", "점검 항목", "예. 빈 감독 칸이 있나?"], ["2", "교사 확인", "예. 배정표 공지 전"], ["1", "멈춤 조건", "배정 규칙 충돌"]].map(([count, name, example]) =>
       `<div><strong>${count}</strong><span>${name}</span><small>${example}</small></div>`).join("")}
     </div>`;
   }
@@ -165,19 +165,19 @@
   }
 
   const quiz = [
-    ["채팅과 에이전트의 차이?", "단계 실행 → 점검 → 멈춤"],
-    ["4/16 체험, 4/9와 4/19 중 마감은?", "4/9(금)"],
-    ["33,500원 오류를 막는 지시는?", "계산 도구 사용 · 계산식 표시"],
-    ["발송 / 견적 정리 / 계약 중 승인 없이 할 일?", "견적서를 표로 정리"],
-    ["두 번 고쳐도 금액이 틀리면?", "[교사 확인 필요]로 넘김"],
+    ["활동지를 맡긴 에이전트는 수정 뒤 무엇을 했나요?", "미리보기를 열어 쪽 수 확인"],
+    ["4월 16일 체험학습 회신은 언제까지 받나요?", "4월 9일(금)"],
+    ["부담금을 또 틀리지 않게 하려면 무엇을 부탁할까요?", "계산 도구로 계산하고 식 남기기"],
+    ["발송·견적 정리·계약 중 AI에 바로 맡길 일은?", "견적서를 표로 정리"],
+    ["두 번 고쳐도 부담금이 맞지 않으면?", "계산을 멈추고 교사에게 질문"],
   ];
 
   function review(step) {
     if (step === 2) {
       return `<div class="end-next end-new">
         ${label("다음 차시")}
-        <strong>만든 지시문을<br><em>실제 화면에서</em></strong>
-        <div class="end-tag-row"><span>실행</span><span>결과 비교</span><span>교사가 결과 확인</span></div>
+        <strong>우리 모둠의 지시문을<br><em>직접 실행합니다</em></strong>
+        <div class="end-tag-row"><span>지시문 실행</span><span>초안과 원자료 비교</span><span>고칠 곳 표시</span></div>
       </div>`;
     }
     return `<ol class="end-quiz end-new" role="list">${quiz.map(([question, answer], index) =>

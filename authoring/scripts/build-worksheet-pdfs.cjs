@@ -4,6 +4,7 @@ const path = require('node:path');
 
 const publicDir = path.resolve(__dirname, '../../public');
 const instruction = '글을 읽고 물음에 답하세요.';
+const answerInstruction = '답은 아래 답칸에 쓰세요.';
 const questions = [
   '글의 중심 내용을 쓰세요.',
   '중요한 낱말을 하나 고르세요.',
@@ -12,7 +13,7 @@ const questions = [
   '자기 생각을 한 문장으로 쓰세요.'
 ];
 
-function worksheet(fonts, repeatInstruction) {
+function worksheet(fonts, before) {
   return `<!doctype html>
 <html lang="ko"><meta charset="utf-8"><title>읽기 활동지 · 점심시간의 벤치</title>
 <style>
@@ -35,7 +36,7 @@ function worksheet(fonts, repeatInstruction) {
 </style>
 <body>
 <header><h1>읽기 활동지</h1><div class="identity">반 __________　 이름 __________________</div></header>
-<section class="instructions"><p class="guide">${instruction}</p>${repeatInstruction ? `<p class="guide">${instruction}</p>` : ''}</section>
+<section class="instructions"><p class="guide">${instruction}</p>${before ? `<p class="guide">${answerInstruction}</p>` : ''}</section>
 <section class="passage"><h2>점심시간의 벤치</h2><p>점심을 먹고 지우와 민호는 운동장 벤치에 앉았다. 햇볕에 달아오른 나무판이 뜨거워 둘은 금세 일어났다. 나무 그늘로 옮겨 앉으니 같은 나무 벤치인데도 한결 시원했다. 지우가 말했다. “우리 학교에 벤치를 하나 더 놓는다면 어디가 좋을지 알겠어.”</p></section>
 ${questions.map((prompt, i) => `<section class="question"><p class="prompt"><span class="number">${i + 1}.</span>${prompt}</p><div class="answer"><div class="rule"></div><div class="rule"></div></div></section>`).join('')}
 </body></html>`;
