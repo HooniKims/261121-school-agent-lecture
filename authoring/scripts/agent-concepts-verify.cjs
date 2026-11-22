@@ -127,11 +127,13 @@ async function verify() {
     await page.goto(site + '/#10.2');
     await page.locator('#course-link').click();
     assert.equal(new URL(page.url()).pathname, '/advanced/');
+    await page.locator('#count').filter({hasText:'심화 1/4 · 1/3'}).waitFor();
     await page.keyboard.press('ArrowRight');
     await page.reload();
     await page.locator('#course-link').click();
     assert.equal(new URL(page.url()).pathname, '/');
     assert.equal(new URL(page.url()).hash, '#10.2');
+    await page.locator('#count').filter({hasText:'10/28 · 2/3'}).waitFor();
     await page.keyboard.press('ArrowRight');
     assert.equal(new URL(page.url()).hash, '#10.3');
 
@@ -163,6 +165,7 @@ async function verify() {
       assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-');
     }
     await page.getByRole('link', {name:'심화 강의안', exact:true}).click();
+    await page.locator('#slide-1 a[href="/advanced/#1"]').waitFor();
     assert.equal(await page.locator('article[id^="slide-"]').count(), advanced.lessons.length);
     for (const [i, lesson] of advanced.lessons.entries()) {
       const article = page.locator('#slide-' + (i+1));
