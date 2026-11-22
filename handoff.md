@@ -7,7 +7,7 @@
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | [본 강의 28장](https://schoolagent.alluser.kr/) · [멀티에이전트 심화 4장](https://schoolagent.alluser.kr/advanced/). 방향키로 진행하고 O로 현재 과정의 장 목록, N으로 강사 노트를 연다. |
-| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `82f0ec9f-2daa-45e8-83b0-6ff004b50bae`. |
+| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `148bec38-4db4-41e2-89d0-a700b44432b7`. |
 | 강의 흐름 | 처음 25분(1~6장)은 활동지를 예로 에이전트가 일하는 방식을 다룬다. 7장에서 다음 작업에 지침을 다시 쓰는 이유를 정리하고 8~10장에서 작업 공간, 권한, 스킬을 살펴본다. 11~16장은 회의록 에이전트 만들기, 17장은 휴식, 18~28장은 학교 적용이다. 멀티에이전트는 발표자가 선택한다. [직접 만들기](https://schoolagent.alluser.kr/#11) · [학교 적용](https://schoolagent.alluser.kr/#18) |
 | 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 11~14장은 윈도우 탐색기·메모장 모션, 15장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 16장은 그 실행에서 저장된 회의록이다. 15장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
 | 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [본편 PDF · 28장](https://schoolagent.alluser.kr/school-agents-final.pdf) · [심화 PDF · 4장](https://schoolagent.alluser.kr/advanced/multi-agent.pdf) |
