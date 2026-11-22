@@ -60,20 +60,26 @@
     const assigned = s === 2;
     const reply = assigned ? "파일을 열어 인쇄할 수 있게 준비할게요." : instruction;
     const request = assigned ? "인쇄할 수 있게 준비해 줘." : "활동지 문구를 써 줘.";
+    const replyAt = [3450, 580, 2950][s];
+    const stepsAt = assigned ? 4490 : 750;
     const steps = assigned ? ["활동지 파일을 연다", "인쇄 미리보기로 확인한다", "필요한 부분을 고친다"] :
       ["문구를 붙여 넣고 미리보기를 연다", "5번이 둘째 쪽에 있는 걸 확인한다", "“한 쪽에 들어가게 고쳐 줘.”"];
     return `<div class="fm-desk-flow">
       <div class="fm-desk" ${cue("split")}><small>채팅창이 AI의 책상</small>
-        <p class="fm-message fm-message-teacher" ${cue("slip", 220)}><b>교사</b><span>${request}</span></p>
-        <p class="fm-message fm-message-ai" ${cue("print", 580)}><b>AI</b><span>${reply}</span></p>
+        <p class="fm-message fm-message-teacher" ${cue("slip", 220)}><b>교사</b><span${s === 1 ? "" : ' data-chat="user" data-chat-delay="220"'}>${request}</span></p>
+        <p class="fm-message fm-message-ai" ${cue("print", replyAt)}><b>AI</b><span${s === 1 ? "" : ` data-chat="assistant" data-chat-delay="${replyAt}"`}>${reply}</span></p>
         ${s === 1 ? `<div class="fm-desk-peek" ${cue("drop", 960)}><small>인쇄 미리보기</small>
           <span>1~4번</span><span>5번</span></div>` : ""}
         ${assigned ? `<div class="fm-desk-file" ${cue("land", 420)}>첨부 · 읽기 활동지</div>` : ""}
       </div>
       <div class="fm-desk-next">
-        ${s === 0 ? `<p class="fm-chat-result" ${cue("word", 720)}><small>채팅 답변</small><b>활동지 문구</b></p>` :
-          `<small ${cue("word", 620)}>${assigned ? 'AI가 맡은 일' : '교사가 할 일'}</small>
-          <ol>${steps.map((action, index) => `<li ${cue("print", 750 + index * 310)}>${action}</li>`).join("")}</ol>`}
+        ${s === 0 ? `<p class="fm-chat-result" ${cue("word", 4690)}><small>채팅 답변</small><b>활동지 문구</b></p>` :
+          `<small ${cue("word", stepsAt - 130)}>${assigned ? 'AI가 맡은 일' : '교사가 할 일'}</small>
+          <ol>${steps.map((action, index) => {
+            const delay = stepsAt + index * 310;
+            return `<li ${cue("print", delay)}>${!assigned && index === 2
+              ? `<span data-chat="user" data-chat-delay="${delay}">${action}</span>` : action}</li>`;
+          }).join("")}</ol>`}
       </div>
     </div>`;
   }
@@ -97,7 +103,7 @@
         <div class="fm-condition-grid">${conditions.map((condition, i) =>
           `<b ${cue("land", 220 + i * 160)}>${condition}</b>`).join("")}</div>
       </div>
-      <div class="fm-work-aside" ${cue("word", 720)}><b>내일 나눠 줄<br>활동지를 준비해 줘.</b></div>
+      <div class="fm-work-aside" ${cue("word", 720)}><b><span data-chat="user" data-chat-delay="720" style="font-size:inherit">내일 나눠 줄<br>활동지를 준비해 줘.</span></b></div>
     </div>`;
     if (s === 1) return `<div class="fm-work-flow">
       <div class="fm-editor-window" ${cue("drop")}>
@@ -166,8 +172,8 @@
         <div class="fm-runner fm-runner-stop">${window.foundationCharacter("runner", 0, stop, "runner-stop")}
           <b ${cue("print", stop)}>멈춤</b></div>
         <div class="fm-course">${singleTasks.map((task,i)=>`<span ${cue("strike",140+i*170)}><i></i>${task}</span>`).join("")}</div>
-        <p class="fm-runner-ask" ${cue("word", stop + 170)}>“두 쪽을 써도 될까요?”</p>
-        <p class="fm-runner-decision" ${cue("print", stop + 760)}><b>교사가 쪽수를 결정</b><span>인쇄는 교사 확인 후</span></p>
+        <p class="fm-runner-ask" ${cue("word", stop + 170)}><span data-chat="assistant" data-chat-delay="${stop + 170}">“두 쪽을 써도 될까요?”</span></p>
+        <p class="fm-runner-decision" ${cue("print", stop + 1280)}><b>교사가 쪽수를 결정</b><span>인쇄는 교사 확인 후</span></p>
       </div>
     </div>`;
   }
@@ -175,8 +181,8 @@
   function instructions(s) {
     if (s === 0) return `<div class="fm-rulepair"><div class="fm-loose" ${cue("land")}><small>이번 활동지</small><b>5문항으로<br>만들기</b></div>
       <div class="fm-manual-cover" ${cue("slip",320)}><small>매번 지킬 규칙</small><b>A4 한 쪽<br>본문 11pt<br>빈칸 두 줄</b><i></i></div></div>`;
-    if (s === 2) return `<div class="fm-proof"><div ${cue("slip")}><small>새 작업</small><b>활동지를 새로 만들어 줘.</b></div>
-      <span ${cue("strike",420)}>→</span><div class="fm-proof-sheet" ${cue("print",680)}><small>지침에 따라 작성</small><b>새 활동지</b><strong ${cue("stamp",1100)}>인쇄 미리보기 확인</strong></div></div>`;
+    if (s === 2) return `<div class="fm-proof"><div ${cue("slip")}><small>새 작업</small><b><span data-chat="user">활동지를 새로 만들어 줘.</span></b></div>
+      <span ${cue("strike",2450)}>→</span><div class="fm-proof-sheet" ${cue("print",2680)}><small>지침에 따라 작성</small><b>새 활동지</b><strong ${cue("stamp",3100)}>인쇄 미리보기 확인</strong></div></div>`;
     const leaf=(name,tool,side)=>`<div class="fm-leaf ${side}" ${cue(side==="right"?"fold":"slip",side==="right"?320:0)}>
       <small>${tool}</small><b>${name}</b><span ${cue("highlight",990)}>프로젝트 지침</span></div>`;
     return `<div class="fm-book">${leaf("AGENTS.md","Codex","left")}${leaf("CLAUDE.md","Claude Code","right")}<i class="fm-bookmark" aria-hidden="true"></i></div>`;

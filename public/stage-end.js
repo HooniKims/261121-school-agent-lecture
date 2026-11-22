@@ -29,7 +29,7 @@
   function evidence(step) {
     if (step === 0) {
       return `<div class="end-lead end-center end-new">
-        <strong class="end-claim">“확인했습니다.”</strong>
+        <strong class="end-claim"><span data-chat="assistant">“확인했습니다.”</span></strong>
         <p>안내문에 적힌 요일과 부담금을 어디서 확인했나요?</p>
       </div>`;
     }
@@ -73,7 +73,7 @@
         ${item("기본계획", "168명")}
         <span class="end-sign" role="img" aria-label="서로 다름">≠</span>
         ${item("견적서", "170명")}
-      </div><div class="end-note">에이전트가 교사에게 묻습니다. “버스비를 몇 명으로 나눌까요?”</div>`;
+      </div><div class="end-note">에이전트가 교사에게 묻습니다. <span data-chat="assistant" data-chat-delay="500">“버스비를 몇 명으로 나눌까요?”</span></div>`;
     }
     if (step === 1) {
       return `${flow([item("초안의 부담금", "33,500원"), item("견적서를 보고", "버스비부터 다시 계산", "end-focus"), item("고친 부담금", "34,500원")])}

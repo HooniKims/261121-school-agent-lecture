@@ -28,13 +28,19 @@
 
   // 8. 모둠 활동 1: 점검표 만들기
   slides[8] = function (t) {
+    var question = '"잘 썼는가?"';
+    var reply = "네, 잘 썼습니다 ✓";
+    if (t.s === 0) {
+      question = '<span data-chat="user">' + question + '</span>';
+      reply = '<span data-chat="assistant" data-chat-delay="1750">' + reply + '</span>';
+    }
     return (
       '<div class="mid-row mid-s8">' +
       '<div class="mid-card mid-col ' + t.at(0) + '">' +
       '<div class="mid-cap">무엇을 볼지 정하지 않은 질문</div>' +
-      '<div class="mid-q mid-bad">"잘 썼는가?"</div>' +
-      '<div class="mid-bubble mid-ai"' + t.d(250) + ">네, 잘 썼습니다 ✓</div>" +
-      '<div class="mid-tip">무엇을 확인했을까?</div>' +
+      '<div class="mid-q mid-bad">' + question + '</div>' +
+      '<div class="mid-bubble mid-ai"' + t.d(t.s === 0 ? 1750 : 250) + ">" + reply + "</div>" +
+      '<div class="mid-tip"' + (t.s === 0 ? t.d(2920) : '') + '>무엇을 확인했을까?</div>' +
       "</div>" +
       '<div class="' + t.at(1) + '">' + arrow("", 0) + '<div class="mid-arrow-cap">질문 바꾸기</div></div>' +
       '<div class="mid-card mid-col mid-grow ' + t.at(1) + '">' +

@@ -79,14 +79,14 @@
   // ── 1. 무엇을 만드나 ──
   function goal(step) {
     if (step === 0) {
-      const stepCard = (n, icon, title, text) =>
-        `<div class="bd-step">${ico(icon)}<small>${n}</small><strong>${title}</strong><span>${text}</span></div>`;
+      const stepCard = (n, icon, title, text, message = false) =>
+        `<div class="bd-step">${ico(icon)}<small>${n}</small><strong>${title}</strong><span${message ? ' data-chat="user" data-chat-delay="700"' : ""}>${text}</span></div>`;
       return `<div class="bd bd-one bd-goal">
         <div class="bd-goal-title"><small>오늘 만들 것</small><strong>회의록 <em>에이전트</em></strong></div>
         <div class="bd-steps">
           ${stepCard("하나", "folder", "폴더를 만든다", "양식과 로고를 넣는다")}<span class="bd-arrow"></span>
           ${stepCard("둘", "note", "메모장에 규칙을 쓴다", "AGENTS.md로 저장한다")}<span class="bd-arrow"></span>
-          ${stepCard("셋", "codex", "Codex에 회의록을 맡긴다", "“회의록 만들어 줘”")}
+          ${stepCard("셋", "codex", "Codex에 회의록을 맡긴다", "“회의록 만들어 줘”", true)}
         </div>
       </div>`;
     }
@@ -112,7 +112,7 @@
       <span class="bd-pipe"><i></i></span>
       <div class="bd-agent"><small>회의록 에이전트 폴더</small>
         <div class="bd-agent-files"><span>${ico("md")}AGENTS.md</span><span>${ico("hwpx")}양식</span><span>${ico("img")}로고</span></div>
-        <em>“회의록 만들어 줘”</em></div>
+        <em><span data-chat="user" data-chat-delay="250">“회의록 만들어 줘”</span></em></div>
       <span class="bd-pipe bd-pipe-2"><i></i></span>
       <div class="bd-io bd-out"><div class="bd-page" aria-hidden="true"><img src="/build/logo.png" alt=""><b>회 의 록</b><i></i><i></i><i></i><i></i><i></i></div>
         <strong>${outName}</strong><span>양식 · 로고 · 한 쪽</span></div>

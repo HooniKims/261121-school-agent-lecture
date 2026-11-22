@@ -38,7 +38,7 @@
       }
       const action = ["조사 파일 넘기기", "자료를 읽고 구성안 작성", "기획안을 원자료와 비교"][i];
       return `<div class="fl-desk fl-desk-run" ${at(RELAY.flag[i] + 100)}>
-        <span class="fl-flag" ${at(RELAY.flag[i])}><b>나</b>“${t.role} 시작해 줘.”</span>${head}
+        <span class="fl-flag" ${at(RELAY.flag[i])}><b>나</b><span data-chat="user" data-chat-delay="${RELAY.flag[i] + 100}" data-chat-speed="1.35">“${t.role} 시작해 줘.”</span></span>${head}
         <span class="fl-mini">${action}</span>
         <div class="fl-io">${t.take ? doc(t.take, "fl-doc-in", RELAY.fly[i - 1] + RELAY.travel) : '<span class="fl-io-empty">조사부터 시작</span>'}
           <span class="fl-io-arrow" aria-hidden="true"></span>${doc(t.give, "fl-doc-out", RELAY.give[i])}</div></div>`;
@@ -74,7 +74,7 @@
           + line("M 92 152 C 260 252 680 272 818 226", 1110, "fl-line-x")
           + line("M 92 136 H 452", 150, "fl-line-hot"))}
         <div class="fl-me">${bot("fl-bot-me")}<strong>나</strong></div>
-        <span class="fl-say" ${at(150)}>“영상을 준비해 줘.”</span>
+        <span class="fl-say" ${at(150)}><span data-chat="user" data-chat-delay="150">“영상을 준비해 줘.”</span></span>
         <div class="fl-boss" ${at(700)}><i class="fl-ring" ${at(700)} aria-hidden="true"></i>${window.foundationCharacter("chief")}<strong>총괄</strong></div>
         <div class="fl-idles">${idle}</div>
         <span class="fl-nope" ${at(1350)}>나는 총괄에게만 요청</span>
@@ -87,7 +87,7 @@
       return `<div class="fl fl-delegate fl-s1">${top("담당별로 일 나누기")}
         ${svg(XS.map((x, i) => line(`M 500 74 C 500 130 ${x * 10} 110 ${x * 10} 166`, order[i])).join(""))}
         ${SUBS.map(([r, task], i) => `<div class="fl-sub" style="left:${XS[i]}%"><em class="fl-num" ${at(order[i])}>${i + 1}</em>${window.foundationCharacter(TEAM[i].character, order[i] + travel, 1280)}<strong>${r} 담당</strong></div>
-          <span class="fl-task" ${at(order[i], `--x:${XS[i]}%;--travel:${travel}ms`)}>${task}</span>`).join("")}
+          <span class="fl-task" ${at(order[i], `--x:${XS[i]}%;--travel:${travel}ms`)}><span data-chat="assistant" data-chat-delay="${order[i]}">${task}</span></span>`).join("")}
         <span class="fl-back" ${at(3500, `--x:${XS[0]}%`)}>조사 결과를 기획 담당에게</span>
       </div>`;
     }
@@ -182,7 +182,7 @@
     if (step === 1) {
       const trig = [["예약 시간", "매일 아침 8시"], ["새 자료", "파일 도착"], ["사람의 요청", "지금 확인해 줘."]];
       return `<div class="fl fl-env fl-s1">
-        <ul class="fl-triggers">${trig.map(([k, v], i) => `<li class="${i === 0 ? "fl-fire" : ""}" ${at(i === 0 ? 250 : 0)}><small>${k}</small>${v}</li>`).join("")}</ul>
+        <ul class="fl-triggers">${trig.map(([k, v], i) => `<li class="${i === 0 ? "fl-fire" : ""}" ${at(i === 0 ? 250 : 0)}><small>${k}</small>${i === 2 ? `<span data-chat="user">${v}</span>` : v}</li>`).join("")}</ul>
         ${svg(line("M 268 44 C 360 44 350 104 436 104", 450, "fl-line-hot") + line("M 744 104 H 790", 1450, "fl-line-hot"))}
         <div class="fl-cloud"><div class="fl-server" ${at(800)}><i class="fl-lamp" ${at(800)} aria-hidden="true"></i><strong>클라우드 컴퓨터</strong><span>필요할 때 실행 · 사용량에 따라 과금</span></div></div>
         ${doc("새 자료 확인.md", "fl-cloud-out", 1500)}
@@ -247,7 +247,7 @@
           <i class="fl-cursor" aria-hidden="true"></i>
         </div>
         <div class="fl-follow">
-          <div class="fl-ask fl-ask-sm" ${at(200)}><small>다음 회의가 끝나면</small>“이번 녹음도 회의록으로 써 줘”</div>
+          <div class="fl-ask fl-ask-sm" ${at(200)}><small>다음 회의가 끝나면</small><span data-chat="user" data-chat-delay="200">“이번 녹음도 회의록으로 써 줘”</span></div>
           <ol class="fl-follow-steps"><li ${at(T1.menu)}><span>사이드바에서 <b>스킬</b>을 누른다</span></li>
             <li ${at(T1.find)}><span>목록에서 <b>meeting-minutes</b>를 찾는다</span></li>
             <li ${at(T1.read)}><span><b>이름과 설명</b>을 읽는다</span></li></ol>

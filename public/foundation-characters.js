@@ -76,4 +76,12 @@
       }, start + Number(actor.dataset.duration)));
     });
   };
+
+  window.finishCharacterCues = root => {
+    stopScene();
+    for (const actor of root.querySelectorAll('.character-sprite[data-start]')) {
+      actor.querySelector('img').src = actor.dataset.settled || '/art/character-' + actor.dataset.character + '.webp';
+      actor.classList.remove('is-working');
+    }
+  };
 })();

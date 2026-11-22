@@ -40,6 +40,9 @@
 .fm-message b {font-size:1.4cqw;white-space:nowrap}
 .fm-message-teacher {justify-self:end;background:#15584d;color:#fff8e5}
 .fm-message-ai {background:#e5ead9;color:#244d42}
+.fa-slide-2.fa-step-1 .fm-desk, .fa-slide-2.fa-step-1 .fm-message {animation:none}
+.fm-message:has(> .ct-wait),
+.fm-desk-flow:has(.fm-message-ai .ct-wait, .fm-message-ai .ct-typing) .fm-desk-next {filter:opacity(0)}
 .fm-desk-peek {display:flex;align-items:center;gap:.65cqw;width:fit-content;padding:1.1cqh .85cqw;background:#dedfd3;color:#27483e}
 .fm-desk-peek>span {display:grid;place-items:center;width:4.65cqw;aspect-ratio:1.2;background:#fffaf0;border:.1cqw solid #b9b39c;font-size:1.05cqw}
 .fm-desk-peek>span:last-child {border-color:#bc6147;color:#a2452f}

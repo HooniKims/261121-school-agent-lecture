@@ -7,7 +7,7 @@
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | [본 강의 28장](https://schoolagent.alluser.kr/) · [멀티에이전트 심화 4장](https://schoolagent.alluser.kr/advanced/). 방향키로 진행하고 O로 현재 과정의 장 목록, N으로 강사 노트를 연다. |
-| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `148bec38-4db4-41e2-89d0-a700b44432b7`. |
+| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `14c2894a-d24f-44c4-9e56-9e0af988a868`. |
 | 강의 흐름 | 처음 25분(1~6장)은 활동지를 예로 에이전트가 일하는 방식을 다룬다. 7장에서 다음 작업에 지침을 다시 쓰는 이유를 정리하고 8~10장에서 작업 공간, 권한, 스킬을 살펴본다. 11~16장은 회의록 에이전트 만들기, 17장은 휴식, 18~28장은 학교 적용이다. 멀티에이전트는 발표자가 선택한다. [직접 만들기](https://schoolagent.alluser.kr/#11) · [학교 적용](https://schoolagent.alluser.kr/#18) |
 | 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 11~14장은 윈도우 탐색기·메모장 모션, 15장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 16장은 그 실행에서 저장된 회의록이다. 15장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
 | 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [본편 PDF · 28장](https://schoolagent.alluser.kr/school-agents-final.pdf) · [심화 PDF · 4장](https://schoolagent.alluser.kr/advanced/multi-agent.pdf) |
@@ -22,6 +22,7 @@
 
 | 바꾸려는 것 | 파일 |
 | --- | --- |
+| 채팅 입력과 응답 | 실제 대사를 담은 요소에 `data-chat="user"` 또는 `data-chat="assistant"`를 붙인다. `public/chat-typing.js`와 `public/chat-typing.css`가 한글 입력과 응답을 차례로 보여 준다. 앞 화면에서 이어지는 대사는 완성된 문장으로 둔다. [활동지 대화](https://schoolagent.alluser.kr/#2) · [모둠 점검표 대화](https://schoolagent.alluser.kr/#21) |
 | 강의 전체 순서, 휴식, 후반 학교 사례 배치 | `public/course.js`, `public/lesson.js` |
 | 개념 장의 제목·단계별 자막·발문·강사 노트 | 기존 장은 `public/foundations.js`, 본편 7장과 심화 첫 장은 `public/concept-lessons.js` |
 | 전반부 타이포그래피·모션·삽화 | 1~6장과 공통 화면은 `public/foundation-art.*`, 본편 8~10장과 심화 2~4장은 `public/foundation-late.*`, 1장은 로봇이 돋보기로 왼손의 종이를 살피는 동안 오른팔도 서류함 위에서 종이를 함께 움직이는 10초 표지 영상(`public/art/foundation-cover-loop.mp4`, 재현 코드 `authoring/cover/build.py`)을 세 단계에 걸쳐 이어 재생하고, 2장은 페더 처리한 교사 책상 그림을 움직인다. 장면별 페더 삽화는 `public/foundation-plates.*`와 `public/art/foundation-*.webp`에 있다. `node authoring/scripts/agent-motion-qa.cjs <URL>`로 96단계의 배경 모션과 전반부 다시 보기를 확인한다. |

@@ -38,6 +38,7 @@ if(advancedMode){
 }
 let current=1,step=0;
 function paint(n,s,write=true){
+ window.chatTyping?.reset();
  const previous=lessons[current-1];
  current=Math.max(1,Math.min(lessons.length,n));step=Math.max(0,Math.min(2,s));
  const l=lessons[current-1];
@@ -78,6 +79,7 @@ function paint(n,s,write=true){
  }
  get('headline').className='motion-title';
  get('stage').classList.toggle('build-page',!!l.build);window.buildMotion(get('drawing'));window.playCharacterCues(get('drawing'));
+ window.chatTyping?.play(get('frame'));
  const number=l.displayNumber,hash=number+(step?'.'+(step+1):'');
  const chapterLabel=l.concept?l.section+' · '+lessonTimeLabel(l):l.section;
  get('chapter').textContent=advancedMode
@@ -96,11 +98,14 @@ function route(){
 }
 function move(delta){
  if(delta>0){
-   const scene=get('drawing').querySelector('.fl-skill.fl-s0, .fl-skill.fl-s1');
+   const completedChat=window.chatTyping?.finish();
+   if(completedChat)window.finishCharacterCues(get('drawing'));
+   const scene=completedChat ? get('frame') : get('drawing').querySelector('.fl-skill.fl-s0, .fl-skill.fl-s1');
    const pending=scene?.getAnimations({subtree:true}).filter(animation=>
-     animation.playState==='running' && Number.isFinite(animation.effect.getComputedTiming().endTime));
-   if(pending?.length){
-     pending.forEach(animation=>animation.finish());
+     (animation.playState==='running' || (completedChat && animation.playState==='paused')) &&
+     Number.isFinite(animation.effect.getComputedTiming().endTime));
+   if(completedChat || pending?.length){
+     pending?.forEach(animation=>animation.finish());
      return;
    }
  }

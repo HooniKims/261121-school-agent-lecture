@@ -92,6 +92,7 @@
   white-space: nowrap;
 }
 .mid-syntax { display: block; white-space: normal; color: var(--mid-blue); background: var(--mid-blue-soft); border-color: transparent; }
+.mid-bubble:has(> .ct-wait), .mid-col:has(.mid-bubble .ct-wait, .mid-bubble .ct-typing) .mid-tip {filter:opacity(0)}
 .mid-bubble {
   align-self: flex-start;
   padding: 0.55cqw 1cqw;

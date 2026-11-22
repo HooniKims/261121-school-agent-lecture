@@ -109,10 +109,36 @@ async function verifyConceptImage(page, type, step, reduced) {
   assert.ok(stats.frameCount > 1 && stats.changed > 10, 'No visible action in ' + path + ' ' + JSON.stringify(stats));
 }
 
+async function verifyChat(page) {
+  await page.goto(site + '/#2');
+  const teacher = page.locator('.fm-message-teacher [data-chat="user"]');
+  const reply = page.locator('.fm-message-ai [data-chat="assistant"]');
+  await page.locator('#again').click();
+  await teacher.locator('ct-cur[data-c]').first().waitFor({state:'attached'});
+  assert.ok(await reply.evaluate(el => el.classList.contains('ct-wait')), 'Reply appeared while the teacher was typing');
+  await reply.locator('ct-on').filter({hasText:'글'}).first().waitFor();
+  assert.ok(await teacher.evaluate(el => el.classList.contains('ct-done')), 'Reply started before the request was complete');
+  await page.waitForFunction(() => !window.chatTyping.playing);
+  assert.equal(await teacher.innerText(), '활동지 문구를 써 줘.');
+  assert.equal(await reply.innerText(), '글을 읽고 물음에 답하세요.');
+  await page.locator('#again').click();
+  await page.locator('#next').click();
+  assert.equal(await page.locator('#count').innerText(), '2/28 · 1/3');
+  assert.equal(await page.locator('#frame ct-node').count(), 0);
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#count').innerText(), '2/28 · 2/3');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(() => !window.chatTyping.playing);
+  await page.locator('#again').click();
+  assert.equal(await page.locator('#frame ct-node').count(), 0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+}
+
 async function verify() {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+    await verifyChat(page);
     await page.goto(site + '/#1');
     const cover = await page.locator('.foundation-cover-window video').elementHandle();
     await page.waitForFunction(video => video.currentTime > 0.3, cover);
@@ -163,12 +189,18 @@ async function verify() {
             );
             assert.ok(backgroundMoves, 'No looping background at ' + n + '.' + (step + 1));
           }
-          if (lessons[n - 1].originalNumber === 12 && step < 2) {
+          if (n < lessons.length || step < 2) {
             const before = await page.locator('#count').innerText();
-            await page.locator('#next').click();
-            assert.equal(await page.locator('#count').innerText(), before, 'First click should reveal the completed skill scene');
+            await page.keyboard.press('ArrowRight');
+            const held = await page.locator('#count').innerText() === before;
+            const skillScene = lessons[n - 1].originalNumber === 12 && step < 2;
+            if (skillScene) assert.ok(held, 'First click should reveal the completed skill scene');
+            if (held) {
+              assert.ok(skillScene || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              await page.keyboard.press('ArrowRight');
+              assert.notEqual(await page.locator('#count').innerText(), before);
+            }
           }
-          if (n < lessons.length || step < 2) await page.keyboard.press('ArrowRight');
         }
         if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
       }
