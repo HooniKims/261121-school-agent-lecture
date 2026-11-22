@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, map_coordinates
 
+from cover_props import Patch, ReadingProps, submit_layer
+
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "public" / "art"
 SIZE = (1152, 768)
@@ -15,9 +17,9 @@ FPS, SECONDS = 24, 10
 FRAME_COUNT = FPS * SECONDS
 RESET_FRAME = int(9.5 * FPS)
 SCALE = SIZE[0] / 768
-# These coordinates are on the 768×512 drawing. The cuts through the shoulder
-# and wrist are inside the parts that stay fixed. The claw and paper stay put.
-CROP = (502, 209, 640, 318)
+# These coordinates are on the 768×512 drawing. The shoulder cut ends inside
+# the stationary socket. The claw and its sheet continue the moving wrist.
+CROP = (502, 209, 745, 340)
 OUTLINE = [
     (510, 286), (521, 279.5), (533, 273), (545, 265.5),
     (551.5, 262), (555, 258.5), (558, 257.4), (561.4, 258.2),
@@ -45,7 +47,11 @@ def pulse(t, start, peak, hold, end):
 
 
 def lift(t):
-    return 4.4 * pulse(t, .5, 1.75, 2.25, 3.8) + 7.4 * pulse(t, 4.05, 5.75, 6.45, 9.15)
+    return 7.4 * pulse(t, 4.05, 5.75, 6.45, 9.15)
+
+
+def inspect(t):
+    return pulse(t, .5, 1.75, 2.25, 3.8)
 
 
 class Cover:
@@ -53,7 +59,10 @@ class Cover:
         self.source = Image.open(ART / "foundation-cover.webp").convert("RGB").resize(
             SIZE, Image.Resampling.LANCZOS
         )
+        self.props = ReadingProps(self.source, SCALE)
         self.box = tuple(round(v * SCALE) for v in CROP)
+        self.encode_box = (self.props.reader.patch.box[0], self.props.lens.patch.box[1],
+                           self.box[2], self.props.reader.patch.box[3])
         original = self.source.crop(self.box)
         self.rgb = np.asarray(original).astype(np.float32)
         yy, xx = np.indices(self.rgb.shape[:2], dtype=np.float32)
@@ -63,8 +72,8 @@ class Cover:
 
         # Two straight links share the elbow. The short, smoothly eased
         # transitions keep the bolt moving as a unit and the sockets pinned.
-        self.weight = np.interp(x, [515, 522, 550, 556, 567, 575, 610, 616],
-                                [0, .14, .91, 1, 1, .86, .12, 0]).astype(np.float32)
+        self.weight = np.interp(x, [515, 522, 550, 556, 567, 575, 614, 623],
+                                [0, .14, .91, 1, 1, .92, .61, .59]).astype(np.float32)
         self.alpha = self.arm_alpha(original.size)
 
         bx, by = zip(*UNDERSIDE)
@@ -80,10 +89,18 @@ class Cover:
         restored = np.stack([map_coordinates(self.rgb[:, :, c], [sy, sx], order=1, mode="nearest")
                              for c in range(3)], axis=2)
         under_arm = (self.alpha > 0) & (y > bottom - 12)
+        claw_alpha, claw_edge, claw_plate = submit_layer(Patch(self.source, CROP, SCALE))
+        wrist_seam = (x > 619.5) & (x < 623) & (y > 261) & (y < 266)
+        claw_restore = (claw_edge > 0) & ((self.alpha < .5) | wrist_seam) & (x > 620)
+        restored = np.where(claw_restore[:, :, None], claw_plate, restored)
+        under_arm |= claw_restore
+        self.alpha = np.maximum(self.alpha, claw_alpha)
+        self.cleanup = np.where(claw_restore, claw_edge, self.alpha)
         self.background = np.where(under_arm[:, :, None], restored, self.rgb)
         # Recover premultiplied arm color against the local clean plate.
         a = self.alpha[:, :, None]
-        self.arm = self.rgb - self.background * (1 - a)
+        arm = self.rgb - self.background * (1 - a)
+        self.arm = np.where((x > 620)[:, :, None], np.clip(arm, 0, 255 * a), arm)
 
     def arm_alpha(self, size):
         ss = 4
@@ -96,17 +113,33 @@ class Cover:
     def frame(self, t):
         up = lift(t)
         if up == 0:
-            return self.source
+            strength = inspect(t)
+            return self.props.draw(self.source.copy(), strength) if strength else self.source
         coordinates = [self.yy + up * SCALE * self.weight, self.xx]
         new_a = map_coordinates(self.alpha, coordinates, order=1)
         new_arm = np.stack([map_coordinates(self.arm[:, :, c], coordinates, order=1)
                             for c in range(3)], axis=2)
-        active = (self.weight > 0) & ((self.alpha > 0) | (new_a > 0))
+        active = (self.weight > 0) & ((self.cleanup > 0) | (new_a > 0))
         rgb = self.rgb.copy()
         # Composite the rig only in the swept silhouette. At rest the
         # exact source pixels show through, including its original edges.
         moved = new_arm + self.background * (1 - new_a[:, :, None])
         rgb[active] = moved[active]
+        # A dark chair-edge sample can extend into the wall at the upper
+        # corner. Replace only those exposed brown pixels with nearby wall
+        # grain; leave the teal arm and the chair below untouched.
+        gx, gy = self.xx + self.box[0], self.yy + self.box[1]
+        corner = (gx >= 856) & (gx <= 876) & (gy >= 356) & (gy <= 368)
+        dark = (rgb[:, :, 0] < 170) & (rgb[:, :, 1] < 120) & (rgb[:, :, 0] > rgb[:, :, 1] + 25)
+        exposed = corner & dark & active
+        wall = np.stack([map_coordinates(self.rgb[:, :, c], [self.yy - 12, self.xx],
+                                         order=1, mode="nearest") for c in range(3)], axis=2)
+        rgb[exposed] = wall[exposed]
+        # A two-pixel socket fringe sits just outside both hand mattes.
+        fringe = (gx == 931) & (gy >= 394) & (gy <= 395)
+        uncovered = fringe & (new_a < .05) & (up > 2.5)
+        rgb[uncovered] = self.rgb[self.yy[uncovered].astype(int) + 9,
+                                  self.xx[uncovered].astype(int)]
         result = self.source.copy()
         result.paste(Image.fromarray(np.uint8(np.rint(np.clip(rgb, 0, 255)))), self.box[:2])
         return result
@@ -140,7 +173,7 @@ def encode(cover, work, video):
     width, height = SIZE
     count = width * height
     # Even crop limits keep the RGB change aligned with the 4:2:0 grid.
-    left, top, right, bottom = (v // 2 * 2 + 2 * (i >= 2) for i, v in enumerate(cover.box))
+    left, top, right, bottom = (v // 2 * 2 + 2 * (i >= 2) for i, v in enumerate(cover.encode_box))
     crop = (left, top, right, bottom)
     original = np.asarray(cover.source.crop(crop), dtype=np.float32)
     a = np.zeros((height, width), dtype=bool)
@@ -150,7 +183,7 @@ def encode(cover, work, video):
             if i in (0, RESET_FRAME):
                 encoder.stdin.write(opening)
                 continue
-            if lift(i / FPS) == 0:
+            if lift(i / FPS) == 0 and inspect(i / FPS) == 0:
                 encoder.stdin.write(reference)
                 continue
             frame = cover.frame(i / FPS)
@@ -194,9 +227,9 @@ def verify(video, swept):
     if not np.array_equal(first, last):
         raise RuntimeError("the decoded loop endpoints differ")
     distance = distance_transform_edt(~swept)
-    # Compression can change samples immediately adjacent to the arm.
+    # Compression can change samples immediately adjacent to the cutouts.
     if maximum[distance > 18].any() or maximum[distance > 3].max() > 6:
-        raise RuntimeError("decoded changes extend past the arm and its encoding edge")
+        raise RuntimeError("decoded changes extend past the cutouts and their encoding edges")
     if maximum[swept].max() < 60:
         raise RuntimeError("arm motion was lost")
     print(f"{FRAME_COUNT} frames; endpoints identical; "

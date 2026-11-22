@@ -2,6 +2,55 @@ const { chromium } = require('/opt/homebrew/lib/node_modules/playwright');
 const assert = require('node:assert/strict');
 const site = process.argv[2] || 'http://127.0.0.1:8897';
 
+async function verifyCoverProps(cover) {
+  // The local static server lacks byte-range requests. Seek in the downloaded film.
+  const regions = [
+    {name:'magnifier rim', box:[383,229,14,46], moves:true},
+    {name:'reading sheet top edge', box:[365,277,58,17], moves:true},
+    {name:'delivered sheet right edge', box:[769,302,35,47], moves:true},
+    {name:'elbow', box:[606,285,35,37], moves:true},
+    {name:'left eye', box:[455,215,14,24], moves:false},
+    {name:'right eye', box:[508,228,16,25], moves:false},
+    {name:'lamp', box:[654,147,96,78], moves:false},
+    {name:'bookcase', box:[746,25,103,112], moves:false},
+    {name:'tray', box:[650,393,184,63], moves:false},
+  ];
+  const changes = await cover.evaluate(async (coverVideo, regions) => {
+    const film = URL.createObjectURL(await (await fetch(coverVideo.currentSrc)).blob());
+    const video = document.createElement('video');
+    const ready = new Promise(resolve => video.addEventListener('loadeddata', resolve, {once:true}));
+    video.src = film;
+    await ready;
+    const canvas = new OffscreenCanvas(850,567);
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    const maxChanged = regions.map(() => 0);
+    let original;
+    for (const fraction of [.01, .15, .25, .45, .60, .75]) {
+      const sought = new Promise(resolve => video.addEventListener('seeked', resolve, {once:true}));
+      video.currentTime = video.duration * fraction;
+      await sought;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const crops = regions.map(region => ctx.getImageData(...region.box).data);
+      if (!original) { original = crops; continue; }
+      crops.forEach((crop, r) => {
+        let changed = 0;
+        for (let p = 0; p < crop.length; p += 4) {
+          const before = original[r];
+          if (Math.abs(crop[p] - before[p]) > 12 || Math.abs(crop[p+1] - before[p+1]) > 12 ||
+              Math.abs(crop[p+2] - before[p+2]) > 12) changed++;
+        }
+        maxChanged[r] = Math.max(maxChanged[r], changed);
+      });
+    }
+    URL.revokeObjectURL(film);
+    return maxChanged;
+  }, regions);
+  regions.forEach(({name, moves}, i) => {
+    if (moves) assert.ok(changes[i] > 20, 'Cover lost its ' + name + ' motion');
+    else assert.equal(changes[i], 0, 'Cover drags the ' + name);
+  });
+}
+
 async function verifyConceptImage(page, type, step, reduced) {
   const path = '/art/concepts/' + type + '-' + (step + 1) + (reduced ? '.webp' : '.gif');
   const result = await page.locator('#stage').evaluate(async (stage, expected) => {
@@ -69,6 +118,7 @@ async function verify() {
       !video.paused && video.currentTime >= t, start), 'Cover restarts between steps');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(video => video.paused, cover);
+    await verifyCoverProps(cover);
     await page.keyboard.press('ArrowRight');
     assert.equal(await cover.evaluate(video => video.isConnected), false);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
