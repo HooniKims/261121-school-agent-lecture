@@ -166,6 +166,12 @@ async function verify() {
     assert.ok(await page.locator('a[href^="/advanced/"]').count() > 0);
     assert.match(await page.locator('#slide-4').textContent(), /활동지/);
     assert.doesNotMatch(await page.locator('#slide-4').textContent(), oldExample);
+    for (const [name, example] of [['AGENTS.md', /요청을 받으면 `meeting-minutes` 스킬을 사용한다/], ['SKILL.md', /name: meeting-minutes/]]) {
+      const link = page.locator('#slide-10 a[download="' + name + '"]');
+      const response = await page.request.get(new URL(await link.getAttribute('href'), site).href);
+      assert.ok(response.ok(), name + ' example download failed');
+      assert.match(await response.text(), example);
+    }
     for (const version of ['before','after']) {
       const path = '/examples/activity-' + version + '.pdf';
       assert.equal(await page.locator('#slide-4 a[href="' + path + '"]').count(),1);
