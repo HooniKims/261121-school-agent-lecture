@@ -196,7 +196,15 @@ async function verify() {
             const skillScene = lessons[n - 1].originalNumber === 12 && step < 2;
             if (skillScene) assert.ok(held, 'First click should reveal the completed skill scene');
             if (held) {
-              assert.ok(skillScene || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              const conceptReveal = concept === 'single' && step < 2;
+              assert.ok(skillScene || conceptReveal || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              if (conceptReveal) {
+                assert.equal(await page.locator('.concept-reveal.reveal-complete').count(), 1);
+                const detail = page.locator(step === 0 ? '.concept-kit img' : '.concept-comparison dd b');
+                assert.equal(await detail.count(), step === 0 ? 5 : 2);
+                assert.ok(await detail.evaluateAll(nodes => nodes.every(node =>
+                  getComputedStyle(node).opacity === '1' && !node.getAnimations().length)));
+              }
               await page.keyboard.press('ArrowRight');
               assert.notEqual(await page.locator('#count').innerText(), before);
             }

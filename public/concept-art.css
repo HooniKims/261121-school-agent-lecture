@@ -63,3 +63,46 @@
 @media (prefers-reduced-motion: reduce) {
   .concept-scene {animation:none}
 }
+
+/* Leave the original character on the right while the presenter reveals the diagram. */
+.concept-with-detail {width:46cqw;gap:1.8cqh}
+.concept-with-detail strong {font-size:3.45cqw}
+.concept-kit {
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.65cqw;
+  width:100%;margin:0;padding:0;list-style:none;
+}
+.concept-kit li {
+  display:grid;justify-items:center;align-content:center;gap:.65cqh;
+  padding:.9cqh 0;min-height:15cqh;border:1px solid #c7bda5;border-radius:.65cqw;
+  background:#fcf7ea;
+}
+.concept-kit img {width:5.5cqw;height:5.5cqw;object-fit:contain;mix-blend-mode:multiply}
+.concept-kit b {color:#244c43;font-size:1.55cqw;letter-spacing:-.055em;white-space:nowrap}
+.concept-comparison {
+  display:grid;grid-template-columns:max-content 1fr;align-items:stretch;
+  gap:.9cqh .8cqw;width:100%;margin:0;font-size:1.55cqw;line-height:1.3;
+}
+.concept-comparison dt,.concept-comparison dd {display:flex;align-items:center}
+.concept-comparison dt {font-weight:750;color:#40564d}
+.concept-comparison dd {
+  gap:.75cqw;margin:0;padding:1.3cqh .95cqw;
+  background:#fcf7ea;border:1px solid #c7bda5;border-radius:.4cqw;
+}
+.concept-comparison b {color:#0e5147}
+.concept-comparison b::before {content:'→';margin-right:.75cqw;color:#8a6730}
+@keyframes concept-card-in {
+  from {opacity:0;transform:translateY(1.1cqh) scale(.94)}
+  to {opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .concept-kit li > * {animation:concept-card-in .8s calc(1s + var(--order) * 1.85s) both}
+  .concept-kit li b {animation-delay:calc(1.25s + var(--order) * 1.85s)}
+  .concept-comparison dd > * {animation:concept-card-in .72s 1s both}
+  .concept-comparison dd:first-of-type b {animation-delay:2.5s}
+  .concept-comparison dd:last-of-type span {animation-delay:4.25s}
+  .concept-comparison dd:last-of-type b {animation-delay:6s}
+}
+.concept-kit small {color:#5c5949;font-size:1.2cqw;white-space:nowrap}
+.concept-reveal.reveal-complete,
+.concept-reveal.reveal-complete .concept-kit li > *,
+.concept-reveal.reveal-complete .concept-comparison dd > * {animation:none}

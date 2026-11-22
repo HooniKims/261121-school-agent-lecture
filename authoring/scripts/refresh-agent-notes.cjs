@@ -28,7 +28,7 @@ function appendCourse(lessons, title, url, prefix) {
       l.lead, '', l.note, '', '### 발문과 활동', '', l.activity, '', '### 참고할 자료', '',
       ...l.items.map(item => '- ' + item), '');
     if (l.source?.length) {
-      out.push('[참고 영상 해당 구간](https://www.youtube.com/watch?v=fW7axMVPnQQ&t=' + l.source[0] + 's)', '');
+      out.push('[참고 영상 해당 구간](https://www.youtube.com/watch?v=' + (l.sourceVideo || 'fW7axMVPnQQ') + '&t=' + l.source[0] + 's)', '');
     }
   }
 }

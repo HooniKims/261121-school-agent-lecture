@@ -100,12 +100,13 @@ function move(delta){
  if(delta>0){
    const completedChat=window.chatTyping?.finish();
    if(completedChat)window.finishCharacterCues(get('drawing'));
-   const scene=completedChat ? get('frame') : get('drawing').querySelector('.fl-skill.fl-s0, .fl-skill.fl-s1');
+   const scene=completedChat ? get('frame') : get('drawing').querySelector('.fl-skill.fl-s0, .fl-skill.fl-s1, .concept-reveal, .bd-feedback');
    const pending=scene?.getAnimations({subtree:true}).filter(animation=>
      (animation.playState==='running' || (completedChat && animation.playState==='paused')) &&
      Number.isFinite(animation.effect.getComputedTiming().endTime));
    if(completedChat || pending?.length){
      pending?.forEach(animation=>animation.finish());
+     get('drawing').querySelector('.concept-reveal, .bd-feedback')?.classList.add('reveal-complete');
      return;
    }
  }
@@ -121,7 +122,7 @@ function openPanel(kind){
    const range=lessons[current-1].source;
    if(Array.isArray(range)&&Number.isFinite(range[0])){
      const a=document.createElement('a');
-     a.href='https://www.youtube.com/watch?v=fW7axMVPnQQ&t='+Math.floor(range[0])+'s';
+     a.href='https://www.youtube.com/watch?v='+(lessons[current-1].sourceVideo || 'fW7axMVPnQQ')+'&t='+Math.floor(range[0])+'s';
      a.target='_blank';a.rel='noopener';a.textContent='참고 영상 · 해당 구간 열기 ↗';body.append(a);
    }
  }

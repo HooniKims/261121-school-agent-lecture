@@ -1,13 +1,13 @@
 # 학교 에이전트 강의 인수인계
 
-2026-11-22 기준. 이 폴더를 Codex 또는 Claude Code에서 열고 [사용자 요구사항](AGENTS.md)을 먼저 읽으면 된다. 에듀테크 실증교사단 폴더에서 분리한 독립 작업본이다.
+2026-11-23 기준. 이 폴더를 Codex 또는 Claude Code에서 열고 [사용자 요구사항](AGENTS.md)을 먼저 읽으면 된다. 에듀테크 실증교사단 폴더에서 분리한 독립 작업본이다.
 
 ## 지금 이어받는 결과물
 
 | 구분 | 현재 상태 |
 | --- | --- |
 | 공개 강의 | [본 강의 28장](https://schoolagent.alluser.kr/) · [멀티에이전트 심화 4장](https://schoolagent.alluser.kr/advanced/). 방향키로 진행하고 O로 현재 과정의 장 목록, N으로 강사 노트를 연다. |
-| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `0c36c3f3-17ee-4481-9f50-ee4dc6eec67a`. |
+| 공개본 | 본편은 84단계, 심화는 12단계다. 각 과정의 마지막 화면을 한 장씩 담은 PDF를 따로 배포한다. Worker `school-agent-lab` 버전 `df5300c0-ed84-487b-b8fa-a90932e452c4`. |
 | 강의 흐름 | 처음 25분(1~6장)은 활동지를 예로 에이전트가 일하는 방식을 다룬다. 7장에서 다음 작업에 지침을 다시 쓰는 이유를 정리하고 8~10장에서 작업 공간, 권한, 스킬을 살펴본다. 11~16장은 회의록 에이전트 만들기, 17장은 휴식, 18~28장은 학교 적용이다. 멀티에이전트는 발표자가 선택한다. [직접 만들기](https://schoolagent.alluser.kr/#11) · [학교 적용](https://schoolagent.alluser.kr/#18) |
 | 회의록 에이전트 시연 | Codex(ChatGPT 데스크톱 앱 Work)로 회의 녹음을 한글(HWPX) 회의록으로 만드는 실제 에이전트. [에이전트 폴더 원본](demo/회의록%20에이전트)에 AGENTS.md, 교육청 공개 협의록 사례에 맞춘 [회의록 양식](demo/회의록%20에이전트/양식), 가상 학교 로고, 가상 회의 녹음(3분)이 있다. 11~14장은 윈도우 탐색기·메모장 모션, 15장은 Recordly로 녹화한 실행 영상(빨간 강조 상자·클릭 효과 포함), 16장은 그 실행에서 저장된 회의록이다. 15장 영상이 재생 오류를 내거나 자동 재생이 막히거나 1.5초 안에 시작하지 않으면 같은 장면의 GIF로 바뀐다. [녹화 기록과 재촬영 방법](Recordly%20촬영안.md) · [양식 조사](_tasks/03-학교회의록-조사.md) |
 | 교사용·참여자용 자료 | [강사용 진행안](강사용_진행안.md), [상세 강의안](https://schoolagent.alluser.kr/handout.html), [모둠 활동지](https://schoolagent.alluser.kr/workbook.html), [공동 작업방](https://schoolagent.alluser.kr/room.html), [본편 PDF · 28장](https://schoolagent.alluser.kr/school-agents-final.pdf) · [심화 PDF · 4장](https://schoolagent.alluser.kr/advanced/multi-agent.pdf) |
@@ -17,6 +17,8 @@
 4장 두 번째 화면은 안내를 약 4초 보여 준 뒤 지우개가 약 4초 동안 “아래 빈칸에 답을 쓰세요.”라는 안내 한 줄을 지우는 장면이다. 문항과 학생이 답을 쓸 두 줄은 함께 위로 올라온다. 도중에 ‘다음’을 누르면 완성된 활동지가 바로 보인다. [공개 장면](https://schoolagent.alluser.kr/#4.2) · [지우개 원화](public/art/worksheet-eraser.webp)
 
 본편 10장은 회의록 쓰는 순서를 스킬로 옮기는 예다. [나눠 쓴 지침](public/examples/meeting-minutes/AGENTS.md)에 학교 기준과 어떤 요청에 meeting-minutes를 쓸지 적고, 받아쓰기부터 초안 확인까지의 순서는 스킬에 둔다. [스킬 확인 화면](https://schoolagent.alluser.kr/#10.2)은 ChatGPT 데스크톱 앱에서 이름과 설명을 찾는 과정을 보여 준다. 두 장면 모두 설명 도중 ‘다음’을 누르면 현재 장면의 완성된 모습이 보이고, 한 번 더 누르면 다음으로 넘어간다. 실습 폴더의 [회의록 스킬](demo/회의록%20에이전트/.agents/skills/meeting-minutes/SKILL.md)과 [배포용 예제](public/examples/meeting-minutes/SKILL.md)는 같은 내용으로 유지한다. 15장의 녹화는 지침 파일을 사용한 원래 시연이다.
+
+본편 7장에서는 활동지에 필요한 모델·참고 자료·맡은 일·지킬 기준·도구가 그림으로 하나씩 나타난다. 둘째 화면에서는 방법을 물었을 때와 파일 수정을 맡겼을 때 누가 일하는지 비교한다. 16장 마지막에는 이번 회의록에서 고칠 이름과 다음에도 지킬 기준을 구분한다. [참고 영상 장면과 시각](reference/에이전트%20설명%20모션.md) · [삽화와 모션 원고](public/concept-lessons.js)
 
 ## 어디를 수정할까
 

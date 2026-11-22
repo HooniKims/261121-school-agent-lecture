@@ -251,8 +251,14 @@
 .bd-again .bd-page { box-shadow: .5cqw -.5cqw 0 -1px #fff, .5cqw -.5cqw 0 0 #b8c4d9, 1cqw -1cqw 0 -1px #fff, 1cqw -1cqw 0 0 #b8c4d9, 0 .8cqh 1.8cqh #1b2a4a24; }
 .bd-next { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; gap: 1cqw; }
 .bd-next span { padding: 1.1cqh 1.4cqw; border: 1px solid #c9d6ee; border-radius: 3cqw; background: #fff; font-size: 1.35cqw; animation: op-rise .5s 2.6s both; }
-.bd-next span:nth-child(2) { animation-delay: 2.9s; }
-.bd-next span:nth-child(3) { animation-delay: 3.2s; }
+.bd-feedback span {display:grid;gap:.55cqh;border-radius:.65cqw;text-align:left}
+@media (prefers-reduced-motion:no-preference) {
+  .bd-feedback span {animation:bd-row-in .8s 2.7s both}
+  .bd-feedback span:nth-child(2) {animation-delay:5.2s}
+}
+@media (prefers-reduced-motion:reduce) {
+  .bd-feedback span {animation:none}
+}
 .bd-next b { color: var(--blue); }
 
 /* ── 5장: 실행 영상 ── */
@@ -322,3 +328,4 @@
 @keyframes bd-pulse { 50% { box-shadow: 0 0 0 1.2cqw #1754ee1a; } }
 @keyframes bd-mark { from { opacity: 0; transform: scale(1.08); } }
 @keyframes bd-scroll { to { transform: translateY(var(--shift)); } }
+.bd-feedback.reveal-complete span {animation:none}

@@ -271,7 +271,10 @@
         </div></div>`;
     }
     return machine("12월2일_교직원협의회.m4a", "새 회의록 초안",
-      `<div class="bd-next"><span>새 녹음을 넣고 다시 요청한다</span><span>규칙을 바꿀 때는 <b>AGENTS.md</b>를 고치고 새 채팅을 연다</span><span><b>교사</b>가 초안을 확인하고 결재에 올린다</span></div>`)
+      `<div class="bd-next bd-feedback">
+        <span><b>이번 회의록에</b> 확인한 담당자 이름을 적는다</span>
+        <span><b>AGENTS.md에</b> “담당자를 알 수 없으면 ‘확인 필요’로 적는다”</span>
+      </div>`)
       .replace("bd-machine", "bd-machine bd-again");
   }
 

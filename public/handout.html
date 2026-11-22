@@ -51,6 +51,10 @@ for (const lesson of course) {
   section.id = 'slide-' + number;
   section.append(linkTo(lesson.section + ' · ' + lessonTimeLabel(lesson) + ' · 발표 화면 ↗', slidePath + '#' + number),
     make('h2', number + '. ' + lesson.title), make('p', lesson.lead));
+  if (lesson.sourceVideo) {
+    section.append(linkTo('참고 영상의 해당 장면 보기 ↗',
+      'https://www.youtube.com/watch?v=' + lesson.sourceVideo + '&t=' + lesson.source[0] + 's'));
+  }
   if (lesson.originalNumber === 4) {
     const examples = document.createElement('p');
     examples.append(linkTo('고치기 전 활동지 (2쪽)', '/examples/activity-before.pdf'), ' · ',
