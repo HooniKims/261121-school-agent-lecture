@@ -214,7 +214,18 @@ async function verify() {
       });
       assert.ok(still, hash + ' reduced-motion stills');
     }
-    await page.setViewportSize({ width: 390, height: 844 });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(site + '/#5.1');
+      await page.evaluate(() => document.fonts.ready);
+      const labels = page.locator('.fm-course span');
+      assert.equal(await labels.count(), 4);
+      const gap = await labels.evaluateAll(labels => {
+        const captionTop = document.querySelector('#subtitle').getBoundingClientRect().top;
+        return captionTop - Math.max(...labels.map(label => label.getBoundingClientRect().bottom));
+      });
+      assert.ok(gap > 0, 'Slide 5.1 caption covers the workflow labels at width ' + width);
+    }
     for (const hash of ['#1', '#4.3', '#11.3', '#14.3']) {
       await page.goto(site + '/' + hash);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
