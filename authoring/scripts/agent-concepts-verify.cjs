@@ -19,7 +19,9 @@ async function walkCourse(page, path, count) {
       assert.ok(text.trim().length > 15);
       stages.push(text);
       if (lesson.originalNumber === 1) assert.equal(await page.locator('.foundation-cover-window img[src="/art/foundation-cover.webp"]').count(), 1);
-      if (lesson.originalNumber === 2) assert.equal(await page.locator('#foundation-backdrop img[src="/art/foundation-worksheet.webp"]').count(), 1);
+      if (lesson.originalNumber >= 2 && lesson.originalNumber <= 5) {
+        assert.equal(await page.locator('#foundation-backdrop img[src="/art/cardnews/foundation-cardnews.webp"]').count(), 1);
+      }
       if (lesson.originalNumber === 12 && s === 0) {
         const folder = page.locator('#drawing img[src="/art/meeting-skill-folder.webp"]').first();
         assert.ok(await folder.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
@@ -33,10 +35,34 @@ async function walkCourse(page, path, count) {
         assert.doesNotMatch(text, teamTerms);
         assert.doesNotMatch(text, oldExample);
       }
-      if (lesson.originalNumber === 4 && s === 1) {
-        assert.ok(await page.locator('.fm-eraser img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
-        assert.equal(await page.locator('.fm-edit-blank').count(), 2);
-        assert.equal(await page.locator('.fm-erase-line').evaluate(el => el.getBoundingClientRect().height), 0);
+      if (lesson.originalNumber === 1 && s === 1) {
+        assert.equal(await page.locator('.cn-fan .cn-card').count(), 7);
+        assert.equal(await page.locator('.cn-fan .cn-combined .cn-number').innerText(), '05');
+      }
+      if (lesson.originalNumber === 3 && s === 2) {
+        assert.equal(await page.locator('.cn-review .cn-file').count(), 7);
+        assert.equal(await page.locator('.cn-review-preview').count(), 5);
+        assert.equal(await page.locator('.cn-review-preview:visible strong').last().innerText(), '두 가지?');
+      }
+      if (lesson.originalNumber === 6 && s === 2) {
+        assert.match(text, /AGENTS\.md/);
+        assert.deepEqual(await page.locator('.cn-festival-cards > div').allTextContents(), ['솔빛 축제', '공연 순서', '오시는 길']);
+      }
+      if (lesson.originalNumber === 4) {
+        const cards = page.locator('#drawing .cn-grid .cn-card');
+        if (s === 0) {
+          assert.equal(await cards.count(), 7);
+          const topics = page.locator('.cn-issue-card .cn-topic strong');
+          assert.deepEqual(await topics.allTextContents(), ['동아리 24개', '텃밭 채소로 차린 급식']);
+        } else if (s === 1) {
+          assert.deepEqual(await page.locator('.cn-split-result .cn-card strong').allTextContents(),
+            ['동아리 24개', '텃밭 채소로 차린 급식']);
+          assert.equal(await page.locator('.cn-split-old').isVisible(), false);
+          assert.deepEqual(await page.locator('.cn-renumber').allTextContents(), ['06.png →07.png', '07.png →08.png']);
+        } else {
+          assert.equal(await cards.count(), 8);
+          assert.equal(await page.locator('#drawing .cn-file-caption .cn-tick').count(), 8);
+        }
       }
       if (lesson.originalNumber === 15 && s === 0) assert.match(text, /# 회의록 에이전트/);
       if (lesson.originalNumber === 15 && s === 2) assert.match(text, /확인 필요/);
@@ -101,9 +127,11 @@ async function verify() {
     assert.equal(end,120);
     assert.match(scenes[0].join(' '), /에이전트/);
     assert.match(scenes[0].join(' '), /목표/);
-    assert.match(scenes.slice(0,3).flat().join(' '), /활동지/);
-    const worksheet = scenes[3].join(' ');
-    for (const term of [/5번|다섯째|다섯 번째/, /두 쪽|둘째|두 번째|2\s*쪽|2\s*\/\s*2/, /한 쪽|한 장|1\s*쪽|1\s*\/\s*1/, /11\s*(?:pt|포인트)/i, /빈칸|답을\s*쓸/]) assert.match(worksheet,term);
+    const opening = scenes.slice(0, 6).flat().join(' ');
+    for (const term of [/솔빛연습학교/, /카드뉴스/, /학교 소개 글\.txt/, /학교로고\.png/, /8장 이내/, /한 장에 한 가지/]) assert.match(opening, term);
+    assert.doesNotMatch(opening, /읽기 활동지|인쇄 미리보기/);
+    const revision = scenes[3].join(' ');
+    for (const term of [/5번/, /동아리/, /급식/, /글자가 작다/, /내용은 그대로/, /여덟 장/, /올릴지 정한다/]) assert.match(revision, term);
     assert.match(scenes[6].join(' '), /에이전트/);
     assert.match(scenes[6].join(' '), /목표/);
     for (const file of ['AGENTS.md', 'CLAUDE.md', 'SKILL.md']) {
@@ -154,7 +182,7 @@ async function verify() {
     await page.keyboard.press('Escape');
     await page.goto(site + '/handout.html');
     assert.equal(await page.locator('article[id^="slide-"]').count(),lessons.length);
-    assert.match(await page.locator('#slide-3').textContent(), /활동지/);
+    assert.match(await page.locator('#slide-3').textContent(), /학교 소개 글.*카드뉴스/);
     for (const n of [7,10]) {
       const article = page.locator('#slide-' + n);
       const lesson = lessons[n - 1];
@@ -164,7 +192,7 @@ async function verify() {
       assert.doesNotMatch(text, /자율 진행\s*분/);
     }
     assert.ok(await page.locator('a[href^="/advanced/"]').count() > 0);
-    assert.match(await page.locator('#slide-4').textContent(), /활동지/);
+    assert.match(await page.locator('#slide-4').textContent(), /동아리.*급식/);
     assert.doesNotMatch(await page.locator('#slide-4').textContent(), oldExample);
     for (const [name, example] of [['AGENTS.md', /요청을 받으면 `meeting-minutes` 스킬을 사용한다/], ['SKILL.md', /name: meeting-minutes/]]) {
       const link = page.locator('#slide-10 a[download="' + name + '"]');
@@ -172,13 +200,7 @@ async function verify() {
       assert.ok(response.ok(), name + ' example download failed');
       assert.match(await response.text(), example);
     }
-    for (const version of ['before','after']) {
-      const path = '/examples/activity-' + version + '.pdf';
-      assert.equal(await page.locator('#slide-4 a[href="' + path + '"]').count(),1);
-      const response = await page.request.get(site + path);
-      assert.ok(response.ok());
-      assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-');
-    }
+    assert.equal(await page.locator('#slide-4 a[href^="/examples/activity-"]').count(), 0);
     await page.getByRole('link', {name:'심화 강의안', exact:true}).click();
     await page.locator('#slide-1 a[href="/advanced/#1"]').waitFor();
     assert.equal(await page.locator('article[id^="slide-"]').count(), advanced.lessons.length);

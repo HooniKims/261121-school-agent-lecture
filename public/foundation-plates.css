@@ -28,8 +28,8 @@
       var(--delay, 0ms) backwards;
 }
 
-/* 2–4 · Keep the same teacher's desk behind the worksheet demonstration. */
-#foundation-backdrop :is([data-plate="2"],[data-plate="3"],[data-plate="4"]) img {
+/* 2–5 · Keep the school card-news artwork at the edge of the working area. */
+#foundation-backdrop :is([data-plate="2"],[data-plate="3"],[data-plate="4"],[data-plate="5"]) img {
   --crop: 87% bottom;
   --ink: .34;
   --enter-x: 1.2cqw;

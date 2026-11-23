@@ -42,7 +42,8 @@ ct-cur::before {
 
 /* 커서: 폭이 없어 배치를 밀지 않는다. 교사가 치는 말풍선에서만 보인다. */
 ct-caret { position: relative; }
-.ct-typing[data-chat="user"] ct-node[active] > ct-caret::after {
+.ct-typing[data-chat="user"]:not([data-chat-rhythm="prompt"]) ct-node[active] > ct-caret::after,
+.ct-typing[data-chat-rhythm="prompt"] ct-caret::after {
   content: "";
   position: absolute;
   left: .04em;
@@ -51,6 +52,10 @@ ct-caret { position: relative; }
   border-left: .08em solid currentColor;
   animation: ct-blink .9s steps(1) infinite;
 }
+.ct-typing[data-chat-rhythm="prompt"] ct-caret::after {
+  visibility:hidden;top:0;height:1.1em;border-left-width:.095em;animation-duration:1s;
+}
+.ct-typing[data-chat-rhythm="prompt"] ct-node[active] > ct-caret::after {visibility:visible}
 @keyframes ct-blink { 50% { opacity: 0; } }
 
 /* 동작 줄이기·인쇄: 스크립트가 감싼 상태로 남아 있어도 원문이 그대로 보인다. */

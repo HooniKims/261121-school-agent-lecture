@@ -42,7 +42,7 @@
       scene.classList.add('concept-with-detail', 'concept-reveal');
       const rows = document.createElement('dl');
       rows.className = 'concept-comparison';
-      for (const [actor, response, result] of lesson.comparison) {
+      for (const [index, [actor, response, result]] of lesson.comparison.entries()) {
         const label = document.createElement('dt');
         label.textContent = actor;
         const line = document.createElement('dd');
@@ -50,7 +50,10 @@
         start.textContent = response;
         const end = document.createElement('b');
         end.textContent = result;
-        line.append(start, end);
+        const badge = document.createElement('small');
+        badge.className = 'concept-comparison-badge';
+        badge.textContent = index === 0 ? '일은 내가' : '스스로';
+        line.append(start, end, badge);
         rows.append(label, line);
       }
       scene.append(rows);

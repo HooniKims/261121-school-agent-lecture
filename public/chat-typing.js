@@ -5,7 +5,8 @@
      화면 낭독기는 언제나 원문을 읽는다. 조합 중인 글자는 ::before로 덧그린다.
    - 속성: data-chat-delay="ms"(재생 시작부터 이 시간 전에는 시작하지 않음), data-chat-speed="배율"(1보다 크면 빠름).
    - API: chatTyping.play(root) 시작하면 true / chatTyping.finish() 재생 중이면 즉시 완성하고 true / chatTyping.reset() 취소.
-   - 이벤트: 말풍선에 chattyping:start, chattyping:end(버블링), root에 chattyping:done(detail.skipped).
+   - data-chat-rhythm="prompt": 자모 조합을 한 음절 간격 안에 치고, 입력 완료 160ms 뒤 키캡, 400ms 뒤 전송.
+   - 이벤트: 말풍선에 chattyping:start, chattyping:ready(입력창), chattyping:end(버블링), root에 chattyping:done(detail.skipped).
    - 동작 줄이기·인쇄에서는 아무것도 바꾸지 않아 원문이 바로 보인다. */
 (() => {
   const SEL = '[data-chat="user"],[data-chat="assistant"]';
@@ -72,14 +73,24 @@
     const rand = rng(index * 7919 + item.nodes.length * 31 + 17);
     const speed = Math.max(0.2, parseFloat(item.el.dataset.chatSpeed) || 1);
     const steps = [];
+    const prompt = item.kind === "user" && item.el.dataset.chatRhythm === "prompt";
     let t = t0;
     const pause = (ch) => (ch === "\n" ? 220 : /[.?!…]/.test(ch) ? 190 : /[,:;·]/.test(ch) ? 120 : 0);
     item.nodes.forEach((node, i) => {
       const c = node.chars;
-      if (!node.text.nodeValue.trim()) { steps.push({ t, i, n: c.length, g: null }); return; }
+      if (!prompt && !node.text.nodeValue.trim()) { steps.push({ t, i, n: c.length, g: null }); return; }
       if (item.kind === "user") {
         c.forEach((ch, k) => {
           const forms = compose(ch);
+          if (prompt) {
+            const interval = /[\s,.]/.test(ch) ? 145 + rand() * 40 : 69 + rand() * 35;
+            forms.forEach((g, f) => {
+              const last = f === forms.length - 1;
+              steps.push({ t: t + interval * f / forms.length, i, n: last ? k + 1 : k, g: last ? null : g });
+            });
+            t += interval;
+            return;
+          }
           forms.forEach((g, f) => {
             const last = f === forms.length - 1;
             steps.push({ t, i, n: last ? k + 1 : k, g: last ? null : g });
@@ -108,7 +119,12 @@
     }
     item.steps = steps;
     item.start = t0;
-    item.end = t + 120;
+    if (prompt && steps.length) {
+      item.readyAt = steps.at(-1).t + 160;
+      item.end = item.readyAt + 400;
+    } else {
+      item.end = t + 120;
+    }
   }
 
   const fire = (el, name, detail) => el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
@@ -188,6 +204,10 @@
       let p = item.p;
       while (p + 1 < item.steps.length && item.steps[p + 1].t <= r.elapsed) p++;
       if (p !== item.p || !item.shown) { item.p = p; item.shown = true; if (item.steps[p]) apply(item, item.steps[p]); }
+      if (item.readyAt !== undefined && r.elapsed >= item.readyAt) {
+        item.readyAt = undefined;
+        fire(item.el, "chattyping:ready");
+      }
       if (r.elapsed >= item.end) complete(item); else break;
     }
     if (r.items.every((item) => item.phase === 2)) { stop(false); return; }

@@ -111,16 +111,43 @@ async function verifyConceptImage(page, type, step, reduced) {
 
 async function verifyChat(page) {
   await page.goto(site + '/#2');
-  const teacher = page.locator('.fm-message-teacher [data-chat="user"]');
-  const reply = page.locator('.fm-message-ai [data-chat="assistant"]');
+  const teacher = page.locator('.cn-composer [data-chat="user"]');
+  const posted = page.locator('.cn-teacher');
+  const send = page.locator('.cn-send');
+  const reply = page.locator('.cn-assistant [data-chat="assistant"]');
+  await page.evaluate(() => {
+    const times = window.cardNewsSendTiming = {};
+    for (const phase of ['ready', 'end']) {
+      document.addEventListener('chattyping:' + phase, event => {
+        if (event.target.closest('.cn-composer')) times[phase] = performance.now();
+      }, {once:true});
+    }
+  });
   await page.locator('#again').click();
-  await teacher.locator('ct-cur[data-c]').first().waitFor({state:'attached'});
+  await page.waitForFunction(() => document.querySelector('.cn-composer [data-chat="user"].ct-typing ct-cur[data-c]'));
   assert.ok(await reply.evaluate(el => el.classList.contains('ct-wait')), 'Reply appeared while the teacher was typing');
-  await reply.locator('ct-on').filter({hasText:'글'}).first().waitFor();
+  assert.equal(await posted.isVisible(), false, 'The prompt must type in the composer before moving to the thread');
+  const caretCycle = await teacher.evaluate(el => getComputedStyle(el.querySelector('ct-caret'), '::after').animationDuration);
+  assert.equal(caretCycle, '1s');
+  await page.locator('.cn-enter').waitFor();
+  assert.equal(await posted.isVisible(), false, 'Enter needs to precede the posted prompt');
+  await page.locator('.cn-app.cn-sent').waitFor();
+  const hold = await page.evaluate(() => window.cardNewsSendTiming.end - window.cardNewsSendTiming.ready);
+  assert.ok(hold >= 300 && hold <= 500, 'Enter keycap duration was ' + hold + ' ms');
+  assert.ok(await send.evaluate(el => el.getAnimations().some(a => a.animationName === 'cn-press')), 'Missing send press');
+  await page.waitForFunction(() =>
+    document.querySelector('.cn-assistant [data-chat="assistant"].ct-typing ct-on')?.textContent.includes('카드'));
   assert.ok(await teacher.evaluate(el => el.classList.contains('ct-done')), 'Reply started before the request was complete');
   await page.waitForFunction(() => !window.chatTyping.playing);
-  assert.equal(await teacher.innerText(), '활동지 문구를 써 줘.');
-  assert.equal(await reply.innerText(), '글을 읽고 물음에 답하세요.');
+  assert.match(await posted.innerText(), /카드뉴스 문구를 써 줘\./);
+  assert.equal(await teacher.isVisible(), false, 'The sent prompt should be visible only in the thread');
+  const result = page.locator('.cn-chat-only.cn-replied .cn-aside');
+  assert.equal(await result.count(), 1);
+  assert.ok(await result.evaluate(el => el.getAnimations().some(animation => {
+    const {delay, duration} = animation.effect.getTiming();
+    return animation.animationName === 'cn-result-in' && delay + duration <= 300;
+  })), 'Chat conclusion should follow the finished reply within 300ms');
+  assert.match(await reply.innerText(), /1번 카드 · 솔빛연습학교를 소개합니다[\s\S]*3번 카드 · 아침 독서 20분/);
   await page.locator('#again').click();
   await page.locator('#next').click();
   assert.equal(await page.locator('#count').innerText(), '2/28 · 1/3');
@@ -139,6 +166,39 @@ async function verify() {
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
     await verifyChat(page);
+    await page.goto(site + '/#2.2');
+    await page.locator('#again').click();
+    assert.equal(await page.locator('.cn-teacher-tile .cn-copy strong').innerText(), '솔빛연습학교를 소개합니다');
+    assert.equal(await page.locator('.cn-empty-card').count(), 2);
+    assert.match(await page.locator('.cn-composer [data-chat="user"]').textContent(), /5번 카드는 둘로 나눠 줘/);
+    await page.waitForFunction(() => {
+      const original = document.querySelector('.cn-composer ct-on')?.textContent;
+      const echo = document.querySelector('.cn-followup-echo ct-on')?.textContent;
+      return original && original === echo;
+    });
+    await page.goto(site + '/#2.3');
+    assert.equal(await page.locator('.cn-tabs .cn-tab-active').innerText(), 'Work');
+    assert.match(await page.locator('.cn-folder-pick').innerText(), /솔빛연습학교 홍보/);
+    assert.equal(await page.locator('.cn-click').count(), 1);
+    assert.deepEqual(await page.locator('.cn-status span').allTextContents(), [
+      '학교 소개 글.txt 읽는 중…', '사진 5장 읽는 중…', '카드 만드는 중…'
+    ]);
+    await page.goto(site + '/#3.1');
+    assert.equal(await page.locator('.cn-input-expanded [data-chat="user"]').count(), 1);
+    await page.goto(site + '/#3.3');
+    const reviewOrder = await page.locator('.cn-review').evaluate(scene => {
+      const animations = scene.getAnimations({subtree:true});
+      const previews = [...scene.querySelectorAll('.cn-review-preview')];
+      return [1480, 2600, 3720, 4840, 6650].map(time => {
+        animations.forEach(animation => {
+          animation.pause();
+          animation.currentTime = time;
+        });
+        return previews.filter(node => getComputedStyle(node).visibility === 'visible' &&
+          Number(getComputedStyle(node).opacity) > .5).map(node => node.querySelector('.cn-number').textContent);
+      });
+    });
+    assert.deepEqual(reviewOrder, [['01'], ['02'], ['03'], ['04'], ['05']]);
     await page.goto(site + '/#1');
     const cover = await page.locator('.foundation-cover-window video').elementHandle();
     await page.waitForFunction(video => video.currentTime > 0.3, cover);
@@ -166,15 +226,27 @@ async function verify() {
         const effects = new Set();
         for (let step = 0; step < 3; step++) {
           await page.locator('#again').click();
+          if (deck.path === '/' && n === 3 && step === 1) {
+            const thumbnails = page.locator('#drawing .cn-grid-making .cn-file');
+            assert.equal(await thumbnails.count(), 7);
+            const timings = await thumbnails.evaluateAll(cards => cards.map(card => {
+              const [reveal] = card.getAnimations();
+              const {delay, duration} = reveal.effect.getTiming();
+              return [delay, duration];
+            }));
+            assert.deepEqual(timings, Array.from({length: 7}, (_, i) => [2680 + i * 300, 400]), 'Draft thumbnails should rise one by one');
+          }
           if (originalFoundation) {
             const names = await page.locator('#drawing').evaluate(root =>
               root.getAnimations({ subtree: true }).map(animation => animation.animationName)
             );
             if (lessons[n - 1].originalNumber === 4 && step === 2) {
-              assert.equal(names.length, 0, 'The finished worksheet must be visible immediately');
-              assert.equal(await page.locator('#drawing .fm-sheet').count(), 1);
-              assert.equal(await page.locator('#drawing .fm-question').count(), 5);
-              assert.ok(await page.locator('.fm-work-finish strong').isVisible());
+              assert.deepEqual(names, ['cn-actor-offer'], 'All eight cards must be immediately readable while the robot moves');
+              assert.equal(await page.locator('#drawing .cn-file').count(), 8);
+              assert.equal(await page.locator('#drawing .cn-tick').count(), 8);
+              assert.ok(await page.locator('.cn-finished .cn-aside strong').isVisible());
+            } else if (lessons[n - 1].originalNumber === 2 && step === 0) {
+              assert.equal(await page.locator('.cn-composer .ct-wait').count(), 1, 'The first motion is composer typing');
             } else {
               assert.ok(names.length, 'No artwork motion at ' + n + '.' + (step + 1));
             }
@@ -194,10 +266,30 @@ async function verify() {
             await page.keyboard.press('ArrowRight');
             const held = await page.locator('#count').innerText() === before;
             const skillScene = lessons[n - 1].originalNumber === 12 && step < 2;
-            if (skillScene) assert.ok(held, 'First click should reveal the completed skill scene');
+            const original = lessons[n - 1].originalNumber;
+            const cardNewsReveal = original === 3 || (original === 4 && step === 1) || (original === 6 && step === 2);
+            if (skillScene || cardNewsReveal) assert.ok(held, 'First click should finish the current animation');
             if (held) {
               const conceptReveal = concept === 'single' && step < 2;
-              assert.ok(skillScene || conceptReveal || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              assert.ok(skillScene || conceptReveal || cardNewsReveal || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              if (cardNewsReveal) {
+                const scene = page.locator('.cn-layout.reveal-complete');
+                assert.equal(await scene.count(), 1);
+                assert.equal(await scene.evaluate(el => el.getAnimations({subtree:true}).filter(a =>
+                  a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime)).length), 0);
+                if (n === 3 && step === 2) {
+                  const visiblePreviews = page.locator('.cn-review-preview:visible');
+                  assert.equal(await visiblePreviews.count(), 1);
+                  assert.match(await visiblePreviews.innerText(), /05[\s\S]*두 가지\?/);
+                }
+                if (n === 6) {
+                  assert.equal(await page.locator('.cn-festival-result strong').evaluate(el => getComputedStyle(el).opacity), '1');
+                }
+                if (n === 4) {
+                  assert.equal(await page.locator('.cn-split-old').isVisible(), false);
+                  assert.equal(await page.locator('.cn-stamp').evaluate(el => getComputedStyle(el).opacity), '1');
+                }
+              }
               if (conceptReveal) {
                 assert.equal(await page.locator('.concept-reveal.reveal-complete').count(), 1);
                 const detail = page.locator(step === 0 ? '.concept-kit img' : '.concept-comparison dd b');
@@ -292,6 +384,72 @@ async function verify() {
       });
       assert.ok(fits, 'Slide 10.2 clips the selected skill description at width ' + width);
     }
+    for (const [width, height] of [[1280, 720], [1920, 1080]]) {
+      await page.setViewportSize({width, height});
+      for (const route of ['2.3', '3.3', '4.3']) {
+        await page.goto(site + '/#' + route);
+        const result = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const rect = el => el.getBoundingClientRect();
+          const windowBox = rect(document.querySelector('.cn-app, .cn-explorer'));
+          const stage = rect(document.querySelector('#stage'));
+          const headline = rect(document.querySelector('#headline'));
+          const emphasis = document.querySelector('#headline em');
+          const headingBottom = Math.max(headline.bottom, emphasis ? rect(emphasis).bottom : 0);
+          const caption = rect(document.querySelector('#subtitle'));
+          const fit = [...document.querySelectorAll('.cn-grid .cn-copy > span')].every(text => {
+            const card = rect(text.closest('.cn-card'));
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const lines = [...range.getClientRects()].filter(line => line.width > .1);
+            return lines.length > 0 && lines.length <= 2 && lines.every(line =>
+              line.left >= card.left - .5 && line.right <= card.right + .5 &&
+              line.top >= card.top - .5 && line.bottom <= card.bottom + .5);
+          });
+          const ticks = [...document.querySelectorAll('.cn-tick')].every(tick =>
+            !!tick.closest('.cn-file-caption') && rect(tick).top >= rect(tick.closest('.cn-file').querySelector('.cn-card')).bottom);
+          return {gaps: [windowBox.top - headingBottom, caption.top - windowBox.bottom].map(px => px * 100 / stage.height), fit, ticks};
+        });
+        assert.ok(result.gaps.every(gap => gap >= 2.2), width + ' px #' + route + ' has gaps ' + result.gaps);
+        assert.ok(result.fit && result.ticks, width + ' px #' + route + ' has cropped card copy or a tick over the card');
+      }
+    }
+    await page.setViewportSize({width:1280,height:720});
+    await page.goto(site + '/#7.2');
+    const comparisonsFit = await page.locator('.concept-comparison dd').evaluateAll(rows => rows.every(row => {
+      const badge = row.querySelector('.concept-comparison-badge');
+      const boundary = row.getBoundingClientRect();
+      return parseFloat(getComputedStyle(badge).fontSize) >= 13.5 &&
+        [...row.children].every(el => el.getBoundingClientRect().right <= boundary.right);
+    }));
+    assert.ok(comparisonsFit, 'Slide 7.2 comparison or badge overflows');
+    await page.setViewportSize({width:390,height:844});
+    for (let n = 1; n <= 7; n++) {
+      for (let step = 1; step <= 3; step++) {
+        await page.goto(site + '/#' + n + '.' + step);
+        await page.evaluate(() => document.fonts.ready);
+        const artFits = await page.evaluate(() => {
+          const stage = document.querySelector('#stage').getBoundingClientRect();
+          const headline = document.querySelector('#headline').getBoundingClientRect();
+          const caption = document.querySelector('#subtitle').getBoundingClientRect();
+          const diagram = document.querySelectorAll('#drawing :is(.cn-app, .cn-explorer, .cn-split, .cn-aside, .cn-steps, .cn-actor, .fm-runner-decision, .concept-comparison, .cn-festival-rules, .cn-festival-result)');
+          const actor = document.querySelector('#drawing .cn-actor')?.getBoundingClientRect();
+          if (actor) {
+            const overlaps = el => {
+              const text = el.getBoundingClientRect();
+              return actor.top < text.bottom && actor.bottom > text.top && actor.left < text.right && actor.right > text.left;
+            };
+            if ([...document.querySelectorAll('#drawing :is(.cn-aside > *, .cn-steps li)')].some(overlaps)) return false;
+          }
+          return [...diagram].every(el => {
+            const box = el.getBoundingClientRect();
+            return box.top >= headline.bottom - 1 && box.bottom <= caption.top + 1 &&
+              box.left >= stage.left - 1 && box.right <= stage.right + 1 && el.scrollWidth <= el.clientWidth + 1;
+          });
+        });
+        assert.ok(artFits, 'Mobile illustration overlaps the headline or subtitle at #' + n + '.' + step);
+      }
+    }
     for (const path of ['/#1', '/#4.3', '/advanced/#4.3', '/#10.3']) {
       await page.goto(site + path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
@@ -312,7 +470,7 @@ async function verify() {
         assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + path + '.' + (step+1));
       }
     }
-    console.log('PASS: motion across 28 core and four advanced slides, immediate worksheet result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
+    console.log('PASS: motion across 28 core and four advanced slides, immediate card-news result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
   } finally {
     await browser.close();
   }

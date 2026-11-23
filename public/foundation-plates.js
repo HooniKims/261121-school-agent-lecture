@@ -2,7 +2,7 @@
   "use strict";
 
   const art = {
-    worksheet: "foundation-worksheet",
+    cardnews: "cardnews/foundation-cardnews",
     studio: "agent-studio",
     tray: "approval-tray",
     book: "reuse-kit",
@@ -12,10 +12,10 @@
   };
 
   const scenes = {
-    2: art.worksheet,
-    3: art.worksheet,
-    4: art.worksheet,
-    5: art.worksheet,
+    2: art.cardnews,
+    3: art.cardnews,
+    4: art.cardnews,
+    5: art.cardnews,
     6: art.book,
     7: art.relay,
     8: art.tray,

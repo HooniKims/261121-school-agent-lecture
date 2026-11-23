@@ -103,6 +103,16 @@
   .concept-comparison dd:last-of-type b {animation-delay:6s}
 }
 .concept-kit small {color:#5c5949;font-size:1.2cqw;white-space:nowrap}
+.concept-comparison-badge {
+  margin-left:auto;padding:.37cqh .48cqw;white-space:nowrap;border-radius:.34cqw;
+  color:#5e4720;background:#f4e2ad;font-size:1.19cqw;font-weight:800;rotate:-1.5deg;
+}
+.concept-comparison dd:last-of-type .concept-comparison-badge {background:#dce9d9;color:#195349}
+@media (prefers-reduced-motion:no-preference) {
+  .concept-comparison dd:first-of-type .concept-comparison-badge {animation:cn-pop .5s cubic-bezier(.19,.78,.18,1) 3.15s both}
+  .concept-comparison dd:last-of-type .concept-comparison-badge {animation:cn-pop .5s cubic-bezier(.19,.78,.18,1) 6.65s both}
+}
 .concept-reveal.reveal-complete,
 .concept-reveal.reveal-complete .concept-kit li > *,
 .concept-reveal.reveal-complete .concept-comparison dd > * {animation:none}
+
