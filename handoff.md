@@ -18,7 +18,19 @@
 
 본편 10장은 회의록 쓰는 순서를 스킬로 옮기는 예다. [나눠 쓴 지침](public/examples/meeting-minutes/AGENTS.md)에 학교 기준과 어떤 요청에 meeting-minutes를 쓸지 적고, 받아쓰기부터 초안 확인까지의 순서는 스킬에 둔다. [스킬 확인 화면](https://schoolagent.alluser.kr/#10.2)은 ChatGPT 데스크톱 앱에서 이름과 설명을 찾는 과정을 보여 준다. 두 장면 모두 설명 도중 ‘다음’을 누르면 현재 장면의 완성된 모습이 보이고, 한 번 더 누르면 다음으로 넘어간다. 실습 폴더의 [회의록 스킬](demo/회의록%20에이전트/.agents/skills/meeting-minutes/SKILL.md)과 [배포용 예제](public/examples/meeting-minutes/SKILL.md)는 같은 내용으로 유지한다. 15장의 녹화는 지침 파일을 사용한 원래 시연이다.
 
-본편 7장에서는 활동지에 필요한 모델·참고 자료·맡은 일·지킬 기준·도구가 그림으로 하나씩 나타난다. 둘째 화면에서는 방법을 물었을 때와 파일 수정을 맡겼을 때 누가 일하는지 비교한다. 16장 마지막에는 이번 회의록에서 고칠 이름과 다음에도 지킬 기준을 구분한다. [참고 영상 장면과 시각](reference/에이전트%20설명%20모션.md) · [삽화와 모션 원고](public/concept-lessons.js)
+## 11월 23일 작업과 이어 볼 화면
+
+마지막으로 브라우저에 연 곳은 [개발 서버 7장](http://127.0.0.1:8787/#7)이다. 오른쪽 Codex가 기존 로봇 그림에 맞춰 카드 삽화 다섯 점을 만들었고, 위쪽 Claude가 영상과 자막을 대조해 원고를 썼다. 발표 문구는 앞에서 본 활동지와 회의록 사례로 이어지도록 다듬었다. [영상 구간별 메모](reference/에이전트%20설명%20모션.md)
+
+| 로컬 장면 | 발표자가 짚을 내용 | 수정할 파일 |
+| --- | --- | --- |
+| [7장 첫 화면](http://127.0.0.1:8787/#7) | 빈 카드 다섯 칸에 AI 모델, 참고 자료, 맡은 일, 지킬 기준, 도구가 하나씩 나타난다. 활동지 원본은 참고 자료이고, 학생이 답을 쓸 빈칸 두 줄은 지킬 기준이다. | 원고는 `public/concept-lessons.js`, 삽화는 `public/art/concepts/kit-*.webp`, 배치와 모션은 `public/concept-art.js`와 `public/concept-art.css` |
+| [7장 둘째 화면](http://127.0.0.1:8787/#7.2) | 두 줄을 차례로 읽는다. 위에서는 교사가 답을 읽고 파일을 고친다. 아래에서는 에이전트가 파일을 고치고 미리보기까지 확인한다. | 7장 첫 화면과 같은 원고·모션 파일 |
+| [16장 마지막 화면](http://127.0.0.1:8787/#16.3) | 확인한 담당자 이름은 이번 회의록에 적는다. 담당자를 알 수 없을 때 ‘확인 필요’로 적는 기준은 다음 회의에도 쓰도록 `AGENTS.md`에 둔다. | 원고는 `public/build.js`, 화면은 `public/build-art.js`와 `public/build-art.css` |
+
+카드가 나타나는 도중에 ‘다음’을 한 번 누르면 모든 그림과 문구가 보인다. 한 번 더 누르면 다음 화면으로 넘어간다. 다시 살펴볼 때는 ‘다시 보기’를 누른다. 7장과 16장에서 N을 누르면 참고 영상의 해당 구간을 열 수 있다.
+
+공개 사이트에서 삽화 다섯 점의 로딩, 클릭 진행, 동작 줄이기, 강사 노트의 영상 링크를 확인했다. 본편 84단계와 심화 12단계의 화면·모션 검사도 통과했다. 본편 PDF는 28쪽, 2,945,662바이트이며 공개 파일과 로컬 파일이 일치했다. [배포한 강의 커밋 `c6f1b89`](https://github.com/HooniKims/261121-school-agent-lecture/commit/c6f1b89)
 
 ## 어디를 수정할까
 
@@ -48,15 +60,16 @@
 
 ```sh
 cd '/Volumes/exDisk/AI-Work/261121_학교에이전트강의'
-npm run dev
+npm run dev -- --ip 127.0.0.1 --port 8787
 ```
 
-[로컬 첫 장](http://localhost:8787/#1)에서 발표를 열고, 공동 작업방도 같은 서버에서 확인한다. 다른 터미널에서 아래 명령으로 방 동작, 배포 설정, 전체 96단계를 확인할 수 있다.
+[로컬 첫 장](http://127.0.0.1:8787/#1)에서 발표를 열고, 공동 작업방도 같은 서버에서 확인한다. 다른 터미널에서 아래 명령으로 방 동작, 배포 설정, 전체 96단계를 확인할 수 있다.
 
 ```sh
 npm test
 npm run check:deploy
-node authoring/scripts/agent-concepts-verify.cjs http://localhost:8787
+node authoring/scripts/agent-concepts-verify.cjs http://127.0.0.1:8787
+node authoring/scripts/agent-motion-qa.cjs http://127.0.0.1:8787
 ```
 
 ## 강의 문구를 고친 뒤
@@ -64,8 +77,8 @@ node authoring/scripts/agent-concepts-verify.cjs http://localhost:8787
 [강의안 문체 가이드](강의안_문체_가이드.md)를 옆에 두고 각 장의 제목, 자막, 그림 속 설명을 함께 읽는다. 강사용 진행안은 `node authoring/scripts/refresh-agent-notes.cjs`로 동기화한다. 로컬 미리보기가 실행 중이면 다음 명령으로 각 장의 세 번째 화면을 한 쪽씩 담은 배포용 PDF를 갱신할 수 있다.
 
 ```sh
-node authoring/scripts/export-final-pdf.cjs http://127.0.0.1:8897
-node authoring/scripts/export-final-pdf.cjs http://127.0.0.1:8897/advanced/
+node authoring/scripts/export-final-pdf.cjs http://127.0.0.1:8787
+node authoring/scripts/export-final-pdf.cjs http://127.0.0.1:8787/advanced/
 pdfinfo public/school-agents-final.pdf
 ```
 
@@ -84,6 +97,6 @@ python3 authoring/scripts/verify-course-pptx.py
 
 ## 다음 세션의 출발점
 
-개념 설명을 다듬을 때는 로컬 미리보기의 4장 활동지 예시를 보고, 원고의 “결과를 보고 다음 행동을 고른다”가 화면에서도 보이는지 확인한다. 공개본은 별도로 배포해야 갱신된다. 회의록 에이전트 시연을 고칠 때는 [13장 메모장 화면](https://schoolagent.alluser.kr/#13)의 AGENTS.md 본문이 실제 폴더의 파일과 같은지 먼저 확인한다. 영상을 다시 찍을 때는 촬영안의 '다시 녹화할 때' 순서를 따른다.
+7장을 더 다듬을 때는 [4장의 활동지](http://127.0.0.1:8787/#4.3)와 나란히 보고, 다섯 카드의 예가 수강자가 앞에서 본 작업과 맞는지 확인한다. 공개본은 별도로 배포해야 갱신된다. 회의록 에이전트 시연을 고칠 때는 [13장 메모장 화면](https://schoolagent.alluser.kr/#13)의 AGENTS.md 본문이 실제 폴더의 파일과 같은지 먼저 확인한다. 영상을 다시 찍을 때는 촬영안의 '다시 녹화할 때' 순서를 따른다.
 
 Herdr에서 이전 우측 세션을 재사용할 때는 대상 경로를 새 절대경로로 지정한다. 새 세션은 이 폴더에서 시작한다.
