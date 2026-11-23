@@ -514,3 +514,10 @@
 .mk-practice-input {min-height:53.7cqh}
 .mk-own-examples li {min-height:12.85cqh}
 .mk-share-talk .cn-message {padding-block:2.65cqh}
+
+/* 20장 셋째 화면: 가져갈 것 아래에 복습 영상 주소 */
+.mk-farewell .mk-take-home li {min-height:10.6cqh}
+.mk-take-wrap {display:grid;align-content:center;min-width:0}
+.mk-review-video {display:flex;white-space:nowrap;align-items:baseline;gap:1.2cqw;margin-top:1.6cqh;padding:1.5cqh 1.45cqw;border-radius:.7cqw;background:#1f5347;color:#fff8e8;text-decoration:none;font-size:2.2cqw;letter-spacing:-.04em}
+.mk-review-video b {font-weight:800}
+.mk-review-video span {text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}

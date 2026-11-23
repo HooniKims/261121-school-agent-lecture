@@ -23,3 +23,13 @@ reference/Qv3J47JUNOc.mp4
 /authoring/cardnews/originals/
 /authoring/cardnews/check/
 /authoring/make/check/
+
+# 영상 제작: 내 목소리 음성과 중간 산출물은 올리지 않는다
+/video/sample/
+/video/audio/
+/video/out/
+/video/raw/
+/video/clips/*.mp4
+/video/demo-result/
+/_workspace/
+/video/scripts/__pycache__/

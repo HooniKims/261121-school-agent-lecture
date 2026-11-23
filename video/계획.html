@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 영상 계획 · 학교 에이전트</title>
+<style>
+  :root { --ink:#1d2433; --sub:#5b6474; --line:#dfe3ea; --bg:#f6f4ef; --card:#fff;
+          --a:#2f6f5e; --b:#c2622d; --c:#35589a; --d:#7a7f8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+         font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:17px; }
+  main { max-width:1040px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:34px; margin:0 0 8px; letter-spacing:-.5px; }
+  h2 { font-size:24px; margin:56px 0 16px; letter-spacing:-.3px; }
+  p.lead { color:var(--sub); margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; }
+  /* 시간 막대 */
+  .bar { display:flex; height:64px; border-radius:8px; overflow:hidden; margin:8px 0 6px; }
+  .bar div { color:#fff; font-weight:700; font-size:15px; display:flex; flex-direction:column;
+             justify-content:center; padding:0 12px; white-space:nowrap; overflow:hidden; }
+  .bar small { font-weight:400; opacity:.9; font-size:13px; }
+  .ticks { display:flex; justify-content:space-between; color:var(--sub); font-size:13px; }
+  .k0{background:var(--d)} .k1{background:var(--a)} .k2{background:var(--b)} .k3{background:var(--c)}
+  /* 구간 */
+  .part { display:grid; grid-template-columns:150px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
+  .part:first-child { border-top:0; }
+  .part .time { font-weight:700; font-size:15px; }
+  .part .time span { display:block; font-size:21px; }
+  .part h3 { margin:0 0 6px; font-size:20px; }
+  .part ul { margin:8px 0 0; padding-left:20px; }
+  .part li { margin:3px 0; }
+  a { color:var(--c); }
+  .chip { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:1px 8px;
+          font-size:14px; margin:2px 4px 2px 0; background:#fafafa; text-decoration:none; color:var(--ink); }
+  .chip:hover { border-color:var(--c); color:var(--c); }
+  .say { background:#f3f6f4; border-left:4px solid var(--a); padding:8px 14px; margin:8px 0 0; font-size:16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:14px; color:var(--sub); font-weight:600; }
+  .who { font-weight:700; white-space:nowrap; }
+  .who.cl{color:var(--b)} .who.cx{color:var(--c)} .who.gm{color:var(--a)}
+  .q { margin-top:14px; }
+  .q h3 { margin:0 0 6px; font-size:19px; }
+  .opt { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+  .opt div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-size:16px; }
+  .opt div.rec { border:2px solid var(--a); }
+  .opt b { display:block; }
+  .tag { font-size:13px; color:var(--a); font-weight:700; }
+  .note { color:var(--sub); font-size:15px; }
+  .warn { border-left:4px solid var(--b); background:#fbf3ec; padding:10px 14px; margin-top:12px; font-size:16px; }
+  @media (max-width:720px){ .part{grid-template-columns:1fr} .opt{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<main>
+  <h1>유튜브 영상 계획</h1>
+  <p class="lead">학교 에이전트 강의 20장에서 핵심만 뽑은 10분 영상 · 2026년 11월 23일 · 아직 제작 전</p>
+
+  <h2>한눈에 보는 10분</h2>
+  <div class="card">
+    <div class="bar">
+      <div class="k0" style="flex:0.5">여는 말<small>30초</small></div>
+      <div class="k1" style="flex:2.5">1부 에이전트란<small>2분 30초</small></div>
+      <div class="k2" style="flex:4">2부 어떻게 만드나<small>4분</small></div>
+      <div class="k3" style="flex:2.5">3부 실제로 해 보기<small>2분 30초</small></div>
+      <div class="k0" style="flex:0.5">맺는 말<small>30초</small></div>
+    </div>
+    <div class="ticks"><span>0:00</span><span>0:30</span><span>3:00</span><span>7:00</span><span>9:30</span><span>10:00</span></div>
+    <p class="note" style="margin:12px 0 0">내레이션은 3,000자 안팎입니다. 슬라이드 번호를 누르면 공개 사이트의 해당 장이 열립니다.</p>
+  </div>
+
+  <h2>구간별로 쓰는 슬라이드</h2>
+  <div class="card">
+    <div class="part">
+      <div class="time">여는 말<span>0:00–0:30</span></div>
+      <div>
+        <h3>같은 설명을 매번 다시 하고 있지 않나요</h3>
+        <a class="chip" href="https://schoolagent.alluser.kr/#1" target="_blank">표지</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#3" target="_blank">3장 되풀이하는 일</a>
+        <ul><li>표지 모션으로 시작하고, 3장의 첫 화면으로 문제를 꺼냅니다.</li>
+        <li>이 영상에서 볼 세 가지를 한 문장으로 말합니다.</li></ul>
+      </div>
+    </div>
+    <div class="part">
+      <div class="time" style="color:var(--a)">1부<span>0:30–3:00</span></div>
+      <div>
+        <h3>교사 입장에서 쉽게 이해하는 에이전트</h3>
+        <a class="chip" href="https://schoolagent.alluser.kr/#1" target="_blank">1장</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#2" target="_blank">2장</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#3" target="_blank">3장</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#4" target="_blank">4장</a>
+        <ul><li>에이전트가 무엇인지, 채팅으로 묻는 것과 무엇이 다른지.</li>
+        <li>왜 만드는지: 한 번 정해 두면 다음부터 한 문장으로 맡길 수 있다.</li></ul>
+      </div>
+    </div>
+    <div class="part">
+      <div class="time" style="color:var(--b)">2부<span>3:00–7:00</span></div>
+      <div>
+        <h3>에이전트를 만드는 다섯 단계</h3>
+        <a class="chip" href="https://schoolagent.alluser.kr/#5" target="_blank">5장 폴더</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#6" target="_blank">6장 안내 문서</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#7" target="_blank">7장 맡길 일과 조건</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#8" target="_blank">8장 시키기</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#9" target="_blank">9장 스스로 고침</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#11" target="_blank">11장 고쳐 달라고 하기</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#12" target="_blank">12장 기억</a>
+        <a class="chip" href="https://schoolagent.alluser.kr/#14" target="_blank">14장 정리</a>
+        <ul><li>솔빛연습학교 소개 글을 카드뉴스로 만드는 예시 하나로 끝까지 갑니다.</li>
+        <li>단계마다 선생님이 입력하는 문장을 화면 그대로 읽습니다.</li></ul>
+        <div class="say">예: “이 폴더의 파일을 살펴보고 안내 문서를 만들어 줘. 모르는 건 먼저 질문해 줘.”</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="time" style="color:var(--c)">3부<span>7:00–9:30</span></div>
+      <div>
+        <h3>실제 앱에서 한 번 해 보기</h3>
+        <span class="chip">새로 찍는 화면</span>
+        <ul><li>ChatGPT 데스크톱 앱에서 연습 폴더를 열고 다섯 문장을 실제로 입력합니다.</li>
+        <li>기다리는 시간은 잘라 내고 입력, 결과 파일, 고친 뒤 모습만 남깁니다.</li></ul>
+        <div class="warn">카드뉴스 실행 화면은 아직 찍은 적이 없습니다. 이번에 찍으면 <code>MEMORY.md</code>가 실제 앱에서 설명대로 동작하는지도 처음 확인됩니다. 다르게 나오면 2부 대본과 강의 슬라이드를 함께 고칩니다.</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="time">맺는 말<span>9:30–10:00</span></div>
+      <div>
+        <h3>내 업무 하나로 바꿔 보기</h3>
+        <a class="chip" href="https://schoolagent.alluser.kr/#19" target="_blank">19장</a>
+        <ul><li>같은 다섯 단계를 자기 업무에 쓰는 방법, 연습 폴더와 활동지 주소.</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="note">빼는 장: 10장과 13장은 앞뒤 장과 내용이 겹칩니다. 15~18장과 20장은 강의실 진행용이라 3부의 실제 녹화로 바꿉니다.</p>
+
+  <h2>자막(대본)은 이렇게 만듭니다</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:150px">항목</th><th>방법</th></tr>
+      <tr><td><b>원고</b></td><td>각 장의 강사 노트를 말하는 문장으로 줄여 새로 씁니다. 입력 문장 다섯 개는 화면과 똑같이 읽습니다.</td></tr>
+      <tr><td><b>단위</b></td><td>슬라이드 화면 한 단계에 대본 한 토막(약 30토막). 토막의 음성 길이에 맞춰 화면이 넘어갑니다.</td></tr>
+      <tr><td><b>윤문</b></td><td>지난번과 같은 일곱 가지를 모두 거치고, 소리 내어 읽었을 때 어색한 곳을 따로 봅니다.</td></tr>
+      <tr><td><b>읽는 법</b></td><td><code>AGENTS.md</code>, <code>MEMORY.md</code>, 누리집 주소, 전화번호는 발음 표를 만들어 음성용 원고에만 적용합니다. 자막에는 원래 표기가 나옵니다.</td></tr>
+      <tr><td><b>자막 파일</b></td><td>일레븐랩스가 돌려주는 글자별 시간으로 SRT를 만듭니다. 손으로 시간을 맞추지 않습니다.</td></tr>
+    </table>
+  </div>
+
+  <h2>음성</h2>
+  <div class="card">
+    <ol style="margin:0; padding-left:22px">
+      <li><code>.env</code>에 키와 Voice ID를 넣어 주시면 10초 샘플(약 55자)을 만듭니다.</li>
+      <li>샘플은 여는 말 첫 두 문장으로, 속도와 억양 설정을 두세 가지 뽑아 고르시게 합니다.</li>
+      <li>고른 설정으로 토막별 음성을 만듭니다. 고칠 토막만 다시 뽑을 수 있습니다.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0"><code>.env</code>는 프로젝트 폴더에 틀만 만들어 두었습니다. 저장소에는 올라가지 않습니다.</p>
+  </div>
+
+  <h2>만드는 순서와 분담</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:50px">순서</th><th style="width:130px">담당</th><th>하는 일</th><th style="width:210px">나오는 것</th></tr>
+      <tr><td>1</td><td class="who cl">Claude</td><td>구성안과 대본 초안, 윤문</td><td><code>video/대본.md</code></td></tr>
+      <tr><td>2</td><td class="who gm">Gemini</td><td>대본을 원본 영상 자막·슬라이드와 대조, 처음 듣는 교사 눈으로 막히는 곳 지적</td><td>검토 결과</td></tr>
+      <tr><td>3</td><td class="who cl">Claude</td><td>10초 음성 샘플 → <b>사용자 확인</b> → 전체 음성과 자막</td><td>토막별 mp3, SRT</td></tr>
+      <tr><td>4</td><td class="who cx">Codex</td><td>슬라이드를 1920×1080으로 자동 녹화(토막 길이에 맞춰 넘김)</td><td>구간별 화면 영상</td></tr>
+      <tr><td>5</td><td class="who cx">Codex</td><td>ChatGPT 앱에서 다섯 문장 실행, Recordly 촬영과 편집</td><td>3부 화면 영상</td></tr>
+      <tr><td>6</td><td class="who cx">Codex</td><td>화면·음성·자막 합치기</td><td>완성본 mp4</td></tr>
+      <tr><td>7</td><td class="who cl">Claude · <span class="who gm">Gemini</span></td><td>완성본 검수, 유튜브 제목·설명·챕터 → <b>사용자 확인</b></td><td>올릴 파일 한 벌</td></tr>
+    </table>
+    <p class="note" style="margin:12px 0 0">2번과 4번은 1번이 끝나면 동시에 진행합니다. 단계마다 담당, 입력·출력 파일, 고친 내용을 <code>video/제작기록.md</code>에 적어 나중에 멀티에이전트를 만들 때 씁니다.</p>
+  </div>
+
+  <h2>정해 주실 네 가지</h2>
+  <div class="card q">
+    <h3>1. 3부 화면</h3>
+    <div class="opt">
+      <div class="rec"><span class="tag">권장</span><b>실제 앱을 새로 찍는다</b>“실제로 해 보기”가 그대로 보이고, 기억 파일 동작도 검증됩니다. 촬영과 편집 시간이 더 듭니다.</div>
+      <div><b>16~18장 모션 그래픽으로 대신한다</b>바로 만들 수 있지만 2부와 비슷한 화면이 이어집니다.</div>
+    </div>
+  </div>
+  <div class="card q">
+    <h3>2. 자막 넣는 방식</h3>
+    <div class="opt">
+      <div class="rec"><span class="tag">권장</span><b>화면에 넣고 SRT도 올린다</b>소리를 끄고 보는 분도 따라올 수 있습니다.</div>
+      <div><b>SRT만 올린다</b>화면이 깔끔하지만 자막을 켜야 보입니다.</div>
+    </div>
+  </div>
+  <div class="card q">
+    <h3>3. 슬라이드에 원래 있던 자막</h3>
+    <div class="opt">
+      <div class="rec"><span class="tag">권장</span><b>영상에서는 숨긴다</b>내레이션 자막과 두 줄이 겹치지 않습니다. 제목과 도식은 그대로입니다.</div>
+      <div><b>그대로 둔다</b>2번에서 ‘SRT만’을 고르실 때 어울립니다.</div>
+    </div>
+  </div>
+  <div class="card q">
+    <h3>4. 목소리</h3>
+    <div class="opt">
+      <div><b>일레븐랩스에 내 목소리가 이미 있다</b><code>.env</code>의 <code>ELEVENLABS_VOICE_ID</code>와 <code>ELEVENLABS_API_KEY</code>에 값을 넣어 주세요.</div>
+      <div><b>아직 없다</b>1~2분 분량의 녹음 파일을 주시면 등록 방법을 안내합니다.</div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -17,6 +17,9 @@
   white-space: nowrap;
 }
 #course-link:hover, #course-link:focus-visible { background: #31415c; }
+
+html[data-video="1"] #stage {width:min(100%,calc(100svh * 16 / 9))}
+html[data-video="1"] :is(#subtitle,#chapter,.track,#hud) {display:none}
 @media (max-width: 620px) {
   #course-link { padding: 8px 5px; }
 }

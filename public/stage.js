@@ -25,6 +25,7 @@ const captions=[
  ['혼자 풀어 보고 모둠 답을 맞춰 보세요. 회신 마감은 4월 9일과 19일 중 어느 날일까요?','안내문 발송, 견적서 정리, 버스 계약 중에서 AI에게 바로 맡길 수 있는 일은 무엇인가요?','다음 시간에는 모둠별로 오늘 쓴 지시문을 실행하고 결과를 원자료와 비교합니다. 작성한 활동지를 챙겨 주세요.']
 ];
 const get=id=>document.getElementById(id);
+if(new URLSearchParams(location.search).get('video')==='1')document.documentElement.dataset.video='1';
 const courseLink=get('course-link');
 const menuCourseLink=get('menu-course-link');
 const mainOrigin=new URLSearchParams(location.search).get('from');

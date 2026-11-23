@@ -241,7 +241,7 @@
     "practice-share": [
       () => `<div class="mk-summary-mistakes">${list(["폴더가 맞는지 본다","허용 창은 읽고 누른다","하루에 한두 벌만"])}</div>`,
       () => split(`<div class="mk-share-talk">${teacher("제 업무는 …",250)}${assistant("선생님이 직접 정할 것은 무엇인가요?",1950)}</div>`,`<div class="mk-hero-robot">${robot("point","ask")}</div>`),
-      () => split(list(["연습 폴더","다섯 문장","내 업무 표"],280,450,"mk-take-home"), `<div class="mk-hero-robot">${robot("present")}</div>`, "mk-farewell")
+      () => split(`<div class="mk-take-wrap">${list(["연습 폴더","다섯 문장","내 업무 표"],280,450,"mk-take-home")}<a class="mk-review-video" href="https://youtu.be/qAgNrtdnsM8" target="_blank" rel="noopener" ${cue("rise",1750)}><b>10분 복습 영상</b><span>youtu.be/qAgNrtdnsM8</span></a></div>`, `<div class="mk-hero-robot">${robot("present")}</div>`, "mk-farewell")
     ]
   };
 
