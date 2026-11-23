@@ -119,7 +119,12 @@ async function verifyChat(page) {
     const times = window.cardNewsSendTiming = {};
     for (const phase of ['ready', 'end']) {
       document.addEventListener('chattyping:' + phase, event => {
-        if (event.target.closest('.cn-composer')) times[phase] = performance.now();
+        if (!event.target.closest('.cn-composer')) return;
+        times[phase] = performance.now();
+        if (phase === 'ready') {
+          times.keyVisible = getComputedStyle(document.querySelector('.cn-enter')).visibility === 'visible';
+          times.postHidden = getComputedStyle(document.querySelector('.cn-teacher')).visibility === 'hidden';
+        }
       }, {once:true});
     }
   });
@@ -129,10 +134,10 @@ async function verifyChat(page) {
   assert.equal(await posted.isVisible(), false, 'The prompt must type in the composer before moving to the thread');
   const caretCycle = await teacher.evaluate(el => getComputedStyle(el.querySelector('ct-caret'), '::after').animationDuration);
   assert.equal(caretCycle, '1s');
-  await page.locator('.cn-enter').waitFor();
-  assert.equal(await posted.isVisible(), false, 'Enter needs to precede the posted prompt');
   await page.locator('.cn-app.cn-sent').waitFor();
-  const hold = await page.evaluate(() => window.cardNewsSendTiming.end - window.cardNewsSendTiming.ready);
+  const timing = await page.evaluate(() => window.cardNewsSendTiming);
+  assert.ok(timing.keyVisible && timing.postHidden, 'Enter needs to precede the posted prompt');
+  const hold = timing.end - timing.ready;
   assert.ok(hold >= 300 && hold <= 500, 'Enter keycap duration was ' + hold + ' ms');
   assert.ok(await send.evaluate(el => el.getAnimations().some(a => a.animationName === 'cn-press')), 'Missing send press');
   await page.waitForFunction(() =>
@@ -150,10 +155,10 @@ async function verifyChat(page) {
   assert.match(await reply.innerText(), /1번 카드 · 솔빛연습학교를 소개합니다[\s\S]*3번 카드 · 아침 독서 20분/);
   await page.locator('#again').click();
   await page.locator('#next').click();
-  assert.equal(await page.locator('#count').innerText(), '2/28 · 1/3');
+  assert.equal(await page.locator('#count').innerText(), '2/20 · 1/3');
   assert.equal(await page.locator('#frame ct-node').count(), 0);
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#count').innerText(), '2/28 · 2/3');
+  assert.equal(await page.locator('#count').innerText(), '2/20 · 2/3');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.waitForFunction(() => !window.chatTyping.playing);
   await page.locator('#again').click();
@@ -183,22 +188,14 @@ async function verify() {
     assert.deepEqual(await page.locator('.cn-status span').allTextContents(), [
       '학교 소개 글.txt 읽는 중…', '사진 5장 읽는 중…', '카드 만드는 중…'
     ]);
-    await page.goto(site + '/#3.1');
-    assert.equal(await page.locator('.cn-input-expanded [data-chat="user"]').count(), 1);
-    await page.goto(site + '/#3.3');
-    const reviewOrder = await page.locator('.cn-review').evaluate(scene => {
-      const animations = scene.getAnimations({subtree:true});
-      const previews = [...scene.querySelectorAll('.cn-review-preview')];
-      return [1480, 2600, 3720, 4840, 6650].map(time => {
-        animations.forEach(animation => {
-          animation.pause();
-          animation.currentTime = time;
-        });
-        return previews.filter(node => getComputedStyle(node).visibility === 'visible' &&
-          Number(getComputedStyle(node).opacity) > .5).map(node => node.querySelector('.cn-number').textContent);
-      });
-    });
-    assert.deepEqual(reviewOrder, [['01'], ['02'], ['03'], ['04'], ['05']]);
+    await page.goto(site + '/#8.3');
+    const thumbnails = page.locator('#drawing .cn-grid-making .cn-file');
+    assert.equal(await thumbnails.count(), 7);
+    assert.deepEqual(await thumbnails.evaluateAll(cards => cards.map(card => {
+      const [reveal] = card.getAnimations();
+      const {delay, duration} = reveal.effect.getTiming();
+      return [delay, duration];
+    })), Array.from({length:7}, (_, i) => [2680 + i * 300, 400]));
     await page.goto(site + '/#1');
     const cover = await page.locator('.foundation-cover-window video').elementHandle();
     await page.waitForFunction(video => video.currentTime > 0.3, cover);
@@ -213,29 +210,20 @@ async function verify() {
     await page.keyboard.press('ArrowRight');
     assert.equal(await cover.evaluate(video => video.isConnected), false);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const decks = [{path:'/', total:28}, {path:'/advanced/', total:4}];
-    const conceptRoutes = [{path:'/#7', type:'single'}, {path:'/advanced/#1', type:'multi'}];
+    const decks = [{path:'/', total:20}, {path:'/advanced/', total:5}];
+    const conceptRoutes = [{path:'/#13', type:'single'}, {path:'/advanced/#1', type:'multi'}];
     const chapterEffects = [];
     for (const deck of decks) {
       await page.goto(site + deck.path + '#1');
       const lessons = await page.evaluate(() => window.COURSE);
       assert.equal(lessons.length, deck.total);
       for (let n = 1; n <= lessons.length; n++) {
-        const concept = lessons[n - 1].concept;
-        const originalFoundation = lessons[n - 1].originalNumber <= 12;
+        const currentLesson = lessons[n - 1];
+        const {concept, make, originalNumber} = currentLesson;
+        const originalFoundation = originalNumber <= 12;
         const effects = new Set();
         for (let step = 0; step < 3; step++) {
           await page.locator('#again').click();
-          if (deck.path === '/' && n === 3 && step === 1) {
-            const thumbnails = page.locator('#drawing .cn-grid-making .cn-file');
-            assert.equal(await thumbnails.count(), 7);
-            const timings = await thumbnails.evaluateAll(cards => cards.map(card => {
-              const [reveal] = card.getAnimations();
-              const {delay, duration} = reveal.effect.getTiming();
-              return [delay, duration];
-            }));
-            assert.deepEqual(timings, Array.from({length: 7}, (_, i) => [2680 + i * 300, 400]), 'Draft thumbnails should rise one by one');
-          }
           if (originalFoundation) {
             const names = await page.locator('#drawing').evaluate(root =>
               root.getAnimations({ subtree: true }).map(animation => animation.animationName)
@@ -265,27 +253,22 @@ async function verify() {
             const before = await page.locator('#count').innerText();
             await page.keyboard.press('ArrowRight');
             const held = await page.locator('#count').innerText() === before;
-            const skillScene = lessons[n - 1].originalNumber === 12 && step < 2;
-            const original = lessons[n - 1].originalNumber;
-            const cardNewsReveal = original === 3 || (original === 4 && step === 1) || (original === 6 && step === 2);
-            if (skillScene || cardNewsReveal) assert.ok(held, 'First click should finish the current animation');
+            
+            const cardNewsReveal = Boolean(make) || (originalNumber === 4 && step === 1);
+            if (cardNewsReveal) assert.ok(held, 'First click should finish the current animation');
             if (held) {
               const conceptReveal = concept === 'single' && step < 2;
-              assert.ok(skillScene || conceptReveal || cardNewsReveal || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
+              assert.ok(conceptReveal || cardNewsReveal || await page.locator('#frame [data-chat]').count(), 'Unexpected extra navigation step');
               if (cardNewsReveal) {
-                const scene = page.locator('.cn-layout.reveal-complete');
+                const scene = page.locator('.reveal-complete').first();
                 assert.equal(await scene.count(), 1);
                 assert.equal(await scene.evaluate(el => el.getAnimations({subtree:true}).filter(a =>
                   a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime)).length), 0);
-                if (n === 3 && step === 2) {
-                  const visiblePreviews = page.locator('.cn-review-preview:visible');
-                  assert.equal(await visiblePreviews.count(), 1);
-                  assert.match(await visiblePreviews.innerText(), /05[\s\S]*두 가지\?/);
+                if (make && currentLesson.say && step === 2) {
+                  assert.equal(await page.locator('.mk-say span').textContent(),
+                    await page.evaluate(key => window.MAKE_SAY[key], currentLesson.say));
                 }
-                if (n === 6) {
-                  assert.equal(await page.locator('.cn-festival-result strong').evaluate(el => getComputedStyle(el).opacity), '1');
-                }
-                if (n === 4) {
+                if (originalNumber === 4) {
                   assert.equal(await page.locator('.cn-split-old').isVisible(), false);
                   assert.equal(await page.locator('.cn-stamp').evaluate(el => getComputedStyle(el).opacity), '1');
                 }
@@ -305,12 +288,12 @@ async function verify() {
         if (originalFoundation) chapterEffects.push([...effects].sort().join(','));
       }
     }
-    assert.equal(new Set(chapterEffects).size, 12, 'Some chapters use exactly the same set of effects');
+    assert.equal(new Set(chapterEffects).size, chapterEffects.length, 'Some foundation chapters share exactly the same effects');
     // The individual work GIFs start only when a file or instruction reaches its owner.
     for (const [hash, expected] of [
-      ['/advanced/#2.3', ['handoff','plan','review']],
-      ['/advanced/#3.2', ['chief','research','plan','review']],
-      ['/advanced/#3.3', ['research','plan','review','collect']],
+      ['/advanced/#3.3', ['handoff','plan','review']],
+      ['/advanced/#4.2', ['chief','research','plan','review']],
+      ['/advanced/#4.3', ['research','plan','review','collect']],
     ]) {
       await page.goto(site + hash);
       const played = await page.evaluate(async () => {
@@ -343,7 +326,7 @@ async function verify() {
         assert.equal(moving, false, 'Background still running in reduced motion on ' + deck.path + '#' + n);
       }
     }
-    for (const path of ['/#5.3', '/advanced/#2.3', '/advanced/#3.3']) {
+    for (const path of ['/advanced/#2.3', '/advanced/#3.3', '/advanced/#4.3']) {
       await page.goto(site + path);
       const still = await page.locator('.character-sprite img').evaluateAll(async images => {
         await Promise.all(images.map(img => img.decode()));
@@ -353,7 +336,7 @@ async function verify() {
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(site + '/#5.1');
+      await page.goto(site + '/advanced/#2.1');
       await page.evaluate(() => document.fonts.ready);
       const labels = page.locator('.fm-course span');
       assert.equal(await labels.count(), 4);
@@ -362,31 +345,10 @@ async function verify() {
         return captionTop - Math.max(...labels.map(label => label.getBoundingClientRect().bottom));
       });
       assert.ok(gap > 0, 'Slide 5.1 caption covers the workflow labels at width ' + width);
-      await page.goto(site + '/#10.1');
-      const procedures = page.locator('.fl-skill-page ol li');
-      assert.equal(await procedures.count(), 4);
-      const proceduresFit = await procedures.evaluateAll(items => {
-        const card = items[0].closest('.fl-skill-page').getBoundingClientRect();
-        return items.every(item => {
-          const row = item.getBoundingClientRect();
-          return row.bottom <= card.bottom && row.right <= card.right;
-        });
-      });
-      assert.ok(proceduresFit, 'Slide 10.1 overflows the procedure card at width ' + width);
-      await page.goto(site + '/#10.2');
-      const description = page.locator('.fl-row-hit span');
-      assert.ok(await description.isVisible(), 'The meeting skill description is hidden');
-      const fits = await description.evaluate(el => {
-        const window = el.closest('.fl-app').getBoundingClientRect();
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return [...range.getClientRects()].every(r => r.bottom <= window.bottom && r.right <= window.right);
-      });
-      assert.ok(fits, 'Slide 10.2 clips the selected skill description at width ' + width);
     }
     for (const [width, height] of [[1280, 720], [1920, 1080]]) {
       await page.setViewportSize({width, height});
-      for (const route of ['2.3', '3.3', '4.3']) {
+      for (const route of ['2.3', '9.3']) {
         await page.goto(site + '/#' + route);
         const result = await page.evaluate(async () => {
           await document.fonts.ready;
@@ -415,16 +377,16 @@ async function verify() {
       }
     }
     await page.setViewportSize({width:1280,height:720});
-    await page.goto(site + '/#7.2');
+    await page.goto(site + '/#13.2');
     const comparisonsFit = await page.locator('.concept-comparison dd').evaluateAll(rows => rows.every(row => {
       const badge = row.querySelector('.concept-comparison-badge');
       const boundary = row.getBoundingClientRect();
       return parseFloat(getComputedStyle(badge).fontSize) >= 13.5 &&
         [...row.children].every(el => el.getBoundingClientRect().right <= boundary.right);
     }));
-    assert.ok(comparisonsFit, 'Slide 7.2 comparison or badge overflows');
+    assert.ok(comparisonsFit, 'Slide 13.2 comparison or badge overflows');
     await page.setViewportSize({width:390,height:844});
-    for (let n = 1; n <= 7; n++) {
+    for (const n of [1, 2, 9, 13]) {
       for (let step = 1; step <= 3; step++) {
         await page.goto(site + '/#' + n + '.' + step);
         await page.evaluate(() => document.fonts.ready);
@@ -450,7 +412,7 @@ async function verify() {
         assert.ok(artFits, 'Mobile illustration overlaps the headline or subtitle at #' + n + '.' + step);
       }
     }
-    for (const path of ['/#1', '/#4.3', '/advanced/#4.3', '/#10.3']) {
+    for (const path of ['/#1', '/#9.3', '/advanced/#5.3', '/#12.3']) {
       await page.goto(site + path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
       assert.equal(await page.locator('.fa-scene').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
@@ -470,7 +432,7 @@ async function verify() {
         assert.ok(layout.every(Boolean), 'Mobile text overflows on ' + path + '.' + (step+1));
       }
     }
-    console.log('PASS: motion across 28 core and four advanced slides, immediate card-news result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
+    console.log('PASS: motion across 20 main and five advanced slides, immediate card-news result, cover playback, concept GIFs, actor cue order and reduced-motion alternatives.');
   } finally {
     await browser.close();
   }

@@ -70,6 +70,11 @@ test("local Worker serves the room and persists isolated collaboration in SQLite
     assert.equal(lecture.status, 200);
     const lectureHtml = await lecture.text();
     assert.match(lectureHtml, /href=["']\/room\.html["']/);
+    assert.match(lectureHtml, /src="\/make\.js".*src="\/course\.js"/s);
+    assert.match(lectureHtml, /src="\/make-art\.js"/);
+    const practice = await fetch(base + "/practice.zip");
+    assert.equal(practice.status, 200);
+    assert.equal(Buffer.from(await practice.arrayBuffer()).subarray(0, 4).toString("hex"), "504b0304");
     assert.equal(await root.text(), lectureHtml);
     const advanced = await fetch(base + "/advanced");
     assert.equal(advanced.status, 200);

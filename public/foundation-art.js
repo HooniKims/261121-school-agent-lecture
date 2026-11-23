@@ -51,20 +51,20 @@
   const steps = (label, actions, start) => `<div class="cn-steps"><small>${label}</small><ol>${actions.map((text, i) =>
     `<li ${cue("rise", start + i * 450)}>${text}</li>`).join("")}</ol></div>`;
 
-  function cardCopy(index) {
-    const [heading, description, photo] = cards[index];
+  function cardCopy(index, copy = cards[index]) {
+    const [heading, description, photo] = copy;
     return `${photo && photo !== "logo" ? `<img class="cn-photo" src="${art}photo-${photo}.webp" alt="">` : ""}
       <span class="cn-copy"><strong>${heading}</strong><span>${description}</span></span>`;
   }
 
-  function card(index, { combined = false, number = index + 1, delay } = {}) {
+  function card(index, { combined = false, number = index + 1, delay, copy } = {}) {
     return `<div class="cn-card cn-card-${index + 1}${combined ? " cn-combined" : ""}" ${delay === undefined ? "" : cue("rise", delay)}>
       <img class="cn-logo" src="${logo}" alt="">
-      ${combined ? [4, 5].map(i => `<div class="cn-topic">${cardCopy(i)}</div>`).join("") : cardCopy(index)}
+      ${combined ? [4, 5].map(i => `<div class="cn-topic">${cardCopy(i)}</div>`).join("") : cardCopy(index, copy)}
       <span class="cn-number">${String(number).padStart(2, "0")}</span></div>`;
   }
 
-  function cardGrid({ finished = false, review = false, alert = false, appear = false } = {}) {
+  function cardGrid({ finished = false, review = false, alert = false, appear = false, clickFirst = false } = {}) {
     const order = finished ? cards.map((_, index) => index) : draftOrder;
     return `<div class="cn-grid${appear ? " cn-grid-making" : ""}">${order.map((index, slot) => {
       const picked = slot === 4 && (alert || review);
@@ -73,7 +73,7 @@
       const stamp = pass ? `<span class="cn-tick" aria-label="확인" ${review ? cue("stamp", delay + 510) : ""}>✓</span>` : "";
       return `<div class="cn-file${picked ? " cn-picked" : ""}" ${appear ? cue("rise", 2680 + slot * 300) : review ? `style="--review-at:${delay}ms"` : ""}>
         ${card(index, { number: slot + 1, combined: !finished && slot === 4 })}
-        ${(slot === 4 && alert) || (review && slot < 5) ? clickMark : ""}
+        ${(slot === 4 && alert) || (review && slot < 5) || (clickFirst && slot === 0) ? clickMark : ""}
         
         <div class="cn-file-caption"><small>${String(slot + 1).padStart(2, "0")}.png</small>${stamp}</div></div>`;
     }).join("")}</div>`;
@@ -88,16 +88,18 @@
     }).join("")}</div>`;
   }
 
-  function explorer(name, content) {
+  function explorer(name, content, path = null) {
+    const crumbs = (path || ["문서", folder, ...(name === folder ? [] : [name])])
+      .map((part, i) => i === 0 ? `<span>${part}</span>` : `<b>${part}</b>`).join("<i>›</i>");
     return `<div class="w11 cn-explorer" aria-label="Windows 파일 탐색기">
       <div class="w-bar"><div class="w-tab"><i class="bd-ico bd-folder" aria-hidden="true"></i>${name}</div><div class="w-ctl" aria-hidden="true"><i></i><i></i><i></i></div></div>
-      <div class="ex-addr"><span class="ex-arrows" aria-hidden="true">←　↑</span><span class="ex-path"><span>바탕 화면</span><i>›</i><b>${folder}</b>${name === folder ? "" : `<i>›</i><b>${name}</b>`}</span></div>
+      <div class="ex-addr"><span class="ex-arrows" aria-hidden="true">←　↑</span><span class="ex-path">${crumbs}</span></div>
       <div class="cn-explorer-body">${content}</div></div>`;
   }
 
-  function app(tab, content, input = "", pickFolder = false) {
+  function app(tab, content, input = "", pickFolder = false, extraClass = "") {
     const work = tab === "Work";
-    return `<div class="cn-app">
+    return `<div class="cn-app${extraClass ? " " + extraClass : ""}">
       <div class="cn-app-bar"><img src="${art}app-icon.png" alt=""><b>ChatGPT</b>
         <div class="cn-tabs"><span class="${work ? "" : "cn-tab-active"}">Chat</span><span class="${work ? "cn-tab-active" : ""}">Work</span></div>
       </div>
@@ -111,7 +113,7 @@
         </div>
         ${content}
         ${work ? `<div class="cn-app-chips"><span class="cn-folder${pickFolder ? " cn-folder-pick" : ""}">
-          <i class="bd-ico bd-folder" aria-hidden="true"></i>폴더 · ${folder}${pickFolder ? clickMark : ""}</span>
+          <i class="bd-ico bd-folder" aria-hidden="true"></i>폴더<span class="cn-linked-name"> · ${folder}</span>${pickFolder ? clickMark : ""}</span>
           <span><i class="bd-ico bd-note" aria-hidden="true"></i>파일</span>
           <span><i class="cn-plugin" aria-hidden="true"></i>플러그인</span></div>` : ""}
       </div></div>`;
@@ -289,6 +291,8 @@
       <small>${tool}</small><b>${name}</b><span ${cue("highlight",990)}>프로젝트 지침</span></div>`;
     return `<div class="fm-book">${leaf("AGENTS.md","Codex","left")}${leaf("CLAUDE.md","Claude Code","right")}<i class="fm-bookmark" aria-hidden="true"></i></div>`;
   }
+
+  window.cardNewsArt = {app, messages, composerText, explorer, card, cardGrid, cue, chat, robot, groups, cards, folder, clickMark};
 
   const drawings=[definition,desk,prepare,revise,single,instructions];
   const labels=["에이전트의 정의","채팅 답과 일 맡기기","카드뉴스 조건과 초안 확인","동아리와 급식 카드를 나누기","한 담당자의 네 단계","상시 업무 지침","담당자 사이의 파일 인계","총괄과 서브에이전트","작업의 병렬 진행과 합류","작업 공간과 도구","실행 환경과 권한","스킬의 업무 절차"];

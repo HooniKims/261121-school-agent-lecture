@@ -212,9 +212,11 @@
     cues: [0.2, 0.8, 6.5, 13.9, 17.5],
     labels: [["규칙 확인", "AGENTS.md"], ["녹음 찾기", "아직 회의록을 쓰지 않은 녹음"], ["받아쓰기", "녹음 속 발언을 글로 옮김"], ["양식 채우기", "로고 · 표 · 한 쪽"], ["저장하고 확인", "문서를 다시 열어 잘림 확인"]],
   };
+  const video = (name, tone = "") =>
+    `<div class="bd-screen ${tone}"><video muted playsinline preload="auto" data-start="/build/${name}-start.jpg" data-end="/build/${name}-end.jpg" data-gif="/build/${name}.gif" src="/build/${name}.mp4"></video></div>`;
+  window.buildArtParts = {notepad, video};
+
   function run(step) {
-    const video = (name, tone = "") =>
-      `<div class="bd-screen ${tone}"><video muted playsinline preload="auto" data-start="/build/${name}-start.jpg" data-end="/build/${name}-end.jpg" data-gif="/build/${name}.gif" src="/build/${name}.mp4"></video></div>`;
     if (step === 0) {
       return `<div class="bd bd-run">
         <div class="bd-screen"><img src="/build/codex-open.jpg" alt="ChatGPT 앱 Work 탭에 회의록 에이전트 폴더가 선택된 화면"></div>
@@ -285,7 +287,7 @@
   let token = 0;
   window.buildMotion = root => {
     const mine = ++token;
-    if (!root.querySelector(".bd")) return;
+    if (!root.querySelector(".bd, .bd-screen video")) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const alive = () => mine === token && root.isConnected;
 

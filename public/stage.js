@@ -29,7 +29,8 @@ const courseLink=get('course-link');
 const menuCourseLink=get('menu-course-link');
 const mainOrigin=new URLSearchParams(location.search).get('from');
 const originMatch=mainOrigin?.match(/^([1-9]\d*)(?:\.([123]))?$/);
-const returnSlide=originMatch && Number(originMatch[1])<=mainCourse.length ? mainOrigin : '7.3';
+const mainConceptNumber=mainCourse.find(lesson=>lesson.concept==='single')?.displayNumber || 1;
+const returnSlide=originMatch && Number(originMatch[1])<=mainCourse.length ? mainOrigin : mainConceptNumber+'.3';
 if(advancedMode){
  courseLink.textContent=menuCourseLink.textContent='본편으로 돌아가기';
  get('course-pdf').href='/advanced/multi-agent.pdf';
@@ -47,6 +48,10 @@ function paint(n,s,write=true){
    get('headline').innerHTML=l.headings[step];
    get('drawing').replaceChildren(window.drawConcept(l,step));
    get('subtitle').textContent=l.captions[step];
+ }else if(l.make){
+   get('headline').innerHTML=l.headings[step];
+   get('drawing').innerHTML=window.drawMake(l.make,step);
+   get('subtitle').textContent=l.captions[step];
  }else if(l.build){
    get('headline').innerHTML=l.headings[step];
    get('drawing').innerHTML=window.drawBuild(l.build,step);
@@ -57,7 +62,9 @@ function paint(n,s,write=true){
    get('subtitle').textContent=l.captions[step];
  }else if(!l.scene){
    get('headline').innerHTML=l.headings[step];
-   get('drawing').innerHTML='<div class="break-time"><strong>10</strong><span>분 휴식</span></div>';
+   get('drawing').innerHTML=step===1
+     ? '<div class="break-time make-break"><a href="/practice.zip" download>schoolagent.alluser.kr/practice.zip</a></div>'
+     : '<div class="break-time"><strong>10</strong><span>분 휴식</span></div>';
    get('subtitle').textContent=l.captions[step];
  }else{
    const scene=l.scene;
@@ -67,12 +74,16 @@ function paint(n,s,write=true){
  }
  get('stage').dataset.foundation = foundation ? String(foundation) : '';
  get('stage').dataset.concept = l.concept || '';
+ get('stage').dataset.make = l.make || '';
  const backdrop=get('foundation-backdrop');
  if (l.concept) {
    if (previous.originalNumber<=window.FOUNDATIONS.length) window.renderFoundationBackdrop(backdrop,0,step);
    window.renderConceptBackdrop(backdrop,l.concept,step);
  } else if (foundation) {
    window.renderFoundationBackdrop(backdrop,foundation,step);
+ } else if (l.make) {
+   if (previous.originalNumber<=window.FOUNDATIONS.length) window.renderFoundationBackdrop(backdrop,0,step);
+   window.renderMakeBackdrop(backdrop,l.make,step);
  } else {
    if (previous.originalNumber<=window.FOUNDATIONS.length) window.renderFoundationBackdrop(backdrop,0,step);
    window.renderAppliedBackdrop(backdrop,l.originalNumber,step);
@@ -129,7 +140,7 @@ function openPanel(kind){
  get('panel').showModal();get('panel').scrollTop=0;
 }
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
-get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('stage').onclick=()=>move(1);get('again').onclick=()=>paint(current,step);
+get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('stage').onclick=event=>{if(!event.target.closest('a'))move(1)};get('again').onclick=()=>paint(current,step);
 get('menu').onclick=()=>openPanel('menu');get('notes').onclick=()=>openPanel('notes');get('full').onclick=fullscreen;get('close').onclick=()=>get('panel').close();
 window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||get('panel').open)return;
  if(e.key===' '&&['BUTTON','A'].includes(e.target.tagName))return;

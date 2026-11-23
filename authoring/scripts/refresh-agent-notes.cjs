@@ -11,9 +11,9 @@ const main = readCourse();
 const advanced = readCourse('advanced');
 const out = [
   '# AI 에이전트 이해하기 · 강사용 진행안', '',
-  '본편에서는 에이전트 하나가 목표를 받아 일하는 모습을 살펴보고, Codex로 우리 학교의 회의록 에이전트를 만듭니다. 회의록의 양식은 지침 파일에 남깁니다. 되풀이하는 절차를 스킬로 묶는 방법도 살펴봅니다. 휴식 뒤에는 모둠별로 체험학습 안내문을 만들어 봅니다.', '',
+  '솔빛연습학교 카드뉴스를 예로 에이전트가 무엇인지, 왜 만드는지 살펴봅니다. 다섯 단계로 안내 문서와 기억을 남긴 뒤 연습 폴더에서 직접 만들어 봅니다.', '',
   '[본편 열기](https://schoolagent.alluser.kr/) · [멀티에이전트 심화 알아보기](https://schoolagent.alluser.kr/advanced/)', '',
-  '발표 화면에서는 방향키로 한 단계씩 넘기고 N으로 현재 장의 강사 노트를 엽니다. 심화는 여러 에이전트가 일을 나눠 맡는 방식을 더 알아보고 싶을 때 엽니다. 모둠 실습에는 부록의 가상 자료를 사용합니다.', '',
+  '발표 화면에서는 방향키로 한 단계씩 넘기고 N으로 현재 장의 강사 노트를 엽니다. 심화는 여러 에이전트가 일을 나눠 맡는 방식을 더 알아보고 싶을 때 엽니다. 실습에는 [연습 폴더](https://schoolagent.alluser.kr/practice.zip)와 [활동지](https://schoolagent.alluser.kr/workbook.html)를 사용합니다. 아래 부록은 이전 회의록·체험학습 과정의 가상 자료입니다.', '',
 ];
 
 function appendCourse(lessons, title, url, prefix) {

@@ -11,26 +11,26 @@
 <header><a id="presentation" href="/">← 본 강의 슬라이드</a><a href="/sources.html">자료 출처</a></header>
 <main class="sheet-notes">
   <h1 id="title">AI 에이전트 이해하기</h1>
-  <p id="intro">학교 소개 글을 카드뉴스로 만드는 모습을 보며 에이전트가 어떻게 일하는지 살펴봅니다. 이어서 우리 학교 회의록 양식을 지침 파일에 적고, Codex에 새 녹음으로 회의록을 써 달라고 해 봅니다. 휴식 후에는 모둠별로 체험학습 안내문을 고칩니다.</p>
-  <p id="links"><a href="/advanced/">멀티에이전트 심화 알아보기</a> · <a href="/handout.html?track=advanced">심화 강의안</a></p>
+  <p id="intro">솔빛연습학교 카드뉴스를 예로 에이전트가 무엇인지, 왜 만드는지 살펴봅니다. 이어서 자료를 모으고 규칙과 기억을 남기는 다섯 단계를 직접 해 봅니다.</p>
+  <p id="links"><a href="/practice.zip" download>연습 폴더</a> · <a href="/advanced/">멀티에이전트 심화 알아보기</a> · <a href="/handout.html?track=advanced">심화 강의안</a></p>
   <div id="chapters"></div>
 </main>
 <script src="/lesson.js"></script>
 <script src="/foundations.js"></script>
 <script src="/build.js"></script>
 <script src="/concept-lessons.js"></script>
-<script src="/course.js"></script>
+<script src="/make.js"></script><script src="/course.js"></script>
 <script>
 const advanced = new URLSearchParams(location.search).get('track') === 'advanced';
 const course = advanced ? window.ADVANCED_COURSE : window.COURSE;
 const slidePath = advanced ? '/advanced/' : '/';
-const make = (tag, text) => {
+const elementWithText = (tag, text) => {
   const element = document.createElement(tag);
   element.textContent = text;
   return element;
 };
 const linkTo = (label, href) => {
-  const link = make('a', label);
+  const link = elementWithText('a', label);
   link.href = href;
   return link;
 };
@@ -50,13 +50,13 @@ for (const lesson of course) {
   const section = document.createElement('article');
   section.id = 'slide-' + number;
   section.append(linkTo(lesson.section + ' · ' + lessonTimeLabel(lesson) + ' · 발표 화면 ↗', slidePath + '#' + number),
-    make('h2', number + '. ' + lesson.title), make('p', lesson.lead));
+    elementWithText('h2', number + '. ' + lesson.title), elementWithText('p', lesson.lead));
   if (lesson.sourceVideo) {
     section.append(linkTo('참고 영상의 해당 장면 보기 ↗',
       'https://www.youtube.com/watch?v=' + lesson.sourceVideo + '&t=' + lesson.source[0] + 's'));
   }
   if (lesson.originalNumber === 12) {
-    section.append(make('h3', '회의록 지침을 두 파일로 나눠 보기'));
+    section.append(elementWithText('h3', '회의록 지침을 두 파일로 나눠 보기'));
     const examples = document.createElement('ul');
     for (const [file, where, use] of [
       ['AGENTS.md', '작업 폴더 바로 아래', '학교 양식과 분량을 적고, “회의 녹음으로 회의록 초안을 써 달라는 요청을 받으면 meeting-minutes 스킬을 사용한다.”라는 한 줄을 둡니다.'],
@@ -68,15 +68,15 @@ for (const lesson of course) {
       row.append(sample, ' · ', where, '에 둡니다. ', use);
       examples.append(row);
     }
-    const lookup = make('p', '두 파일을 넣은 작업 폴더를 ChatGPT 데스크톱 앱에서 여세요. 왼쪽 스킬 목록에서 meeting-minutes를 찾아 어떤 요청에 쓰이는지 읽어 보세요. ');
+    const lookup = elementWithText('p', '두 파일을 넣은 작업 폴더를 ChatGPT 데스크톱 앱에서 여세요. 왼쪽 스킬 목록에서 meeting-minutes를 찾아 어떤 요청에 쓰이는지 읽어 보세요. ');
     lookup.append(linkTo('스킬 확인 장면 다시 보기', '/#10.2'));
     section.append(examples, lookup);
   }
   const list = document.createElement('ul');
-  lesson.items.forEach(item => list.append(make('li', item)));
+  lesson.items.forEach(item => list.append(elementWithText('li', item)));
   const notes = document.createElement('details');
-  notes.append(make('summary', '강사 노트'), make('p', lesson.note));
-  section.append(list, make('p', lesson.activity), notes);
+  notes.append(elementWithText('summary', '강사 노트'), elementWithText('p', lesson.note));
+  section.append(list, elementWithText('p', lesson.activity), notes);
   chapters.append(section);
 }
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
