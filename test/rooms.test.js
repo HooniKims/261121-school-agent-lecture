@@ -80,6 +80,14 @@ test("local Worker serves the room and persists isolated collaboration in SQLite
     assert.equal(advanced.status, 200);
     assert.equal(new URL(advanced.url).pathname, "/advanced/");
     assert.match(await advanced.text(), /stage\.js/);
+    const event = await fetch(base + "/event");
+    assert.equal(event.status, 200);
+    assert.equal(new URL(event.url).pathname, "/event/");
+    assert.match(await event.text(), /deck\.js/);
+    const workbook = await fetch(base + "/event/workbook.html");
+    assert.match(await workbook.text(), /content\.js/);
+    const eventPractice = await fetch(base + "/event/practice.zip");
+    assert.equal(Buffer.from(await eventPractice.arrayBuffer()).subarray(0, 4).toString("hex"), "504b0304");
     const asset = await fetch(base + "/room.html");
     assert.equal(asset.status, 200);
     assert.match(asset.headers.get("Content-Security-Policy"), /connect-src 'self'/);

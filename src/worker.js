@@ -79,11 +79,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
-    if (pathname === "/advanced") {
+    if (["/advanced", "/event"].includes(pathname)) {
       url.pathname += "/";
       return Response.redirect(url, 308);
     }
-    if ((pathname === "/" || pathname === "/advanced/") && ["GET", "HEAD"].includes(request.method)) {
+    if (["/", "/advanced/", "/event/"].includes(pathname) && ["GET", "HEAD"].includes(request.method)) {
       url.pathname += "index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
