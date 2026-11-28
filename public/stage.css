@@ -23,3 +23,5 @@ html[data-video="1"] :is(#subtitle,#chapter,.track,#hud) {display:none}
 @media (max-width: 620px) {
   #course-link { padding: 8px 5px; }
 }
+
+html.presenter-expanded { position:fixed; inset:0; width:100%; height:100%; overflow:auto; }

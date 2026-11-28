@@ -140,14 +140,15 @@ function openPanel(kind){
  }
  get('panel').showModal();get('panel').scrollTop=0;
 }
-function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+window.installPresenterControls({screen: document.documentElement, button: get('full'), panel: get('panel'), move});
 get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('stage').onclick=event=>{if(!event.target.closest('a'))move(1)};get('again').onclick=()=>paint(current,step);
-get('menu').onclick=()=>openPanel('menu');get('notes').onclick=()=>openPanel('notes');get('full').onclick=fullscreen;get('close').onclick=()=>get('panel').close();
-window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||get('panel').open)return;
- if(e.key===' '&&['BUTTON','A'].includes(e.target.tagName))return;
- if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}
- else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}
- else if(e.key==='Home')paint(1,0);else if(e.key==='End')paint(total,2);
- else if(e.key.toLowerCase()==='n')openPanel('notes');else if(e.key.toLowerCase()==='o')openPanel('menu');else if(e.key.toLowerCase()==='f')fullscreen();
+get('menu').onclick=()=>openPanel('menu');get('notes').onclick=()=>openPanel('notes');get('close').onclick=()=>get('panel').close();
+window.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.repeat||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||get('panel').open||
+    e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(e.key==='Home')paint(1,0);else if(e.key==='End')paint(total,2);
+ else if(e.key.toLowerCase()==='n')openPanel('notes');else if(e.key.toLowerCase()==='o')openPanel('menu');
+ else return;
+ e.preventDefault();
 });
 window.addEventListener('hashchange',route);route();
