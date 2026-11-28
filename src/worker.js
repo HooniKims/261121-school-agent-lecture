@@ -79,11 +79,17 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
-    if (["/advanced", "/event"].includes(pathname)) {
+    if (pathname === "/event" || pathname.startsWith("/event/")) {
+      const destination = new URL("https://newschoolagent.alluser.kr");
+      destination.pathname = pathname.slice("/event".length) || "/";
+      destination.search = url.search;
+      return Response.redirect(destination, 308);
+    }
+    if (pathname === "/advanced") {
       url.pathname += "/";
       return Response.redirect(url, 308);
     }
-    if (["/", "/advanced/", "/event/"].includes(pathname) && ["GET", "HEAD"].includes(request.method)) {
+    if (["/", "/advanced/"].includes(pathname) && ["GET", "HEAD"].includes(request.method)) {
       url.pathname += "index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }

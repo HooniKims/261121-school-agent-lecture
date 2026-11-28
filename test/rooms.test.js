@@ -80,14 +80,14 @@ test("local Worker serves the room and persists isolated collaboration in SQLite
     assert.equal(advanced.status, 200);
     assert.equal(new URL(advanced.url).pathname, "/advanced/");
     assert.match(await advanced.text(), /stage\.js/);
-    const event = await fetch(base + "/event");
-    assert.equal(event.status, 200);
-    assert.equal(new URL(event.url).pathname, "/event/");
-    assert.match(await event.text(), /deck\.js/);
-    const workbook = await fetch(base + "/event/workbook.html");
-    assert.match(await workbook.text(), /content\.js/);
-    const eventPractice = await fetch(base + "/event/practice.zip");
-    assert.equal(Buffer.from(await eventPractice.arrayBuffer()).subarray(0, 4).toString("hex"), "504b0304");
+    for (const [from, to] of [
+      ["/event", "/"], ["/event/", "/"], ["/event/workbook.html", "/workbook.html"],
+      ["/event/practice.zip?from=lecture", "/practice.zip?from=lecture"]
+    ]) {
+      const response = await fetch(base + from, {redirect: "manual"});
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get("location"), "https://newschoolagent.alluser.kr" + to);
+    }
     const asset = await fetch(base + "/room.html");
     assert.equal(asset.status, 200);
     assert.match(asset.headers.get("Content-Security-Policy"), /connect-src 'self'/);

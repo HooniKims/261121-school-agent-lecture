@@ -16,7 +16,7 @@
     "directory": "./.wrangler/site-assets",
     "binding": "ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/", "/advanced", "/advanced/", "/event", "/event/", "/api", "/api/*", "/school-agents.pptx"]
+    "run_worker_first": ["/", "/advanced", "/advanced/", "/event", "/event/*", "/api", "/api/*", "/school-agents.pptx"]
   },
   "durable_objects": {
     "bindings": [{ "name": "ROOMS", "class_name": "Classroom" }]

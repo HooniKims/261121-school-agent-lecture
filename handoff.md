@@ -124,22 +124,6 @@ python3 authoring/scripts/verify-course-pptx.py
 5. 19장 둘째 화면의 회의록 영상은 첫 장면이 거의 흰색이다. 결과가 보이는 장면부터 재생하도록 자르면 좋다.
 6. 쓰지 않는 스크립트와 `room.html`, 이전 28장 판인 보관용 PowerPoint를 정리하거나 새로 만들지 사용자에게 묻는다.
 
-## 다른 학교 연수 · 행사 준비 에이전트
+## 학부모총회 에이전트 강의
 
-발표 주소는 `/event/`다. 기존 강의의 장 목록에서도 들어갈 수 있다. Herdr 우측 Gemini가 `public/event/content.js` 원고를, 우측 Codex가 같은 폴더의 발표 화면을 담당한다. 활동지 `/event/workbook.html`는 16~20장의 입력 문장과 확인할 것을 같은 원고에서 읽는다. `demo/학교 행사 실습/`을 ZIP으로 묶을 때 숨은 폴더 `.agents/skills/`를 포함한다. 학부모 메시지 스킬은 수강자가 직접 만든다.
-
-2026-11-28 로컬 실습에서 Codex로 6월 회의의 다섯 초안을 만든 뒤 강당을 체육관으로 변경했다. 브라우저에서 연 두 포스터는 `/event/examples/poster.html`, `/event/examples/poster-revised.html`에 있다. 다른 폴더에서 9월 회의로 다섯 스킬을 다시 사용했다. 작업 폴더 권한에서 `.agents` 쓰기가 제한되면, 일반 폴더에 만든 `parent-message/SKILL.md`를 교사가 `.agents/skills/` 안에 폴더째 옮긴다. 연수판의 활동지와 발표 화면은 같은 입력 문장을 사용한다.
-
-행사판의 각 클릭 단계에는 `public/event/motion-a.*`(1~10장)와 `motion-b.*`(11~20장)의 작업 장면이 있다. 수업 중 부탁하는 장면은 `prompt-motion.js`가 활동지 원문의 해당 입력을 골라 ChatGPT 대화창에 재생한 뒤 결과 장면을 연다. 한글 조합·스트리밍은 본편의 `public/chat-typing.js`를 공유한다. R 키로 현재 장면을 다시 볼 수 있다. 화면 전개는 수도여고·등촌중 바이브코딩의 tool-chat, 에이전트 강의의 자료 조립 장면, 딸깍사장 원본의 입력과 결과 전환을 참고했다.
-
-행사판의 교사 입력 원본은 이제 각 클릭 단계의 `content.js → steps[].turns[]`다. 요청 한 개마다 발표 주소 `#장.단계.p1`, `.p2`가 생기고 응답이 끝나도 대화창이 남는다. 발표자가 다음으로 넘기면 후속 요청 또는 `.result`의 결과 장면을 연다. 활동지와 발표자 입력 목록도 같은 배열을 읽는다.
-
-행사판 전체 무대의 배경은 `public/event/scenery.css`에서 관리한다. `deck.js`의 scenes에서 각 장의 원화와 빛 종류를 지정한다. 입력과 결과 사이에는 배경을 계속 재생하고, 장이 바뀔 때만 원화를 겹쳐 전환한다. 동작 줄이기에서는 정지 원화와 페더 마스크를 쓴다.
-
-## 학부모총회 사례로 바꾼 행사판
-
-`/event/`는 1학기 학부모총회 준비 회의에서 안내 자료 다섯 가지와 총회 당일 발표 사이트를 만드는 연수다. 시작 폴더에는 스킬 다섯 개가 있고, 수강자가 학부모 메시지 스킬을 추가한다. 11장에서는 포스터를 만든 뒤 `발표슬라이드.html` 제작을 요청하고 완성본을 열어 발표한다. 19장에서는 실습자가 같은 과정을 해 본다. 원본 회의 기록은 `demo/학교 행사 실습/`에 있다.
-
-총회 표지, 학교 교육활동, 학급 운영, 질의응답을 담은 네 장은 `/event/examples/presentation.html`에서 시연한다. 장소 변경 후에는 `presentation-revised.html`을 쓴다. `authoring/총회발표/발표.html`을 편집하고 `python3 authoring/총회발표/build.py`를 실행하면 글꼴과 원화를 포함해 오프라인에서도 열리는 두 HTML을 만든다.
-
-실습 ZIP의 presentation-site/assets/발표틀.html에는 발표 조작, 글꼴, 페더 삽화와 비어 있는 안건 자리가 들어 있다. 2학기 회의 메모로 이 스킬을 실제 실행해 만든 결과는 `/event/examples/second-semester.html`(3장)이며 20장의 예시 링크에서 연다.
+[독립 강의 사이트](https://newschoolagent.alluser.kr/)와 [GitHub 저장소](https://github.com/HooniKims/newschoolagent)에서 관리한다. 이 사이트의 옛 /event/ 주소는 새 도메인으로 이동한다.
