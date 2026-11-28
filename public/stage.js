@@ -140,8 +140,8 @@ function openPanel(kind){
  }
  get('panel').showModal();get('panel').scrollTop=0;
 }
-window.installPresenterControls({screen: document.documentElement, button: get('full'), panel: get('panel'), move});
-get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('stage').onclick=event=>{if(!event.target.closest('a'))move(1)};get('again').onclick=()=>paint(current,step);
+window.installPresenterControls({screen: document.documentElement, surface: get('present'), button: get('full'), panel: get('panel'), move});
+get('prev').onclick=()=>move(-1);get('next').onclick=()=>move(1);get('again').onclick=()=>paint(current,step);
 get('menu').onclick=()=>openPanel('menu');get('notes').onclick=()=>openPanel('notes');get('close').onclick=()=>get('panel').close();
 window.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.repeat||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||get('panel').open||
